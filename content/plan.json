@@ -1,0 +1,932 @@
+[
+ {
+  "day": 1,
+  "status": "done",
+  "words": [
+   "EXCUSES",
+   "EFFORT",
+   "SACRIFICE"
+  ],
+  "action": "Climbing a mountain",
+  "scene": "mountain",
+  "unit": "m",
+  "thoughts": {
+   "d30": "Not today.",
+   "d100": "It's too hard.",
+   "d365": "NEVER FINISHED."
+  },
+  "title": "EXCUSES vs EFFORT vs SACRIFICE | 365 Days: Climbing a mountain #shorts",
+  "description": "Three people. One challenge: climbing a mountain. 365 days later, only one is left standing.\n\nEXCUSES vs EFFORT vs SACRIFICE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "excuses",
+   "effort",
+   "sacrifice"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 2,
+  "status": "todo",
+  "words": [
+   "QUIT",
+   "SLOW",
+   "OBSESSED"
+  ],
+  "action": "Hanging on a pull-up bar",
+  "scene": "bar",
+  "unit": "sec",
+  "thoughts": {
+   "d30": "My hands hurt.",
+   "d100": "I can't do this.",
+   "d365": "NEVER FINISHED."
+  },
+  "title": "QUIT vs SLOW vs OBSESSED | 365 Days: Hanging on a pull-up bar #shorts",
+  "description": "Three people. One challenge: hanging on a pull-up bar. 365 days later, only one is left standing.\n\nQUIT vs SLOW vs OBSESSED - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "quit",
+   "slow",
+   "obsessed"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 3,
+  "status": "todo",
+  "words": [
+   "DOUBT",
+   "HOPE",
+   "RAGE"
+  ],
+  "action": "Pushing a giant boulder uphill",
+  "scene": "boulder",
+  "unit": "m",
+  "thoughts": {
+   "d30": "It won't move.",
+   "d100": "Maybe someday.",
+   "d365": "IT NEVER STOPPED."
+  },
+  "title": "DOUBT vs HOPE vs RAGE | 365 Days: Pushing a giant boulder uphill #shorts",
+  "description": "Three people. One challenge: pushing a giant boulder uphill. 365 days later, only one is left standing.\n\nDOUBT vs HOPE vs RAGE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "doubt",
+   "hope",
+   "rage"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 4,
+  "status": "todo",
+  "words": [
+   "FEAR",
+   "COURAGE",
+   "RECKLESS"
+  ],
+  "action": "Swimming across an ocean",
+  "scene": "swim",
+  "unit": "km",
+  "thoughts": {
+   "d30": "Too deep.",
+   "d100": "One more stroke.",
+   "d365": "NO SHORE. NO FEAR."
+  },
+  "title": "FEAR vs COURAGE vs RECKLESS | 365 Days: Swimming across an ocean #shorts",
+  "description": "Three people. One challenge: swimming across an ocean. 365 days later, only one is left standing.\n\nFEAR vs COURAGE vs RECKLESS - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "fear",
+   "courage",
+   "reckless"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 5,
+  "status": "todo",
+  "words": [
+   "LAZY",
+   "CONSISTENT",
+   "RELENTLESS"
+  ],
+  "action": "Running laps on a track",
+  "scene": "track",
+  "unit": "laps",
+  "thoughts": {
+   "d30": "I'll run Monday.",
+   "d100": "Same time. Every day.",
+   "d365": "NO FINISH LINE."
+  },
+  "title": "LAZY vs CONSISTENT vs RELENTLESS | 365 Days: Running laps on a track #shorts",
+  "description": "Three people. One challenge: running laps on a track. 365 days later, only one is left standing.\n\nLAZY vs CONSISTENT vs RELENTLESS - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "lazy",
+   "consistent",
+   "relentless"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 6,
+  "status": "todo",
+  "words": [
+   "WISHING",
+   "WORKING",
+   "BURNING"
+  ],
+  "action": "Lifting a barbell",
+  "scene": "barbell",
+  "unit": "kg",
+  "thoughts": {
+   "d30": "Too heavy.",
+   "d100": "Add 5 kg.",
+   "d365": "WEIGHT MEANS NOTHING."
+  },
+  "title": "WISHING vs WORKING vs BURNING | 365 Days: Lifting a barbell #shorts",
+  "description": "Three people. One challenge: lifting a barbell. 365 days later, only one is left standing.\n\nWISHING vs WORKING vs BURNING - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "wishing",
+   "working",
+   "burning"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 7,
+  "status": "todo",
+  "words": [
+   "PATIENCE",
+   "GRIND",
+   "OBSESSION"
+  ],
+  "action": "Chopping a giant tree",
+  "scene": "tree",
+  "unit": "cuts",
+  "thoughts": {
+   "d30": "It's just a tree.",
+   "d100": "Chip by chip.",
+   "d365": "TIMBER."
+  },
+  "title": "PATIENCE vs GRIND vs OBSESSION | 365 Days: Chopping a giant tree #shorts",
+  "description": "Three people. One challenge: chopping a giant tree. 365 days later, only one is left standing.\n\nPATIENCE vs GRIND vs OBSESSION - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "patience",
+   "grind",
+   "obsession"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 8,
+  "status": "todo",
+  "words": [
+   "AVERAGE",
+   "DRIVEN",
+   "UNSTOPPABLE"
+  ],
+  "action": "Digging a hole",
+  "scene": "dig",
+  "unit": "m",
+  "thoughts": {
+   "d30": "Good enough.",
+   "d100": "Deeper.",
+   "d365": "NO BOTTOM."
+  },
+  "title": "AVERAGE vs DRIVEN vs UNSTOPPABLE | 365 Days: Digging a hole #shorts",
+  "description": "Three people. One challenge: digging a hole. 365 days later, only one is left standing.\n\nAVERAGE vs DRIVEN vs UNSTOPPABLE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "average",
+   "driven",
+   "unstoppable"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 9,
+  "status": "todo",
+  "words": [
+   "HESITATE",
+   "COMMIT",
+   "ALL-IN"
+  ],
+  "action": "Pulling a heavy truck with a rope",
+  "scene": "truck",
+  "unit": "m",
+  "thoughts": {
+   "d30": "Maybe later.",
+   "d100": "Inch by inch.",
+   "d365": "THE ROAD ENDED. HE DIDN'T."
+  },
+  "title": "HESITATE vs COMMIT vs ALL-IN | 365 Days: Pulling a heavy truck with a rope #shorts",
+  "description": "Three people. One challenge: pulling a heavy truck with a rope. 365 days later, only one is left standing.\n\nHESITATE vs COMMIT vs ALL-IN - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "hesitate",
+   "commit",
+   "all-in"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 10,
+  "status": "todo",
+  "words": [
+   "COMFORT",
+   "DISCIPLINE",
+   "OBSESSION"
+  ],
+  "action": "Walking across a desert",
+  "scene": "desert",
+  "unit": "km",
+  "thoughts": {
+   "d30": "Too hot.",
+   "d100": "One more step.",
+   "d365": "THE HORIZON MOVED."
+  },
+  "title": "COMFORT vs DISCIPLINE vs OBSESSION | 365 Days: Walking across a desert #shorts",
+  "description": "Three people. One challenge: walking across a desert. 365 days later, only one is left standing.\n\nCOMFORT vs DISCIPLINE vs OBSESSION - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "comfort",
+   "discipline",
+   "obsession"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 11,
+  "status": "todo",
+  "words": [
+   "TALKERS",
+   "DOERS",
+   "LEGENDS"
+  ],
+  "action": "Doing push-ups",
+  "scene": "pushups",
+  "unit": "reps",
+  "thoughts": {
+   "d30": "Starting soon.",
+   "d100": "50 more.",
+   "d365": "10,000 AND COUNTING."
+  },
+  "title": "TALKERS vs DOERS vs LEGENDS | 365 Days: Doing push-ups #shorts",
+  "description": "Three people. One challenge: doing push-ups. 365 days later, only one is left standing.\n\nTALKERS vs DOERS vs LEGENDS - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "talkers",
+   "doers",
+   "legends"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 12,
+  "status": "todo",
+  "words": [
+   "SCARED",
+   "CAREFUL",
+   "FEARLESS"
+  ],
+  "action": "Crossing a tightrope",
+  "scene": "rope",
+  "unit": "m",
+  "thoughts": {
+   "d30": "Don't look down.",
+   "d100": "Eyes forward.",
+   "d365": "LOOK DOWN. KEEP WALKING."
+  },
+  "title": "SCARED vs CAREFUL vs FEARLESS | 365 Days: Crossing a tightrope #shorts",
+  "description": "Three people. One challenge: crossing a tightrope. 365 days later, only one is left standing.\n\nSCARED vs CAREFUL vs FEARLESS - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "scared",
+   "careful",
+   "fearless"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 13,
+  "status": "todo",
+  "words": [
+   "SLEEPING",
+   "WAKING",
+   "HUNTING"
+  ],
+  "action": "Running at 5 AM",
+  "scene": "run",
+  "unit": "km",
+  "thoughts": {
+   "d30": "Five more minutes.",
+   "d100": "Alarm. Shoes. Go.",
+   "d365": "THE SUN FOLLOWED HIM."
+  },
+  "title": "SLEEPING vs WAKING vs HUNTING | 365 Days: Running at 5 AM #shorts",
+  "description": "Three people. One challenge: running at 5 am. 365 days later, only one is left standing.\n\nSLEEPING vs WAKING vs HUNTING - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "sleeping",
+   "waking",
+   "hunting"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 14,
+  "status": "todo",
+  "words": [
+   "COMPLAIN",
+   "ADAPT",
+   "CONQUER"
+  ],
+  "action": "Climbing a rope",
+  "scene": "ropeclimb",
+  "unit": "m",
+  "thoughts": {
+   "d30": "It burns.",
+   "d100": "Hands harden.",
+   "d365": "NO TOP. NO LIMIT."
+  },
+  "title": "COMPLAIN vs ADAPT vs CONQUER | 365 Days: Climbing a rope #shorts",
+  "description": "Three people. One challenge: climbing a rope. 365 days later, only one is left standing.\n\nCOMPLAIN vs ADAPT vs CONQUER - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "complain",
+   "adapt",
+   "conquer"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 15,
+  "status": "todo",
+  "words": [
+   "TOMORROW",
+   "TODAY",
+   "NOW"
+  ],
+  "action": "Skipping rope",
+  "scene": "skip",
+  "unit": "jumps",
+  "thoughts": {
+   "d30": "Tomorrow.",
+   "d100": "Today.",
+   "d365": "NO MISSES."
+  },
+  "title": "TOMORROW vs TODAY vs NOW | 365 Days: Skipping rope #shorts",
+  "description": "Three people. One challenge: skipping rope. 365 days later, only one is left standing.\n\nTOMORROW vs TODAY vs NOW - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "tomorrow",
+   "today",
+   "now"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 16,
+  "status": "todo",
+  "words": [
+   "WEAK",
+   "STRONG",
+   "BRUTAL"
+  ],
+  "action": "Carrying a boulder up stairs",
+  "scene": "stairs",
+  "unit": "steps",
+  "thoughts": {
+   "d30": "Too heavy.",
+   "d100": "Step by step.",
+   "d365": "HE CARRIED THE MOUNTAIN."
+  },
+  "title": "WEAK vs STRONG vs BRUTAL | 365 Days: Carrying a boulder up stairs #shorts",
+  "description": "Three people. One challenge: carrying a boulder up stairs. 365 days later, only one is left standing.\n\nWEAK vs STRONG vs BRUTAL - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "weak",
+   "strong",
+   "brutal"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 17,
+  "status": "todo",
+  "words": [
+   "JEALOUS",
+   "INSPIRED",
+   "HUNGRY"
+  ],
+  "action": "Climbing a ladder",
+  "scene": "ladder",
+  "unit": "m",
+  "thoughts": {
+   "d30": "They got lucky.",
+   "d100": "Learn. Climb.",
+   "d365": "THE LADDER WAS HIS."
+  },
+  "title": "JEALOUS vs INSPIRED vs HUNGRY | 365 Days: Climbing a ladder #shorts",
+  "description": "Three people. One challenge: climbing a ladder. 365 days later, only one is left standing.\n\nJEALOUS vs INSPIRED vs HUNGRY - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "jealous",
+   "inspired",
+   "hungry"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 18,
+  "status": "todo",
+  "words": [
+   "PRETEND",
+   "TRY",
+   "DESTROY"
+  ],
+  "action": "Punching a heavy bag",
+  "scene": "boxing",
+  "unit": "punches",
+  "thoughts": {
+   "d30": "My wrist hurts.",
+   "d100": "Jab. Cross. Again.",
+   "d365": "THE BAG BROKE."
+  },
+  "title": "PRETEND vs TRY vs DESTROY | 365 Days: Punching a heavy bag #shorts",
+  "description": "Three people. One challenge: punching a heavy bag. 365 days later, only one is left standing.\n\nPRETEND vs TRY vs DESTROY - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "pretend",
+   "try",
+   "destroy"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 19,
+  "status": "todo",
+  "words": [
+   "EASY",
+   "HARD",
+   "IMPOSSIBLE"
+  ],
+  "action": "Rowing across a lake",
+  "scene": "row",
+  "unit": "km",
+  "thoughts": {
+   "d30": "Just drift.",
+   "d100": "Pull harder.",
+   "d365": "THE LAKE WAS TOO SMALL."
+  },
+  "title": "EASY vs HARD vs IMPOSSIBLE | 365 Days: Rowing across a lake #shorts",
+  "description": "Three people. One challenge: rowing across a lake. 365 days later, only one is left standing.\n\nEASY vs HARD vs IMPOSSIBLE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "easy",
+   "hard",
+   "impossible"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 20,
+  "status": "todo",
+  "words": [
+   "SPECTATOR",
+   "PLAYER",
+   "MACHINE"
+  ],
+  "action": "Shooting baskets",
+  "scene": "hoops",
+  "unit": "shots",
+  "thoughts": {
+   "d30": "Watching is easier.",
+   "d100": "Shot after shot.",
+   "d365": "NEVER MISSED TWICE."
+  },
+  "title": "SPECTATOR vs PLAYER vs MACHINE | 365 Days: Shooting baskets #shorts",
+  "description": "Three people. One challenge: shooting baskets. 365 days later, only one is left standing.\n\nSPECTATOR vs PLAYER vs MACHINE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "spectator",
+   "player",
+   "machine"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 21,
+  "status": "todo",
+  "words": [
+   "COMPARE",
+   "COMPETE",
+   "CREATE"
+  ],
+  "action": "Cycling uphill",
+  "scene": "bike",
+  "unit": "km",
+  "thoughts": {
+   "d30": "They're faster.",
+   "d100": "Beat yesterday.",
+   "d365": "HE BUILT HIS OWN ROAD."
+  },
+  "title": "COMPARE vs COMPETE vs CREATE | 365 Days: Cycling uphill #shorts",
+  "description": "Three people. One challenge: cycling uphill. 365 days later, only one is left standing.\n\nCOMPARE vs COMPETE vs CREATE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "compare",
+   "compete",
+   "create"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 22,
+  "status": "todo",
+  "words": [
+   "DREAMERS",
+   "BUILDERS",
+   "OBSESSED"
+  ],
+  "action": "Stacking a brick wall",
+  "scene": "bricks",
+  "unit": "bricks",
+  "thoughts": {
+   "d30": "Someday.",
+   "d100": "Brick by brick.",
+   "d365": "A WALL NO ONE COULD CLIMB."
+  },
+  "title": "DREAMERS vs BUILDERS vs OBSESSED | 365 Days: Stacking a brick wall #shorts",
+  "description": "Three people. One challenge: stacking a brick wall. 365 days later, only one is left standing.\n\nDREAMERS vs BUILDERS vs OBSESSED - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "dreamers",
+   "builders",
+   "obsessed"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 23,
+  "status": "todo",
+  "words": [
+   "BORED",
+   "CURIOUS",
+   "CONSUMED"
+  ],
+  "action": "Jumping hurdles",
+  "scene": "hurdles",
+  "unit": "hurdles",
+  "thoughts": {
+   "d30": "Pointless.",
+   "d100": "What's next?",
+   "d365": "NO HURDLE LEFT."
+  },
+  "title": "BORED vs CURIOUS vs CONSUMED | 365 Days: Jumping hurdles #shorts",
+  "description": "Three people. One challenge: jumping hurdles. 365 days later, only one is left standing.\n\nBORED vs CURIOUS vs CONSUMED - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "bored",
+   "curious",
+   "consumed"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 24,
+  "status": "todo",
+  "words": [
+   "SOFT",
+   "TOUGH",
+   "SAVAGE"
+  ],
+  "action": "Holding a plank",
+  "scene": "plank",
+  "unit": "sec",
+  "thoughts": {
+   "d30": "I'm done.",
+   "d100": "Shake. Hold.",
+   "d365": "HE FORGOT TIME."
+  },
+  "title": "SOFT vs TOUGH vs SAVAGE | 365 Days: Holding a plank #shorts",
+  "description": "Three people. One challenge: holding a plank. 365 days later, only one is left standing.\n\nSOFT vs TOUGH vs SAVAGE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "soft",
+   "tough",
+   "savage"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 25,
+  "status": "todo",
+  "words": [
+   "DRIFT",
+   "STEER",
+   "FORCE"
+  ],
+  "action": "Pulling a sled through snow",
+  "scene": "sled",
+  "unit": "km",
+  "thoughts": {
+   "d30": "Too cold.",
+   "d100": "Lean in.",
+   "d365": "HE MADE THE TRAIL."
+  },
+  "title": "DRIFT vs STEER vs FORCE | 365 Days: Pulling a sled through snow #shorts",
+  "description": "Three people. One challenge: pulling a sled through snow. 365 days later, only one is left standing.\n\nDRIFT vs STEER vs FORCE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "drift",
+   "steer",
+   "force"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 26,
+  "status": "todo",
+  "words": [
+   "FOLLOW",
+   "LEAD",
+   "CONQUER"
+  ],
+  "action": "Climbing a tower's stairs",
+  "scene": "tower",
+  "unit": "floors",
+  "thoughts": {
+   "d30": "Take the elevator.",
+   "d100": "Floor by floor.",
+   "d365": "THE SKY WAS THE LIMIT."
+  },
+  "title": "FOLLOW vs LEAD vs CONQUER | 365 Days: Climbing a tower's stairs #shorts",
+  "description": "Three people. One challenge: climbing a tower's stairs. 365 days later, only one is left standing.\n\nFOLLOW vs LEAD vs CONQUER - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "follow",
+   "lead",
+   "conquer"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 27,
+  "status": "todo",
+  "words": [
+   "REGRET",
+   "RESOLVE",
+   "REVENGE"
+  ],
+  "action": "Smashing a rock with a sledgehammer",
+  "scene": "hammer",
+  "unit": "hits",
+  "thoughts": {
+   "d30": "What's the point?",
+   "d100": "Hit. Hit. Hit.",
+   "d365": "THE ROCK BECAME DUST."
+  },
+  "title": "REGRET vs RESOLVE vs REVENGE | 365 Days: Smashing a rock with a sledgehammer #shorts",
+  "description": "Three people. One challenge: smashing a rock with a sledgehammer. 365 days later, only one is left standing.\n\nREGRET vs RESOLVE vs REVENGE - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "regret",
+   "resolve",
+   "revenge"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 28,
+  "status": "todo",
+  "words": [
+   "SAFE",
+   "BRAVE",
+   "BOUNDLESS"
+  ],
+  "action": "Crawling under barbed wire",
+  "scene": "crawl",
+  "unit": "m",
+  "thoughts": {
+   "d30": "Too risky.",
+   "d100": "Low and steady.",
+   "d365": "HE WENT FURTHER."
+  },
+  "title": "SAFE vs BRAVE vs BOUNDLESS | 365 Days: Crawling under barbed wire #shorts",
+  "description": "Three people. One challenge: crawling under barbed wire. 365 days later, only one is left standing.\n\nSAFE vs BRAVE vs BOUNDLESS - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "safe",
+   "brave",
+   "boundless"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 29,
+  "status": "todo",
+  "words": [
+   "TIRED",
+   "TOUGH",
+   "TITAN"
+  ],
+  "action": "Carrying logs across a field",
+  "scene": "carry",
+  "unit": "m",
+  "thoughts": {
+   "d30": "My back hurts.",
+   "d100": "One more log.",
+   "d365": "THE FOREST FOLLOWED."
+  },
+  "title": "TIRED vs TOUGH vs TITAN | 365 Days: Carrying logs across a field #shorts",
+  "description": "Three people. One challenge: carrying logs across a field. 365 days later, only one is left standing.\n\nTIRED vs TOUGH vs TITAN - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "tired",
+   "tough",
+   "titan"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ },
+ {
+  "day": 30,
+  "status": "todo",
+  "words": [
+   "ORDINARY",
+   "EXTRAORDINARY",
+   "LEGENDARY"
+  ],
+  "action": "Running a marathon",
+  "scene": "marathon",
+  "unit": "km",
+  "thoughts": {
+   "d30": "It's too far.",
+   "d100": "Mile by mile.",
+   "d365": "42 KM WAS THE WARM-UP."
+  },
+  "title": "ORDINARY vs EXTRAORDINARY vs LEGENDARY | 365 Days: Running a marathon #shorts",
+  "description": "Three people. One challenge: running a marathon. 365 days later, only one is left standing.\n\nORDINARY vs EXTRAORDINARY vs LEGENDARY - which one are you? Comment your answer below.\n\n#shorts #mindset #motivation #stickman",
+  "tags": [
+   "shorts",
+   "mindset",
+   "motivation",
+   "stickman",
+   "discipline",
+   "365 days",
+   "ordinary",
+   "extraordinary",
+   "legendary"
+  ],
+  "comment_bait": "WHICH ONE ARE YOU?"
+ }
+]

@@ -1,0 +1,13 @@
+# Stickman Shorts studio
+
+Goal: 30 vertical "X vs Y vs Z" stickman Shorts (one per day). Plan: `content/plan.json` (+ `content/plan.md`).
+Day 1 (EXCUSES vs EFFORT vs SACRIFICE, mountain) is done: `render.py` -> `out/short.mp4`.
+
+## When the user says "make video"
+1. Pick the first plan entry with status "todo". Say in one line which day/topic.
+2. Research (WebSearch): what is trending/viral in mindset & motivation Shorts; sharpen the title, hook and tags. Update that entry in `plan.json` if research improves it.
+3. Build the scene for the entry's action in `render.py` (generalize it: `--day N` loads the plan entry; words, unit, thought lines come from plan.json; mountain scene already exists, add the new set: bar, boulder, water line, etc.). Keep the 5 rules: dark look + vignette + dust, three white stickmen (third red glow growing), HUD with DAY title + 3 counters, time jumps 30/100/365 days (first quits, second slower, third wins), final "WHICH ONE ARE YOU?" with YOU in red.
+4. Render 720x1280 to `out/day-NN.mp4`, make `out/day-NN-preview.jpg` (8-frame contact sheet), look at it, fix, re-render.
+5. Write `out/day-NN-upload.md`: title, description, tags, pinned comment. Mark entry "done", update `content/plan.md`, commit and push.
+6. Reply short: path to video + upload pack.
+Specs: 30 fps, 38-45 s, no audio, `--full` = 1080x1920. Replies in English, short.
