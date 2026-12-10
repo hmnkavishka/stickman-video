@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """EXCUSES vs EFFORT vs SACRIFICE - climbing a mountain, 365 days.
-Usage: python3 render.py [--full]   ->  out/short.mp4 + out/preview.jpg
+Usage: python3 render.py [--day N] [--full]  ->  out/day-NN.mp4 + out/day-NN-preview.jpg
+Scenes: mountain (day 1), bar (day 2). Words/unit/thoughts come from content/plan.json.
 """
-import argparse, math, os, subprocess, sys
+import argparse, json, math, os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--full", action="store_true", help="render 1080x1920")
+ap.add_argument("--day", type=int, default=1)
 args = ap.parse_args()
+PLAN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "plan.json")))[args.day - 1]
+SCENE, UNIT = PLAN["scene"], PLAN["unit"]
 
 FPS = 30
 DW, DH = 1080, 1920                      # design space
@@ -27,16 +31,17 @@ def F(size):
         _fc[k] = ImageFont.truetype(FONT, k)
     return _fc[k]
 
-WORDS = ["EXCUSES", "EFFORT", "SACRIFICE"]
+WORDS = PLAN["words"]
 CX = [205, 540, 875]                      # lane centres
 WHITE = (246, 242, 234)
 RED = (255, 48, 48)
 
 # ---------------------------------------------------------------- timeline
 DAYS = [(1, 0.0, 12.0), (30, 13.5, 21.0), (100, 22.5, 30.0), (365, 31.5, 39.0)]
-CARDS = [(12.0, 13.5, "30 DAYS", "LATER", "“Not today.”", False),
-         (21.0, 22.5, "100 DAYS", "LATER", "“It’s too hard.”", False),
-         (30.0, 31.5, "365 DAYS", "LATER", "NEVER FINISHED.", True)]
+_th = PLAN["thoughts"]
+CARDS = [(12.0, 13.5, "30 DAYS", "LATER", "\u201c" + _th["d30"] + "\u201d", False),
+         (21.0, 22.5, "100 DAYS", "LATER", "\u201c" + _th["d100"] + "\u201d", False),
+         (30.0, 31.5, "365 DAYS", "LATER", _th["d365"], True)]
 Q0 = 39.0
 
 def smooth(x):
@@ -80,6 +85,8 @@ def day_at(t):
     return None
 
 def char_state(c, di, u, dur):
+    if SCENE == "bar":
+        return bar_state(c, di, u, dur)
     m = mfun(c, di, u, dur)
     sp = (mfun(c, di, u + .05, dur) - mfun(c, di, u - .05, dur)) / .1 * 0.83   # px/s
     ws = wh = 0.0
@@ -92,22 +99,6 @@ def char_state(c, di, u, dur):
     cad = (0.5 + 0.03 * sp) * (1 - 0.3 * fat) * (1 - ws) * (1 - wh) if sp > 0.3 else 0.5 * (1 - ws) * (1 - wh)
     return dict(m=m, ws=ws, wh=wh, fat=fat, slump=slump, cad=cad)
 
-# pre-pass: climbing phase must be integrated over time
-STATE = [None] * NF
-phase = [0.0, 1.3, 2.6]
-for i in range(NF):
-    t = i / FPS
-    d = day_at(t)
-    if d is None:
-        continue
-    di, u, dur = d
-    row = []
-    for c in range(3):
-        s = char_state(c, di, u, dur)
-        phase[c] += s["cad"] * 2 * math.pi / FPS
-        s["ph"] = phase[c]
-        row.append(s)
-    STATE[i] = row
 
 # ---------------------------------------------------------------- skeleton
 def ik(a, t, l1, l2, pref):
@@ -181,6 +172,8 @@ TILT = math.radians(13)
 SC = 1.28   # character scale
 
 def joints_world(c, st, t):
+    if SCENE == "bar":
+        return bar_joints(c, st, t)
     ws, wh = st["ws"], st["wh"]
     wc = max(0.0, 1 - ws - wh)
     acc = {k: [0.0, 0.0] for k in KEYS}
@@ -204,6 +197,96 @@ def joints_world(c, st, t):
         out[k] = (ax + x * ct - y * sn, ay + x * sn + y * ct)
     return out
 
+
+# ---------------------------------------------------------------- bar scene (pull-up bar)
+BAR_Y, FLOOR = 1000, 1700
+SC_BAR = SC if "SC" in globals() else 1.28
+_BAR_RANGES = {0: [(0, 4.5)] + [(4.5, 4.5)] * 3,
+               1: [(0, 12), (12, 90), (90, 300), (300, 600)],
+               2: [(0, 12), (12, 300), (300, 1800), (1800, 3600)]}
+BAR_RELEASE, BAR_G = 4.5, 3800.0
+
+def hang_local(pu, trem, sag, t, c):
+    """pose relative to the bar (hands at y=0), design units before scaling"""
+    shy = 92 * (1 - 0.65 * pu) + 1.2 * math.sin(2 * math.pi * 0.4 * t + c)
+    tx = trem * 0.6 * math.sin(2 * math.pi * 8.5 * t + c)
+    ty = trem * 0.6 * math.sin(2 * math.pi * 7.3 * t + 2 * c)
+    sh = (tx * 0.5, shy + ty)
+    head = (sh[0], sh[1] - 34 - 26 * pu)
+    hip = (sh[0] * 0.6, sh[1] + 74)
+    hands = [(-17, 0), (17, 0)]
+    feet = [(-9 - 3 * sag, hip[1] + 112 - 24 * sag), (9 + 3 * sag, hip[1] + 112 - 24 * sag)]
+    J = dict(hip=hip, sh=sh, head=head)
+    limbs(J, hip, sh, feet, hands, [(-1, .15), (1, .15)], [(-1, .6), (1, .6)])
+    return J
+
+_FOOT0 = max(hang_local(0.1, 0, 0, 0, 0)["fL"][1], hang_local(0.1, 0, 0, 0, 0)["fR"][1])
+BAR_DMAX = FLOOR - (BAR_Y + SC_BAR * _FOOT0)
+
+def bar_state(c, di, u, dur):
+    ws = wh = 0.0
+    dy = 0.0
+    pu = trem = sag = slump = sway = 0.0
+    m0, m1 = _BAR_RANGES[c][di]
+    if c == 0:
+        m = min(u, 4.5) if di == 0 else 4.5
+        if di == 0:
+            pu = 0.1 * (1 - smooth((u - 2.0) / 2.5))
+            trem = 0.8 + 3.0 * smooth((u - 2.5) / 2.0)
+            tau = max(0.0, u - BAR_RELEASE)
+            dy = min(0.5 * BAR_G * tau * tau, BAR_DMAX)
+            if tau > 0:
+                trem = 0
+            ws = smooth((u - (BAR_RELEASE + 0.55)) / 0.7)
+        else:
+            ws, dy, slump = 1.0, BAR_DMAX, [0, .3, .7, 1.0][di]
+    elif c == 1:
+        m = m0 + (m1 - m0) * u / dur
+        pu = [0.12, 0.08, 0.04, 0.0][di]
+        trem = [1.0, 1.8, 2.6, 3.6][di]
+        sag = [0.0, 0.3, 0.6, 1.0][di]
+        sway = 0.02
+    else:
+        m = m0 + (m1 - m0) * u / dur
+        pu = [0.1, 0.2, 0.3, 0.4][di]
+        trem = 0.5
+        sway = 0.012
+        if di == 3:
+            wh = smooth((u - 6.0) / 0.8)
+            pu += 0.55 * wh
+    return dict(m=m, ws=ws, wh=wh, dy=dy, pu=pu, trem=trem, sag=sag, slump=slump, sway=sway, cad=0.0)
+
+def bar_joints(c, st, t):
+    cx = CX[c]
+    L = hang_local(st["pu"], st["trem"], st["sag"], t, c)
+    ang = st["sway"] * math.sin(2 * math.pi * 0.35 * t + c)
+    ca, sa = math.cos(ang), math.sin(ang)
+    hang = {k: (cx + SC_BAR * (x * ca - y * sa), BAR_Y + st["dy"] + SC_BAR * (x * sa + y * ca))
+            for k, (x, y) in L.items()}
+    ws = st["ws"]
+    if ws <= 1e-4:
+        return hang
+    sit = pose_sit(t, st["slump"])
+    sit = {k: (cx - 10 + SC_BAR * x, FLOOR + SC_BAR * y) for k, (x, y) in sit.items()}
+    return {k: (hang[k][0] * (1 - ws) + sit[k][0] * ws, hang[k][1] * (1 - ws) + sit[k][1] * ws) for k in KEYS}
+
+# pre-pass: climbing phase must be integrated over time
+STATE = [None] * NF
+phase = [0.0, 1.3, 2.6]
+for i in range(NF):
+    t = i / FPS
+    d = day_at(t)
+    if d is None:
+        continue
+    di, u, dur = d
+    row = []
+    for c in range(3):
+        s = char_state(c, di, u, dur)
+        phase[c] += s["cad"] * 2 * math.pi / FPS
+        s["ph"] = phase[c]
+        row.append(s)
+    STATE[i] = row
+
 # ---------------------------------------------------------------- backgrounds
 def make_backgrounds():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -215,7 +298,22 @@ def make_backgrounds():
     md = ImageDraw.Draw(m)
     e = Image.new("L", (W * 2, H * 2), 0)
     ed = ImageDraw.Draw(e)
+    bm = Image.new("L", (W * 2, H * 2), 0)
+    bd = ImageDraw.Draw(bm)
+    def line(dr, a, b, w):
+        pa, pb = (a[0] * S * 2, a[1] * S * 2), (b[0] * S * 2, b[1] * S * 2)
+        dr.line([pa, pb], fill=255, width=int(w * S * 2))
+        r = w * S
+        for p in (pa, pb):
+            dr.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=255)
     for cx in CX:
+        if SCENE == "bar":
+            if cx == CX[0]:   # one shared bar, two posts, one floor line
+                line(ed, (30, FLOOR), (1050, FLOOR), 8)
+                line(ed, (45, FLOOR), (45, BAR_Y), 12)
+                line(ed, (1035, FLOOR), (1035, BAR_Y), 12)
+                line(bd, (45, BAR_Y), (1035, BAR_Y), 18)
+            continue
         pts = [(cx - 150, 1760), (cx + 70, 930), (cx + 140, 1760)]
         sp = [(x * S * 2, y * S * 2) for x, y in pts]
         md.polygon(sp, fill=255)
@@ -227,13 +325,15 @@ def make_backgrounds():
     e = np.asarray(e.resize((W, H), Image.BOX), np.float32)[..., None] / 255
     scene = base * (1 - m) + np.array([20, 20, 25], np.float32) * m
     scene = scene * (1 - e) + np.array([84, 80, 76], np.float32) * e
+    b = np.asarray(bm.resize((W, H), Image.BOX), np.float32)[..., None] / 255
+    scene = scene * (1 - b) + np.array([170, 166, 158], np.float32) * b
 
     # warm spotlights from below
     light = np.zeros((H, W, 3), np.float32)
     for cx in CX:
         g = np.exp(-(((xd - cx) ** 2) / (2 * 210 ** 2) + ((yd - 1980) ** 2) / (2 * 760 ** 2)))
         light += g[..., None] * np.array([255, 150, 60], np.float32) * 0.42
-    scene = scene + light * (0.55 + 0.45 * m)
+    scene = scene + light * ((0.55 + 0.45 * m) if SCENE != "bar" else 0.8)
 
     vr = np.sqrt(((xd - 540) / 540) ** 2 + ((yd - 960) / 960) ** 2)
     vig = np.clip(1.0 - 0.5 * vr ** 2, 0.25, 1.0)[..., None]
@@ -343,11 +443,13 @@ def draw_hud(d, row, di, u):
         frozen = st["ws"]
         ncol = tuple(int(v * (1 - 0.55 * frozen)) for v in WHITE)
         size = 100
+        while size > 50 and F(size).getlength(num) + F(size * .42).getlength(" " + UNIT) > 330 * S:
+            size -= 4
         fn = F(size)
-        total = fn.getlength(num) + F(44).getlength(" m")
+        total = fn.getlength(num) + F(size * .42).getlength(" " + UNIT)
         x = CX[c] * S - total / 2
         d.text((x, 440 * S), num, font=fn, fill=ncol, anchor="ls")
-        d.text((x + fn.getlength(num), 440 * S), " m", font=F(44), fill=tuple(int(v * .6) for v in ncol), anchor="ls")
+        d.text((x + fn.getlength(num), 440 * S), " " + UNIT, font=F(size * .42), fill=tuple(int(v * .6) for v in ncol), anchor="ls")
 
 def draw_card(d, c_idx, u, dur):
     t0, t1, l1, l2, thought, red = CARDS[c_idx]
@@ -413,13 +515,15 @@ def compose(i):
 
 # ---------------------------------------------------------------- render
 os.makedirs("out", exist_ok=True)
+OUT_MP4 = f"out/day-{args.day:02d}.mp4"
+OUT_JPG = f"out/day-{args.day:02d}-preview.jpg"
 SHEET_T = [1.8, 8.0, 12.75, 18.0, 27.0, 35.0, 38.3, 41.5]
 SHEET_I = {int(t * FPS): t for t in SHEET_T}
 shots = {}
 ff = subprocess.Popen(
     ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
      "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17",
-     "-preset", "medium", "-movflags", "+faststart", "out/short.mp4"], stdin=subprocess.PIPE)
+     "-preset", "medium", "-movflags", "+faststart", OUT_MP4], stdin=subprocess.PIPE)
 for i in range(NF):
     fr = compose(i)
     if i in SHEET_I:
@@ -436,5 +540,5 @@ sheet = Image.new("RGB", (tw * 4 + 5 * 6, th * 2 + 3 * 6), (40, 40, 40))
 for n, i in enumerate(sorted(shots)):
     im = shots[i].resize((tw, th), Image.LANCZOS)
     sheet.paste(im, (6 + (n % 4) * (tw + 6), 6 + (n // 4) * (th + 6)))
-sheet.save("out/preview.jpg", quality=90)
-print("out/short.mp4")
+sheet.save(OUT_JPG, quality=90)
+print(OUT_MP4)

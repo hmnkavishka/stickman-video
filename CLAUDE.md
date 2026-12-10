@@ -1,7 +1,7 @@
 # Stickman Shorts studio
 
 Goal: 30 vertical "X vs Y vs Z" stickman Shorts (one per day). Plan: `content/plan.json` (+ `content/plan.md`).
-Day 1 (EXCUSES vs EFFORT vs SACRIFICE, mountain) is done: `render.py` -> `out/short.mp4`.
+Done: day 1 (mountain), day 2 (bar). Render with `python3 render.py --day N [--full]` -> `out/day-NN.mp4`. Scenes implemented: `mountain`, `bar`; add new ones next to `bar_state`/`bar_joints` in render.py (dispatch on `SCENE`).
 
 ## When the user says "make video"
 1. Pick the first plan entry with status "todo". Say in one line which day/topic.
