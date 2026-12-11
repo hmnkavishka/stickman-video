@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EXCUSES vs EFFORT vs SACRIFICE - climbing a mountain, 365 days.
 Usage: python3 render.py [--day N] [--full]  ->  out/day-NN.mp4 + out/day-NN-preview.jpg
-Scenes: mountain (day 1), bar (day 2). Words/unit/thoughts come from content/plan.json.
+Scenes: mountain (day 1), bar (day 2), boulder (day 3). Words/unit/thoughts come from content/plan.json.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np
@@ -85,6 +85,8 @@ def day_at(t):
     return None
 
 def char_state(c, di, u, dur):
+    if SCENE == "boulder":
+        return boulder_state(c, di, u, dur)
     if SCENE == "bar":
         return bar_state(c, di, u, dur)
     m = mfun(c, di, u, dur)
@@ -172,6 +174,8 @@ TILT = math.radians(13)
 SC = 1.28   # character scale
 
 def joints_world(c, st, t):
+    if SCENE == "boulder":
+        return boulder_joints(c, st, t)
     if SCENE == "bar":
         return bar_joints(c, st, t)
     ws, wh = st["ws"], st["wh"]
@@ -270,6 +274,182 @@ def bar_joints(c, st, t):
     sit = {k: (cx - 10 + SC_BAR * x, FLOOR + SC_BAR * y) for k, (x, y) in sit.items()}
     return {k: (hang[k][0] * (1 - ws) + sit[k][0] * ws, hang[k][1] * (1 - ws) + sit[k][1] * ws) for k in KEYS}
 
+
+
+# ---------------------------------------------------------------- boulder scene (push a boulder uphill)
+# the camera follows the boulder: the hill scrolls under it. Doubt loses it, Hope stalls, Rage tops the crest.
+A_ANG = math.radians(24)
+COSA, SINA, TANA = math.cos(A_ANG), math.sin(A_ANG), math.tan(A_ANG)
+PXM = 0.62                  # screen px of slope per metre
+LP = 1000 * PXM             # slope length to the crest
+BR = 95                     # boulder radius
+BSC = 1.15                  # character scale in this scene
+CONTACT = (75, 1150)        # boulder contact point, x relative to lane centre
+TICK = 60
+_B_RANGES = {1: [(0, 90), (90, 230), (230, 380), (380, 520)],
+             2: [(0, 150), (150, 420), (420, 720), (720, 1000)]}
+DOUBT_MAX, DOUBT_LOSE = 40.0, 3.4
+
+def b_fwd(c, di, u, dur):
+    u = min(max(u, 0.0), dur)
+    if c == 0:
+        return DOUBT_MAX * smooth(u / 3.0) if di == 0 else DOUBT_MAX
+    m0, m1 = _B_RANGES[c][di]
+    if c == 1:
+        return m0 + (m1 - m0) * prof(u / dur, 0.1 if di == 0 else 0, 0.4 if di == 3 else 0)
+    if di == 3:
+        return m0 + (m1 - m0) * prof(u / SUMMIT_T, 0, 0.35)
+    return m0 + (m1 - m0) * prof(u / dur, 0.08 if di == 0 else 0, 0)
+
+def boulder_state(c, di, u, dur):
+    m = b_fwd(c, di, u, dur)
+    s, ws, wh, bx, nb = m, 0.0, 0.0, 0.0, 0.0
+    fat = [0, .3, .6, 1.0][di] if c == 1 else 0.0
+    slump = [0, .3, .7, 1.0][di] if c == 0 else 0.0
+    if c == 0:
+        if di == 0:
+            tau = u - DOUBT_LOSE
+            if tau > 0:
+                s = DOUBT_MAX * (1 - min(1.0, tau / 0.9) ** 2)
+                ws = smooth((tau - 0.3) / 0.8)
+        else:
+            s, ws = 0.0, 1.0
+    if c == 2 and di == 3:
+        tau = u - SUMMIT_T
+        if tau > 0:
+            bx = 600 * tau * tau
+            nb = smooth(tau / 0.5)
+        wh = smooth((u - SUMMIT_T - 0.6) / 0.9)
+    sp = (b_fwd(c, di, u + .05, dur) - b_fwd(c, di, u - .05, dur)) / .1 * PXM
+    cad = (0.5 + 0.03 * sp) * (1 - 0.3 * fat) * (1 - ws) * (1 - wh) if sp > 0.3 else 0.5 * (1 - ws) * (1 - wh)
+    return dict(m=m, s=s, ws=ws, wh=wh, bx=bx, nb=nb, fat=fat, slump=slump, cad=cad)
+
+def b_surf_y(cx, sp, x):
+    cxp, cyp = cx + CONTACT[0], CONTACT[1]
+    c0x, c0y = cxp - sp * COSA, cyp + sp * SINA
+    c1x, c1y = cxp + (LP - sp) * COSA, cyp - (LP - sp) * SINA
+    if x <= c0x:
+        return c0y
+    if x >= c1x:
+        return c1y
+    return cyp - (x - cxp) * TANA
+
+def ball_center(cx, st):
+    nb = st["nb"]
+    nx, ny = -SINA * (1 - nb), -COSA * (1 - nb) - nb
+    return (cx + CONTACT[0] + nx * BR + st["bx"], CONTACT[1] + ny * BR)
+
+def boulder_joints(c, st, t):
+    cx = CX[c]
+    sp = st["s"] * PXM
+    ws, wh, fat = st["ws"], st["wh"], st["fat"]
+    ctr = ball_center(cx, st)
+    ctr = (ctr[0] - st["bx"] * (1 if c == 2 else 0), ctr[1]) if c == 2 else ctr
+    T = (ctr[0] - 0.7 * BR, ctr[1] - 0.7 * BR)
+    ph = st["ph"]
+    hipx = T[0] - 98
+    bob = 3 * math.sin(2 * ph) * (1 + fat)
+    hip = (hipx, b_surf_y(cx, sp, hipx) - 100 + bob + 6 * fat)
+    sh = (hip[0] + 26 + 8 * fat, hip[1] - 78 + 4 * fat)
+    head = (sh[0] + 9, sh[1] - 44 + 5 * fat)
+    feet = []
+    for side in (0, 1):
+        p = ph + math.pi * side
+        fx = hip[0] + 12 - 30 * math.cos(p)
+        feet.append((fx, b_surf_y(cx, sp, fx) - 20 * max(0, math.sin(p))))
+    hands = [(T[0], T[1] - 12), (T[0] + 6, T[1] + 14)]
+    push = dict(hip=hip, sh=sh, head=head)
+    for side in (0, 1):
+        k, f = ik(hip, feet[side], LEG * BSC, LEG * BSC, (1, -.2))
+        e, h = ik(sh, hands[side], ARM * BSC, ARM * BSC, (-.3, 1))
+        n = "LR"[side]
+        push["k" + n], push["f" + n], push["e" + n], push["h" + n] = k, f, e, h
+    pw = max(0.0, 1 - ws - wh)
+    acc = {k: [push[k][0] * pw, push[k][1] * pw] for k in KEYS}
+    for w, fn, ax in ((ws, lambda: pose_sit(t, st["slump"]), cx - 120),
+                      (wh, lambda: pose_cheer(t), cx + 115)):
+        if w <= 1e-4:
+            continue
+        L = fn()
+        ay = b_surf_y(cx, sp, ax)
+        for k in KEYS:
+            acc[k][0] += (ax + BSC * L[k][0]) * w
+            acc[k][1] += (ay + BSC * L[k][1]) * w
+    return {k: tuple(v) for k, v in acc.items()}
+
+_FADE = {}
+def lane_fade(c):
+    if c not in _FADE:
+        xd = (CX[c] - CROP_X) + (np.arange(PW) + .5) / S
+        yd = CROP_Y + (np.arange(PH_) + .5) / S
+        fx = np.clip((178 - np.abs(xd - CX[c])) / 60, 0, 1)
+        fy = np.clip((1600 - yd) / 300, 0, 1)
+        _FADE[c] = (fy[:, None] * fx[None, :]).astype(np.float32)
+    return _FADE[c]
+
+def paste_color(arr, mask, c, color, light, over=1.0):
+    cx = CX[c]
+    x0 = int(round((cx - CROP_X) * S)); y0 = int(round(CROP_Y * S))
+    xa, ya = max(x0, 0), max(y0, 0)
+    xb, yb = min(x0 + PW, W), min(y0 + PH_, H)
+    if xa >= xb or ya >= yb:
+        return
+    sub = mask[ya - y0:yb - y0, xa - x0:xb - x0][..., None] * over
+    col = np.array(color, np.float32) * VIGA[ya:yb, xa:xb] + LIGHTV[ya:yb, xa:xb] * light
+    reg = arr[ya:yb, xa:xb]
+    reg *= (1 - sub)
+    reg += sub * col
+
+def draw_terrain_ball(arr, c, st):
+    cx = CX[c]
+    sp = st["s"] * PXM
+    ox, oy = cx - CROP_X, CROP_Y
+    P = lambda x, y: ((x - ox) * K, (y - oy) * K)
+    size = (PW * SS, PH_ * SS)
+    fill, edge, tick = (Image.new("L", size, 0) for _ in range(3))
+    fd, ed, td = ImageDraw.Draw(fill), ImageDraw.Draw(edge), ImageDraw.Draw(tick)
+    c0x = cx + CONTACT[0] - sp * COSA
+    c1x = cx + CONTACT[0] + (LP - sp) * COSA
+    xs = sorted({cx - 200, cx + 200} | {x for x in (c0x, c1x) if cx - 200 < x < cx + 200})
+    poly = [(x, b_surf_y(cx, sp, x)) for x in xs]
+    fd.polygon([P(*p) for p in poly] + [P(cx + 200, 1840), P(cx - 200, 1840)], fill=255)
+    ed.line([P(*p) for p in poly], fill=255, width=int(8 * K), joint="curve")
+    k0 = int(math.floor((sp - 260) / TICK)); k1 = int(math.ceil((sp + 260) / TICK))
+    for k in range(k0, k1 + 1):
+        pos = k * TICK
+        if pos < 0 or pos > LP:
+            continue
+        x = cx + CONTACT[0] + (pos - sp) * COSA
+        y = CONTACT[1] - (pos - sp) * SINA
+        td.line([P(x, y), P(x + SINA * 20, y + COSA * 20)], fill=255, width=int(5 * K))
+    fade = lane_fade(c)
+    ds = lambda im: np.asarray(im.resize((PW, PH_), Image.BOX), np.float32) / 255 * fade
+    paste_color(arr, ds(fill), c, (20, 20, 25), 0.9)
+    paste_color(arr, ds(tick), c, (80, 76, 72), 0.9)
+    paste_color(arr, ds(edge), c, (84, 80, 76), 0.9)
+    # boulder
+    ctr = ball_center(cx, st)
+    roll = (st["s"] * PXM + st["bx"]) / BR
+    bf, br_, bc = (Image.new("L", size, 0) for _ in range(3))
+    cp = P(*ctr)
+    r = BR * K
+    ImageDraw.Draw(bf).ellipse([cp[0] - r, cp[1] - r, cp[0] + r, cp[1] + r], fill=255)
+    ImageDraw.Draw(br_).ellipse([cp[0] - r, cp[1] - r, cp[0] + r, cp[1] + r], outline=255, width=int(6 * K))
+    cd = ImageDraw.Draw(bc)
+    for a0 in (0.0, 2.1, 4.2):
+        a = roll + a0
+        p1 = (cp[0] + math.cos(a) * 0.2 * r, cp[1] + math.sin(a) * 0.2 * r)
+        p2 = (cp[0] + math.cos(a) * 0.62 * r, cp[1] + math.sin(a) * 0.62 * r)
+        p3 = (cp[0] + math.cos(a + .35) * 0.88 * r, cp[1] + math.sin(a + .35) * 0.88 * r)
+        p4 = (cp[0] + math.cos(a - .4) * 0.85 * r, cp[1] + math.sin(a - .4) * 0.85 * r)
+        w = int(5 * K)
+        cd.line([p1, p2, p3], fill=255, width=w)
+        cd.line([p2, p4], fill=255, width=w)
+    ds2 = lambda im: np.asarray(im.resize((PW, PH_), Image.BOX), np.float32) / 255
+    paste_color(arr, ds2(bf), c, (66, 63, 60), 0.7)
+    paste_color(arr, ds2(bc) * ds2(bf), c, (26, 24, 24), 0.0)
+    paste_color(arr, ds2(br_), c, (178, 172, 162), 0.9)
+
 # pre-pass: climbing phase must be integrated over time
 STATE = [None] * NF
 phase = [0.0, 1.3, 2.6]
@@ -307,8 +487,8 @@ def make_backgrounds():
         for p in (pa, pb):
             dr.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=255)
     for cx in CX:
-        if SCENE == "bar":
-            if cx == CX[0]:   # one shared bar, two posts, one floor line
+        if SCENE != "mountain":
+            if SCENE == "bar" and cx == CX[0]:   # one shared bar, two posts, one floor line
                 line(ed, (30, FLOOR), (1050, FLOOR), 8)
                 line(ed, (45, FLOOR), (45, BAR_Y), 12)
                 line(ed, (1035, FLOOR), (1035, BAR_Y), 12)
@@ -337,8 +517,13 @@ def make_backgrounds():
 
     vr = np.sqrt(((xd - 540) / 540) ** 2 + ((yd - 960) / 960) ** 2)
     vig = np.clip(1.0 - 0.5 * vr ** 2, 0.25, 1.0)[..., None]
+    global LIGHTV, VIGA
+    LIGHTV = light * vig
+    VIGA = vig
     plain = base * vig
     scene = scene * vig
+    if SCENE == "boulder":
+        scene = plain + LIGHTV * 0.3
     return np.clip(scene, 0, 255), np.clip(plain, 0, 255)
 
 BG_SCENE, BG_PLAIN = make_backgrounds()
@@ -411,6 +596,8 @@ def draw_characters(arr, i, t):
     gscale = 0.35 + 0.85 * min(t / 39.0, 1.0) + 0.07 * math.sin(2 * math.pi * 0.5 * t)
     gscale += 0.45 * row[2]["wh"]
     for c in range(3):
+        if SCENE == "boulder":
+            draw_terrain_ball(arr, c, row[c])
         J = joints_world(c, row[c], t)
         small = char_mask(J, CX[c])
         a = np.asarray(small, np.float32) / 255.0

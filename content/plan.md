@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 1 | EXCUSES vs EFFORT vs SACRIFICE | Climbing a mountain | done |
 | 2 | QUIT vs SLOW vs OBSESSED | Hanging on a pull-up bar | done |
-| 3 | DOUBT vs HOPE vs RAGE | Pushing a giant boulder uphill | todo |
+| 3 | DOUBT vs HOPE vs RAGE | Pushing a giant boulder uphill | done |
 | 4 | FEAR vs COURAGE vs RECKLESS | Swimming across an ocean | todo |
 | 5 | LAZY vs CONSISTENT vs RELENTLESS | Running laps on a track | todo |
 | 6 | WISHING vs WORKING vs BURNING | Lifting a barbell | todo |
