@@ -1,0 +1,242 @@
+# day|slot|closing line|theme
+# then 3 story lines: left|right|scene|gold punchline
+1|A|MOTIVATION IS A MOOD. DISCIPLINE IS A CHOICE.|discipline
+Mood-Driven|Plan-Driven|5 AM alarm rings; one stares at it, the other is already lifting|ACT, THEN FEEL.
+Tomorrow|Today|two calendars; one stays blank, the other fills with ticks|TOMORROW STAYS EMPTY.
+Waiting|Building|one sits on a bench, the other stacks one brick a day into a wall|WALLS GET BUILT, NOT WISHED.
+1|B|SMALL STEPS BEAT BIG TALK.|action
+Talker|Doer|speech bubbles pile up vs bricks pile up|WORDS WEIGH NOTHING.
+Big Leap|Small Steps|one jumps a gap and falls, the other lays stepping stones|STONES BEAT LEAPS.
+Perfectionist|Finisher|one polishes a single brick forever, the other finishes a house|DONE BEATS PERFECT.
+2|A|SHOW UP WHEN IT'S BORING.|consistency
+Sprinter|Steady|one explodes then collapses at 100 m, the other walks 1000 m|SLOW KEEPS GOING.
+Fresh Start|Every Day|one lights a huge fire that dies, the other feeds a small flame daily|FLAMES NEED FEEDING.
+Skipped Day|Showed Up|a chain with one missing link vs an unbroken chain|DON'T BREAK THE CHAIN.
+2|B|PATIENCE IS A SKILL.|patience
+Seed|Seed|one digs it up every day to check, the other waters and waits|STOP DIGGING IT UP.
+Rush|Wait|one pulls a cake from the oven at minute 2, the other at minute 30|TIME IS AN INGREDIENT.
+Quit at 99|Kept Going|two miners; one stops a metre from gold, the other hits it|GOLD HIDES LAST.
+3|A|WHERE ATTENTION GOES, LIFE GOES.|focus
+Scattered|Focused|one chases five balloons, the other holds one string|ONE STRING. ONE SKY.
+Phone|Book|a notification buzzes; one looks, one turns the page|GUARD YOUR ATTENTION.
+Busy|Productive|one runs on a treadmill, the other runs on a road|MOTION IS NOT PROGRESS.
+3|B|CUT THE NOISE.|focus
+Ten Goals|One Goal|one shoots ten arrows at once, the other draws one arrow|AIM BEFORE YOU SHOOT.
+Multitask|Single-Task|one juggles and drops, the other carries one box to the end|ONE THING. FULLY.
+Noise|Signal|crowd shouting around one, the other wears silence|SILENCE IS A SUPERPOWER.
+4|A|FEAR IS A DOOR, NOT A WALL.|fear
+Waits Until Ready|Starts Scared|one stands at a diving board for years, the other jumps|READY IS A MYTH.
+Fear Won|Fear Felt|one turns back at a dark tunnel, the other walks through it|WALK THROUGH IT.
+What If It Fails|What If It Works|two coins; one shows the fall, the other the climb|ASK THE OTHER QUESTION.
+4|B|ACTION KILLS ANXIETY.|fear
+Overthinks|Tries|one builds a bridge in his head, the other crosses a plank|THINKING IS NOT CROSSING.
+Hides|Shows Up|one in a box, the other on a stage with shaking knees|SHAKING STILL COUNTS.
+Safe|Brave|a harbor ship vs a ship at sea|SHIPS ARE BUILT FOR SEAS.
+5|A|FAILURE IS TUITION.|failure
+Fell Once|Fell Fifty|one stays down after a fall, the other stands up and counts scars|SCARS ARE RECEIPTS.
+Blames|Learns|one kicks the wall, the other studies the crack|STUDY THE CRACK.
+Avoids Losing|Risks Losing|one never plays, the other loses a lot then wins big|NO GAME, NO WIN.
+5|B|EVERY MASTER WAS A BEGINNER.|failure
+First Try|Ten Thousandth|a wobbly line vs a perfect line|REPS DRAW MASTERS.
+Embarrassed|Curious|one hides a mistake, the other posts it|MISTAKES ARE DATA.
+Crash|Rebuild|a sandcastle; one walks off, one rebuilds higher|REBUILD BIGGER.
+6|A|GROWTH LIVES OUTSIDE COMFORT.|comfort
+Couch|Gym Floor|one sinks into a couch, the other rises with a bar|COMFORT COSTS LATER.
+Same Path|New Path|one walks a worn circle, the other cuts a new trail|NEW PATH, NEW VIEW.
+Warm Bed|Cold Morning|one pulls blankets up, the other steps into dawn|THE WIN IS EARLY.
+6|B|EASY NOW. HARD LATER.|comfort
+Skips Hard Thing|Does Hard Thing|two backpacks; one light now, heavy later, and reverse|CHOOSE WHICH HEAVY.
+Soft Hands|Calloused Hands|a pillow vs a hammer|HANDS TELL THE STORY.
+Shortcut|Long Way|one cuts across a field and gets stuck, the other arrives|SHORTCUTS BITE BACK.
+7|A|TIME IS THE ONLY EQUALIZER.|time
+Wasted Hour|Used Hour|two hourglasses; one pours out, one pours into a jar|SAME 24 HOURS.
+Someday|This Year|a calendar page flips 10 years vs a page filled|SOMEDAY HAS NO DATE.
+1 Percent Worse|1 Percent Better|two curves over 365 days; one decays, one explodes|1 PERCENT COMPOUNDS.
+7|B|HABITS WRITE YOUR FUTURE.|habits
+Bad Habit|Good Habit|one drips a leak into a bucket, the other drips water into a plant|DROPS BECOME OCEANS.
+Daily Scroll|Daily Read|one thumb scroll vs one page, a year later a tower of books|YOUR YEAR, YOUR TOWER.
+Quit Early|Stayed|two plants; one dug up, one grows into a tree|ROOTS TAKE TIME.
+8|A|MONEY FOLLOWS HABITS.|money
+Spender|Investor|one buys coffee daily, the other plants coins that become a tree|PLANT, DON'T POUR.
+Paid Today|Paid Later|one eats the marshmallow, the other gets four|DELAY. MULTIPLY.
+Broke Mindset|Builder Mindset|one waits for a rich boss, the other lays a first brick|OWN SOMETHING.
+8|B|WEALTH IS BUILT QUIETLY.|money
+Show Off|Stay Quiet|a loud balloon pops, a quiet snowball grows|SNOWBALLS WIN.
+Debt|Savings|one pulls a rock chain, the other collects feathers into a wing|TRAVEL LIGHT.
+Salary Only|Skill Stack|one ladder rung vs a staircase of skills|STACK SKILLS.
+9|A|EXCUSES SOUND LIKE REASONS.|excuses
+No Time|Made Time|one points at a clock, the other carves a slot in it|TIME IS A PRIORITY.
+Not Ready|Started Anyway|a sign says WAIT; one waits, one walks past it|SIGNS DON'T STOP YOU.
+Blame Others|Own It|one points a finger, the other holds the steering wheel|DRIVE YOUR LIFE.
+9|B|OWN THE OUTCOME.|ownership
+Complain|Fix|one stares at a leaking roof, the other climbs up with a hammer|FIX THE ROOF.
+Victim|Author|one is moved on a stage like a puppet, the other writes the script|PICK UP THE PEN.
+Luck|Work|one waits under a tree for fruit, the other climbs|FRUIT IS HIGH.
+10|A|BELIEVE FIRST. PROOF FOLLOWS.|confidence
+Doubts Self|Trusts Self|one shrinks under a shadow, the other grows tall|SELF-TALK SHAPES SIZE.
+Mirror Says No|Mirror Says Go|two mirrors; two reflections|BE YOUR OWN COACH.
+Asks Permission|Takes Action|one waits at a closed door, the other builds a door|BUILD YOUR OWN DOOR.
+10|B|CONFIDENCE IS EARNED IN REPS.|confidence
+Never Tried|Tried 100x|a blank page vs a wall of drawings|PRACTICE IS PROOF.
+Compares|Competes With Self|two runners; one looks sideways and trips, one looks at his own time|RACE YESTERDAY.
+Hides|Speaks|a shaky mic vs a steady voice after 100 talks|VOICES GET LOUDER.
+11|A|TALENT IS A HEAD START. EFFORT WINS THE RACE.|effort
+Talented|Hardworking|a rabbit naps, a tortoise walks|NAP LOSES RACES.
+Natural|Practiced|a sketch tossed in a drawer vs a stack of notebooks|NOTEBOOKS BEAT NATURE.
+Quit Easy|Stayed Hard|a short door vs a long corridor to a golden door|HARD HALLWAYS, GOLD DOORS.
+11|B|OUTWORK YOUR DOUBT.|effort
+Day 1|Day 1000|two same stick figures, one ripped and smiling|1000 DAYS TRANSFORMS.
+Sleeps In|Wakes Up|a sun rising on one house only|SUN LIKES EARLY.
+Average|Obsessed|one lifts 3 reps, the other lifts until the bar bends|EXTRA REP, EXTRA YOU.
+12|A|REST IS PART OF THE PLAN.|energy
+Burnout|Balanced|a candle burned at both ends vs a lantern|LANTERNS LAST.
+Never Stops|Rests Then Returns|one runs and collapses, the other sleeps and sprints|SLEEP SHARPENS AXES.
+Empty Cup|Full Cup|one pours from empty, the other from a full jug|FILL YOURSELF FIRST.
+12|B|PROTECT YOUR ENERGY.|energy
+Says Yes To All|Says No|one holds 10 boxes and falls, the other holds one|NO IS A FULL SENTENCE.
+Energy Vampires|Energy Givers|a leaching bat vs a battery charger|CHOOSE YOUR CHARGERS.
+Chaos|Routine|a tangled thread vs a straight thread|ROUTINES FREE YOU.
+13|A|STAY IN YOUR OWN LANE.|comparison
+Looks Sideways|Looks Ahead|one runner turns head and crashes into a hurdle|EYES ON YOUR LANE.
+Their Highlights|Your Behind-the-Scenes|a shiny poster vs a messy workshop|POSTERS HIDE WORKSHOPS.
+Envy|Admire|one burns green, the other learns from the winner|LEARN FROM WINNERS.
+13|B|COMPARE TO YESTERDAY.|comparison
+Ranked Last|Improved Daily|a podium vs a staircase of days|PROGRESS IS PERSONAL.
+Copy|Create|a photocopy machine vs a painter|ORIGINALS GET REMEMBERED.
+Late Bloomer|Never Bloomed|a flower opening in winter vs a bud never watered|BLOOM ON YOUR CLOCK.
+14|A|HATERS ARE JUST SPECTATORS.|criticism
+Hears Haters|Hears the Goal|a crowd shouting vs one headphones-on runner|TUNE THEM OUT.
+Boo|Build|a stage with a thrown tomato; one cries, one makes ketchup|TURN IT INTO SAUCE.
+Opinion|Fact|a thousand speech bubbles vs one trophy|BUBBLES POP.
+14|B|CRITICS DON'T BUILD STATUES.|criticism
+Critic|Creator|a thrown stone becomes a step in the creator's tower|STONES BECOME STAIRS.
+Tears Down|Builds Up|one kicks a sandcastle, the other builds a fortress|BUILD, DON'T KICK.
+Silent Doubt|Silent Work|a loud mouth vs a quiet hammer|LET RESULTS TALK.
+15|A|GOALS SET DIRECTION. SYSTEMS MAKE PROGRESS.|systems
+Goal Only|Goal + System|one points at a mountain, the other builds stairs|STAIRS BEAT WISHES.
+Resolution|Routine|a January gym full vs a March gym with one|MARCH TELLS THE TRUTH.
+Big Dream|Daily Step|a huge map vs a single footprint|FOOTPRINTS FINISH MAPS.
+15|B|TRACK IT TO GROW IT.|systems
+Guess|Measure|a foggy room vs a lit room with a ruler|WHAT GETS MEASURED GROWS.
+Forgets|Writes It Down|a leaky brain vs a notebook|INK BEATS MEMORY.
+Random|Reviewed|a spinning compass vs a steady one|REVIEW. ADJUST. REPEAT.
+16|A|WIN THE MORNING. WIN THE DAY.|routine
+Phone First|Water First|one grabs a phone in bed, the other opens the window|START WITH YOURSELF.
+Rushed|Prepared|one runs for a bus, the other walks calmly|PREP IS PEACE.
+Late Night|Early Night|a moon-lit scroll vs a sunrise workout|SLEEP IS A WEAPON.
+16|B|BUILD A PERFECT EVENING.|routine
+Doom Scroll|Plan Tomorrow|a swamp of screens vs a neat list for tomorrow|TOMORROW STARTS TONIGHT.
+Junk|Fuel|a soda tower vs a plate|FUEL THE BUILDER.
+Unplug|Plugged|a cable disconnected from a head vs a tangled head|UNPLUG TO RECHARGE.
+17|A|FAST IS NOT ALWAYS FIRST.|patience
+Shortcut|Slow Road|a rocket fizzles vs a steady train|STEADY ARRIVES.
+Overnight Success|Ten Years|an iceberg tip vs an iceberg body|ICEBERGS HIDE YEARS.
+Impatient|Patient|one yanks a sprout, the other waits until it's a tree|DON'T YANK THE SPROUT.
+17|B|GOOD THINGS TAKE TIME.|patience
+Microwave|Slow Cook|a 30 sec meal vs a feast|FEASTS NEED HOURS.
+Pearl Rush|Pearl Time|a grain of sand in an oyster|PRESSURE MAKES PEARLS.
+Quick Fix|Slow Fix|duct tape vs a rebuilt wall|FIX IT FOR LIFE.
+18|A|COURAGE IS ACTING AFRAID.|courage
+Stuck at Cliff|Builds a Bridge|one stares at the gap, the other nails planks|PLANK BY PLANK.
+Comfort Zone|Edge of Zone|a small circle vs a bigger circle expanding|CIRCLES GROW.
+Never Risk|Calculated Risk|one never leaves the shore, the other sails with a map|MAPS BEAT FEAR.
+18|B|RISK IS THE PRICE OF LIVING.|courage
+Playing Safe|Playing to Win|a chess pawn stays still vs a queen moves|MOVE THE QUEEN.
+Jump|Look Back|a skydiver vs an unopened parachute pack|OPEN THE PACK.
+Regret|Try|an old man with empty hands vs full hands|TRY. EVEN IF.
+19|A|EGO BLOCKS LEARNING.|learning
+Knows It All|Student|a full cup vs an empty cup being filled|EMPTY YOUR CUP.
+Hates Feedback|Loves Feedback|a closed door vs a window|OPEN A WINDOW.
+Pride|Humility|a tall tower that tips vs a wide base that stands|WIDE BASES STAND.
+19|B|READ. LEARN. LEVEL UP.|learning
+No Books|One Book a Month|a blank stack vs a staircase of books|BOOKS ARE STAIRS.
+Opinion|Education|a thought bubble vs a lightbulb|INFORMED BEATS LOUD.
+Tutorial Hell|Build It|one watches 100 tutorials, the other builds one ugly app|BUILD THE UGLY THING.
+20|A|YOUR BODY IS YOUR LONGEST PROJECT.|health
+Skip Leg Day|Never Skip|a tiny-leg figure vs a balanced one|NO SKIPS.
+Sugar|Fuel|a roller-coaster energy bar vs a steady bar|ENERGY IS A CHOICE.
+Sit|Move|a chair-shaped figure vs a walking one|MOVEMENT IS MEDICINE.
+20|B|STRONG BODY. STRONG MIND.|health
+Stressed|Walks It Off|a storm cloud vs a sunny path|WALK BEFORE YOU TALK.
+No Sleep|8 Hours|a dim battery vs a full battery|CHARGE TO 100.
+Water|Soda|a drying plant vs a thriving plant|HYDRATE TO THRIVE.
+21|A|YOU BECOME YOUR CIRCLE.|relationships
+Drains|Lifts|a ball and chain vs a rope pulling up|LIFTERS LIFT.
+Yes Men|Truth Tellers|a mirror that flatters vs a mirror that's true|TRUTH IS A GIFT.
+Lonely Climber|Team Climber|one climbs alone slowly, a roped team climbs fast|ROPE UP.
+21|B|PROTECT WHO YOU SPEND TIME WITH.|relationships
+Gossip|Goals|a whispering circle vs a planning circle|TALK IDEAS.
+Fake|Real|a mask vs an open face|REAL RECOGNIZES REAL.
+Takes|Gives|a hand grabbing vs a hand sharing|GIVE FIRST.
+22|A|CHANGE THE STORY YOU TELL YOURSELF.|mindset
+I Can't|I Can't Yet|a locked door with YET key|ADD YET.
+Fixed|Growth|a stone vs a seed|SEEDS GROW.
+Problem|Puzzle|a wall vs a jigsaw|SOLVE IT.
+22|B|ATTITUDE SETS ALTITUDE.|mindset
+Rain Is Bad|Rain Is Water|one hides, the other waters his garden|STORMS FEED GARDENS.
+Glass Empty|Glass Refillable|a half cup being filled|REFILL.
+Tired|Tired But Going|a battery 5 percent still walking|5 PERCENT STILL MOVES.
+23|A|DEEP WORK BEATS BUSY WORK.|focus
+Busy|Productive|a spinning wheel vs a forward cart|WHEELS NEED ROADS.
+Emails|Craft|an overflowing inbox vs a finished sculpture|SHIP THE WORK.
+Distracted|Deep|a fishing line with ripples vs a drill to the core|DRILL DEEP.
+23|B|PROTECT YOUR HOURS.|focus
+Meetings|Making|a calendar full of meetings vs a block called BUILD|BLOCK TIME.
+Notifications Off|Notifications On|a quiet room vs a buzzing room|MUTE TO MASTER.
+Procrastinate|Eat the Frog|a frog sits at breakfast; one avoids it, one eats it first|FROG FIRST.
+24|A|LISTEN MORE. TALK LESS.|communication
+Talks|Listens|a big mouth vs a big ear|TWO EARS, ONE MOUTH.
+Interrupts|Waits|crossed speech bubbles vs a clean exchange|LET THEM FINISH.
+Assumes|Asks|a guess arrow vs a question mark opening a door|ASK. THEN DECIDE.
+24|B|SAY LESS. MEAN MORE.|communication
+Loud|Clear|a megaphone of noise vs a single clear line|CLEAR BEATS LOUD.
+Promises|Delivers|a long promise scroll vs a finished box|DELIVER.
+Vague|Specific|a foggy sign vs a clear arrow|BE SPECIFIC.
+25|A|RESILIENCE IS REPEATING THE GET-UP.|resilience
+Falls|Falls & Rises|one stays down, the other counts 7 falls 8 rises|8TH TIME UP.
+Breaks|Bends|a rigid twig snaps vs a bamboo bends|BEND, DON'T BREAK.
+Storm|Roots|a tree with shallow roots vs deep roots in a gale|DEEP ROOTS.
+25|B|PAIN IS A TEACHER.|resilience
+Avoids Pain|Learns From Pain|one runs from a thorn, the other pulls it and learns|PULL THE THORN.
+Grief|Growth|a stone becomes a staircase|STONES TO STAIRS.
+Broken|Rebuilt|a cracked vase vs gold-mended vase|GOLD IN THE CRACKS.
+26|A|WANT MORE. BE GRATEFUL.|ambition
+Never Enough|Enough Now|a grabbing hand vs an open hand|OPEN HANDS HOLD MORE.
+Hustle Only|Hustle + Rest|a tightrope vs a balanced seesaw|BALANCE THE SEESAW.
+Chases|Builds|one chases a carrot, the other plants carrots|PLANT YOUR CARROTS.
+26|B|AMBITION NEEDS A COMPASS.|ambition
+Speed|Direction|a fast car on a wrong road vs a slow car on the right one|DIRECTION FIRST.
+Busy Climber|Right Ladder|a ladder on the wrong wall|CHECK THE WALL.
+Many Dreams|One Dream|many seeds scattered vs one watered|PICK ONE.
+27|A|SACRIFICE TODAY. THRIVE TOMORROW.|sacrifice
+Party|Practice|a night of lights vs a lone lamp|LAMPS BUILD EMPIRES.
+Pleasure|Purpose|a candy vs a trophy|TROPHIES TASTE BETTER.
+Spends|Saves|a leaking jar vs a full jar|FILL THE JAR.
+27|B|SHORT PAIN. LONG GAIN.|sacrifice
+Early Alarm|Late Alarm|a sunrise run vs a sleepy bed|OWN YOUR MORNING.
+Lazy Weekend|Learning Weekend|a TV glow vs a desk lamp|WEEKENDS ARE WEAPONS.
+Skips Class|Takes Notes|an empty seat vs a full notebook|SHOW UP.
+28|A|START UGLY. IMPROVE LOUD.|creativity
+Waits For Idea|Makes Ideas|a blank canvas vs a messy canvas|MESSY BEATS BLANK.
+Perfect Plan|Rough Draft|a blueprint never built vs a rough shed that stands|DRAFT IT.
+Fear Critique|Share Work|a hidden drawing vs a posted drawing|SHARE THE WORK.
+28|B|CREATE MORE THAN YOU CONSUME.|creativity
+Consumes|Creates|a mouth with a firehose vs a hand with a brush|MAKE SOMETHING.
+Copy|Remix|a photocopy vs a mosaic|REMIX AND MAKE IT YOURS.
+Idea Hoard|Idea Ship|a locked chest vs a sailing ship|SHIP IT.
+29|A|LEAD YOURSELF FIRST.|leadership
+Follower|Leader|a line of ducks vs a lead goose|BE THE FIRST GOOSE.
+Boss|Coach|one points from a throne, the other runs beside|RUN BESIDE THEM.
+Gives Orders|Sets Example|a pointing arrow vs a footprint|SHOW, THEN TELL.
+29|B|SERVE TO LEAD.|leadership
+Takes Credit|Shares Credit|a spotlight hog vs a shared spotlight|SHARE THE LIGHT.
+Blames|Owns|a pointing finger vs an open palm|OWN THE LOSS.
+Alone|Team|one lifts a log and sinks, a team carries it|MANY HANDS.
+30|A|BUILD A LIFE YOU'D BE PROUD OF.|legacy
+Lives for Today|Builds for Years|a sandcastle vs a stone castle|BUILD IN STONE.
+Forgotten|Remembered|an erased footprint vs a carved statue|CARVE SOMETHING.
+Take|Leave|a hand taking apples vs a hand planting apple trees|PLANT TREES.
+30|B|START TODAY.|legacy
+Later|Now|a calendar page tearing vs a pen writing START|NOW IS NOW.
+Dream|Do|a thought bubble vs a finished creation|DO THE DREAM.
+Day 1|Day 365|a seed vs a forest|DAY 1 IS A SEED.

@@ -11,3 +11,7 @@ Done: day 1 (mountain), day 2 (bar), day 3 (boulder), day 4 (swim), day 6 (barbe
 5. Write `out/day-NN-upload.md`: title, description, tags, pinned comment. Mark entry "done", update `content/plan.md`, commit and push.
 6. Reply short: path to video + upload pack.
 Specs: 30 fps, 38-45 s, no audio, `--full` = 1080x1920. Replies in English, short.
+
+## Series B: "3 stories" Shorts (2 per day, 60 total)
+Plan: `content/stories_plan.json` (+ `stories_plan.md`), style: `content/stories_style.md` (copied from a reference Short). Ids `01A`, `01B` ... `30B`.
+When the user says "make stories" (or "make 2 videos"): take the next two entries with status "todo", research a little (WebSearch), build/extend a `stories` scene engine in `render.py` (`--stories ID`), render each to `out/stories-ID.mp4` + `out/stories-ID-preview.jpg` + `out/stories-ID-upload.md`, mark done, commit, push. Series A (X vs Y vs Z) continues with "make video".

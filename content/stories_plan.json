@@ -1,0 +1,1862 @@
+[
+ {
+  "day": 1,
+  "slot": "A",
+  "id": "01A",
+  "status": "todo",
+  "theme": "discipline",
+  "closing": "MOTIVATION IS A MOOD. DISCIPLINE IS A CHOICE.",
+  "stories": [
+   {
+    "left": "Mood-Driven",
+    "right": "Plan-Driven",
+    "scene": "5 AM alarm rings; one stares at it, the other is already lifting",
+    "punchline": "ACT, THEN FEEL."
+   },
+   {
+    "left": "Tomorrow",
+    "right": "Today",
+    "scene": "two calendars; one stays blank, the other fills with ticks",
+    "punchline": "TOMORROW STAYS EMPTY."
+   },
+   {
+    "left": "Waiting",
+    "right": "Building",
+    "scene": "one sits on a bench, the other stacks one brick a day into a wall",
+    "punchline": "WALLS GET BUILT, NOT WISHED."
+   }
+  ],
+  "title": "Mood-Driven vs Plan-Driven | Motivation Is A Mood. Discipline Is A Choice #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 1,
+  "slot": "B",
+  "id": "01B",
+  "status": "todo",
+  "theme": "action",
+  "closing": "SMALL STEPS BEAT BIG TALK.",
+  "stories": [
+   {
+    "left": "Talker",
+    "right": "Doer",
+    "scene": "speech bubbles pile up vs bricks pile up",
+    "punchline": "WORDS WEIGH NOTHING."
+   },
+   {
+    "left": "Big Leap",
+    "right": "Small Steps",
+    "scene": "one jumps a gap and falls, the other lays stepping stones",
+    "punchline": "STONES BEAT LEAPS."
+   },
+   {
+    "left": "Perfectionist",
+    "right": "Finisher",
+    "scene": "one polishes a single brick forever, the other finishes a house",
+    "punchline": "DONE BEATS PERFECT."
+   }
+  ],
+  "title": "Talker vs Doer | Small Steps Beat Big Talk #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 2,
+  "slot": "A",
+  "id": "02A",
+  "status": "todo",
+  "theme": "consistency",
+  "closing": "SHOW UP WHEN IT'S BORING.",
+  "stories": [
+   {
+    "left": "Sprinter",
+    "right": "Steady",
+    "scene": "one explodes then collapses at 100 m, the other walks 1000 m",
+    "punchline": "SLOW KEEPS GOING."
+   },
+   {
+    "left": "Fresh Start",
+    "right": "Every Day",
+    "scene": "one lights a huge fire that dies, the other feeds a small flame daily",
+    "punchline": "FLAMES NEED FEEDING."
+   },
+   {
+    "left": "Skipped Day",
+    "right": "Showed Up",
+    "scene": "a chain with one missing link vs an unbroken chain",
+    "punchline": "DON'T BREAK THE CHAIN."
+   }
+  ],
+  "title": "Sprinter vs Steady | Show Up When It'S Boring #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 2,
+  "slot": "B",
+  "id": "02B",
+  "status": "todo",
+  "theme": "patience",
+  "closing": "PATIENCE IS A SKILL.",
+  "stories": [
+   {
+    "left": "Seed",
+    "right": "Seed",
+    "scene": "one digs it up every day to check, the other waters and waits",
+    "punchline": "STOP DIGGING IT UP."
+   },
+   {
+    "left": "Rush",
+    "right": "Wait",
+    "scene": "one pulls a cake from the oven at minute 2, the other at minute 30",
+    "punchline": "TIME IS AN INGREDIENT."
+   },
+   {
+    "left": "Quit at 99",
+    "right": "Kept Going",
+    "scene": "two miners; one stops a metre from gold, the other hits it",
+    "punchline": "GOLD HIDES LAST."
+   }
+  ],
+  "title": "Seed vs Seed | Patience Is A Skill #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 3,
+  "slot": "A",
+  "id": "03A",
+  "status": "todo",
+  "theme": "focus",
+  "closing": "WHERE ATTENTION GOES, LIFE GOES.",
+  "stories": [
+   {
+    "left": "Scattered",
+    "right": "Focused",
+    "scene": "one chases five balloons, the other holds one string",
+    "punchline": "ONE STRING. ONE SKY."
+   },
+   {
+    "left": "Phone",
+    "right": "Book",
+    "scene": "a notification buzzes; one looks, one turns the page",
+    "punchline": "GUARD YOUR ATTENTION."
+   },
+   {
+    "left": "Busy",
+    "right": "Productive",
+    "scene": "one runs on a treadmill, the other runs on a road",
+    "punchline": "MOTION IS NOT PROGRESS."
+   }
+  ],
+  "title": "Scattered vs Focused | Where Attention Goes, Life Goes #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 3,
+  "slot": "B",
+  "id": "03B",
+  "status": "todo",
+  "theme": "focus",
+  "closing": "CUT THE NOISE.",
+  "stories": [
+   {
+    "left": "Ten Goals",
+    "right": "One Goal",
+    "scene": "one shoots ten arrows at once, the other draws one arrow",
+    "punchline": "AIM BEFORE YOU SHOOT."
+   },
+   {
+    "left": "Multitask",
+    "right": "Single-Task",
+    "scene": "one juggles and drops, the other carries one box to the end",
+    "punchline": "ONE THING. FULLY."
+   },
+   {
+    "left": "Noise",
+    "right": "Signal",
+    "scene": "crowd shouting around one, the other wears silence",
+    "punchline": "SILENCE IS A SUPERPOWER."
+   }
+  ],
+  "title": "Ten Goals vs One Goal | Cut The Noise #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 4,
+  "slot": "A",
+  "id": "04A",
+  "status": "todo",
+  "theme": "fear",
+  "closing": "FEAR IS A DOOR, NOT A WALL.",
+  "stories": [
+   {
+    "left": "Waits Until Ready",
+    "right": "Starts Scared",
+    "scene": "one stands at a diving board for years, the other jumps",
+    "punchline": "READY IS A MYTH."
+   },
+   {
+    "left": "Fear Won",
+    "right": "Fear Felt",
+    "scene": "one turns back at a dark tunnel, the other walks through it",
+    "punchline": "WALK THROUGH IT."
+   },
+   {
+    "left": "What If It Fails",
+    "right": "What If It Works",
+    "scene": "two coins; one shows the fall, the other the climb",
+    "punchline": "ASK THE OTHER QUESTION."
+   }
+  ],
+  "title": "Waits Until Ready vs Starts Scared | Fear Is A Door, Not A Wall #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 4,
+  "slot": "B",
+  "id": "04B",
+  "status": "todo",
+  "theme": "fear",
+  "closing": "ACTION KILLS ANXIETY.",
+  "stories": [
+   {
+    "left": "Overthinks",
+    "right": "Tries",
+    "scene": "one builds a bridge in his head, the other crosses a plank",
+    "punchline": "THINKING IS NOT CROSSING."
+   },
+   {
+    "left": "Hides",
+    "right": "Shows Up",
+    "scene": "one in a box, the other on a stage with shaking knees",
+    "punchline": "SHAKING STILL COUNTS."
+   },
+   {
+    "left": "Safe",
+    "right": "Brave",
+    "scene": "a harbor ship vs a ship at sea",
+    "punchline": "SHIPS ARE BUILT FOR SEAS."
+   }
+  ],
+  "title": "Overthinks vs Tries | Action Kills Anxiety #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 5,
+  "slot": "A",
+  "id": "05A",
+  "status": "todo",
+  "theme": "failure",
+  "closing": "FAILURE IS TUITION.",
+  "stories": [
+   {
+    "left": "Fell Once",
+    "right": "Fell Fifty",
+    "scene": "one stays down after a fall, the other stands up and counts scars",
+    "punchline": "SCARS ARE RECEIPTS."
+   },
+   {
+    "left": "Blames",
+    "right": "Learns",
+    "scene": "one kicks the wall, the other studies the crack",
+    "punchline": "STUDY THE CRACK."
+   },
+   {
+    "left": "Avoids Losing",
+    "right": "Risks Losing",
+    "scene": "one never plays, the other loses a lot then wins big",
+    "punchline": "NO GAME, NO WIN."
+   }
+  ],
+  "title": "Fell Once vs Fell Fifty | Failure Is Tuition #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 5,
+  "slot": "B",
+  "id": "05B",
+  "status": "todo",
+  "theme": "failure",
+  "closing": "EVERY MASTER WAS A BEGINNER.",
+  "stories": [
+   {
+    "left": "First Try",
+    "right": "Ten Thousandth",
+    "scene": "a wobbly line vs a perfect line",
+    "punchline": "REPS DRAW MASTERS."
+   },
+   {
+    "left": "Embarrassed",
+    "right": "Curious",
+    "scene": "one hides a mistake, the other posts it",
+    "punchline": "MISTAKES ARE DATA."
+   },
+   {
+    "left": "Crash",
+    "right": "Rebuild",
+    "scene": "a sandcastle; one walks off, one rebuilds higher",
+    "punchline": "REBUILD BIGGER."
+   }
+  ],
+  "title": "First Try vs Ten Thousandth | Every Master Was A Beginner #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 6,
+  "slot": "A",
+  "id": "06A",
+  "status": "todo",
+  "theme": "comfort",
+  "closing": "GROWTH LIVES OUTSIDE COMFORT.",
+  "stories": [
+   {
+    "left": "Couch",
+    "right": "Gym Floor",
+    "scene": "one sinks into a couch, the other rises with a bar",
+    "punchline": "COMFORT COSTS LATER."
+   },
+   {
+    "left": "Same Path",
+    "right": "New Path",
+    "scene": "one walks a worn circle, the other cuts a new trail",
+    "punchline": "NEW PATH, NEW VIEW."
+   },
+   {
+    "left": "Warm Bed",
+    "right": "Cold Morning",
+    "scene": "one pulls blankets up, the other steps into dawn",
+    "punchline": "THE WIN IS EARLY."
+   }
+  ],
+  "title": "Couch vs Gym Floor | Growth Lives Outside Comfort #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 6,
+  "slot": "B",
+  "id": "06B",
+  "status": "todo",
+  "theme": "comfort",
+  "closing": "EASY NOW. HARD LATER.",
+  "stories": [
+   {
+    "left": "Skips Hard Thing",
+    "right": "Does Hard Thing",
+    "scene": "two backpacks; one light now, heavy later, and reverse",
+    "punchline": "CHOOSE WHICH HEAVY."
+   },
+   {
+    "left": "Soft Hands",
+    "right": "Calloused Hands",
+    "scene": "a pillow vs a hammer",
+    "punchline": "HANDS TELL THE STORY."
+   },
+   {
+    "left": "Shortcut",
+    "right": "Long Way",
+    "scene": "one cuts across a field and gets stuck, the other arrives",
+    "punchline": "SHORTCUTS BITE BACK."
+   }
+  ],
+  "title": "Skips Hard Thing vs Does Hard Thing | Easy Now. Hard Later #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 7,
+  "slot": "A",
+  "id": "07A",
+  "status": "todo",
+  "theme": "time",
+  "closing": "TIME IS THE ONLY EQUALIZER.",
+  "stories": [
+   {
+    "left": "Wasted Hour",
+    "right": "Used Hour",
+    "scene": "two hourglasses; one pours out, one pours into a jar",
+    "punchline": "SAME 24 HOURS."
+   },
+   {
+    "left": "Someday",
+    "right": "This Year",
+    "scene": "a calendar page flips 10 years vs a page filled",
+    "punchline": "SOMEDAY HAS NO DATE."
+   },
+   {
+    "left": "1 Percent Worse",
+    "right": "1 Percent Better",
+    "scene": "two curves over 365 days; one decays, one explodes",
+    "punchline": "1 PERCENT COMPOUNDS."
+   }
+  ],
+  "title": "Wasted Hour vs Used Hour | Time Is The Only Equalizer #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 7,
+  "slot": "B",
+  "id": "07B",
+  "status": "todo",
+  "theme": "habits",
+  "closing": "HABITS WRITE YOUR FUTURE.",
+  "stories": [
+   {
+    "left": "Bad Habit",
+    "right": "Good Habit",
+    "scene": "one drips a leak into a bucket, the other drips water into a plant",
+    "punchline": "DROPS BECOME OCEANS."
+   },
+   {
+    "left": "Daily Scroll",
+    "right": "Daily Read",
+    "scene": "one thumb scroll vs one page, a year later a tower of books",
+    "punchline": "YOUR YEAR, YOUR TOWER."
+   },
+   {
+    "left": "Quit Early",
+    "right": "Stayed",
+    "scene": "two plants; one dug up, one grows into a tree",
+    "punchline": "ROOTS TAKE TIME."
+   }
+  ],
+  "title": "Bad Habit vs Good Habit | Habits Write Your Future #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 8,
+  "slot": "A",
+  "id": "08A",
+  "status": "todo",
+  "theme": "money",
+  "closing": "MONEY FOLLOWS HABITS.",
+  "stories": [
+   {
+    "left": "Spender",
+    "right": "Investor",
+    "scene": "one buys coffee daily, the other plants coins that become a tree",
+    "punchline": "PLANT, DON'T POUR."
+   },
+   {
+    "left": "Paid Today",
+    "right": "Paid Later",
+    "scene": "one eats the marshmallow, the other gets four",
+    "punchline": "DELAY. MULTIPLY."
+   },
+   {
+    "left": "Broke Mindset",
+    "right": "Builder Mindset",
+    "scene": "one waits for a rich boss, the other lays a first brick",
+    "punchline": "OWN SOMETHING."
+   }
+  ],
+  "title": "Spender vs Investor | Money Follows Habits #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 8,
+  "slot": "B",
+  "id": "08B",
+  "status": "todo",
+  "theme": "money",
+  "closing": "WEALTH IS BUILT QUIETLY.",
+  "stories": [
+   {
+    "left": "Show Off",
+    "right": "Stay Quiet",
+    "scene": "a loud balloon pops, a quiet snowball grows",
+    "punchline": "SNOWBALLS WIN."
+   },
+   {
+    "left": "Debt",
+    "right": "Savings",
+    "scene": "one pulls a rock chain, the other collects feathers into a wing",
+    "punchline": "TRAVEL LIGHT."
+   },
+   {
+    "left": "Salary Only",
+    "right": "Skill Stack",
+    "scene": "one ladder rung vs a staircase of skills",
+    "punchline": "STACK SKILLS."
+   }
+  ],
+  "title": "Show Off vs Stay Quiet | Wealth Is Built Quietly #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 9,
+  "slot": "A",
+  "id": "09A",
+  "status": "todo",
+  "theme": "excuses",
+  "closing": "EXCUSES SOUND LIKE REASONS.",
+  "stories": [
+   {
+    "left": "No Time",
+    "right": "Made Time",
+    "scene": "one points at a clock, the other carves a slot in it",
+    "punchline": "TIME IS A PRIORITY."
+   },
+   {
+    "left": "Not Ready",
+    "right": "Started Anyway",
+    "scene": "a sign says WAIT; one waits, one walks past it",
+    "punchline": "SIGNS DON'T STOP YOU."
+   },
+   {
+    "left": "Blame Others",
+    "right": "Own It",
+    "scene": "one points a finger, the other holds the steering wheel",
+    "punchline": "DRIVE YOUR LIFE."
+   }
+  ],
+  "title": "No Time vs Made Time | Excuses Sound Like Reasons #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 9,
+  "slot": "B",
+  "id": "09B",
+  "status": "todo",
+  "theme": "ownership",
+  "closing": "OWN THE OUTCOME.",
+  "stories": [
+   {
+    "left": "Complain",
+    "right": "Fix",
+    "scene": "one stares at a leaking roof, the other climbs up with a hammer",
+    "punchline": "FIX THE ROOF."
+   },
+   {
+    "left": "Victim",
+    "right": "Author",
+    "scene": "one is moved on a stage like a puppet, the other writes the script",
+    "punchline": "PICK UP THE PEN."
+   },
+   {
+    "left": "Luck",
+    "right": "Work",
+    "scene": "one waits under a tree for fruit, the other climbs",
+    "punchline": "FRUIT IS HIGH."
+   }
+  ],
+  "title": "Complain vs Fix | Own The Outcome #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 10,
+  "slot": "A",
+  "id": "10A",
+  "status": "todo",
+  "theme": "confidence",
+  "closing": "BELIEVE FIRST. PROOF FOLLOWS.",
+  "stories": [
+   {
+    "left": "Doubts Self",
+    "right": "Trusts Self",
+    "scene": "one shrinks under a shadow, the other grows tall",
+    "punchline": "SELF-TALK SHAPES SIZE."
+   },
+   {
+    "left": "Mirror Says No",
+    "right": "Mirror Says Go",
+    "scene": "two mirrors; two reflections",
+    "punchline": "BE YOUR OWN COACH."
+   },
+   {
+    "left": "Asks Permission",
+    "right": "Takes Action",
+    "scene": "one waits at a closed door, the other builds a door",
+    "punchline": "BUILD YOUR OWN DOOR."
+   }
+  ],
+  "title": "Doubts Self vs Trusts Self | Believe First. Proof Follows #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 10,
+  "slot": "B",
+  "id": "10B",
+  "status": "todo",
+  "theme": "confidence",
+  "closing": "CONFIDENCE IS EARNED IN REPS.",
+  "stories": [
+   {
+    "left": "Never Tried",
+    "right": "Tried 100x",
+    "scene": "a blank page vs a wall of drawings",
+    "punchline": "PRACTICE IS PROOF."
+   },
+   {
+    "left": "Compares",
+    "right": "Competes With Self",
+    "scene": "two runners; one looks sideways and trips, one looks at his own time",
+    "punchline": "RACE YESTERDAY."
+   },
+   {
+    "left": "Hides",
+    "right": "Speaks",
+    "scene": "a shaky mic vs a steady voice after 100 talks",
+    "punchline": "VOICES GET LOUDER."
+   }
+  ],
+  "title": "Never Tried vs Tried 100x | Confidence Is Earned In Reps #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 11,
+  "slot": "A",
+  "id": "11A",
+  "status": "todo",
+  "theme": "effort",
+  "closing": "TALENT IS A HEAD START. EFFORT WINS THE RACE.",
+  "stories": [
+   {
+    "left": "Talented",
+    "right": "Hardworking",
+    "scene": "a rabbit naps, a tortoise walks",
+    "punchline": "NAP LOSES RACES."
+   },
+   {
+    "left": "Natural",
+    "right": "Practiced",
+    "scene": "a sketch tossed in a drawer vs a stack of notebooks",
+    "punchline": "NOTEBOOKS BEAT NATURE."
+   },
+   {
+    "left": "Quit Easy",
+    "right": "Stayed Hard",
+    "scene": "a short door vs a long corridor to a golden door",
+    "punchline": "HARD HALLWAYS, GOLD DOORS."
+   }
+  ],
+  "title": "Talented vs Hardworking | Talent Is A Head Start. Effort Wins The Race #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 11,
+  "slot": "B",
+  "id": "11B",
+  "status": "todo",
+  "theme": "effort",
+  "closing": "OUTWORK YOUR DOUBT.",
+  "stories": [
+   {
+    "left": "Day 1",
+    "right": "Day 1000",
+    "scene": "two same stick figures, one ripped and smiling",
+    "punchline": "1000 DAYS TRANSFORMS."
+   },
+   {
+    "left": "Sleeps In",
+    "right": "Wakes Up",
+    "scene": "a sun rising on one house only",
+    "punchline": "SUN LIKES EARLY."
+   },
+   {
+    "left": "Average",
+    "right": "Obsessed",
+    "scene": "one lifts 3 reps, the other lifts until the bar bends",
+    "punchline": "EXTRA REP, EXTRA YOU."
+   }
+  ],
+  "title": "Day 1 vs Day 1000 | Outwork Your Doubt #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 12,
+  "slot": "A",
+  "id": "12A",
+  "status": "todo",
+  "theme": "energy",
+  "closing": "REST IS PART OF THE PLAN.",
+  "stories": [
+   {
+    "left": "Burnout",
+    "right": "Balanced",
+    "scene": "a candle burned at both ends vs a lantern",
+    "punchline": "LANTERNS LAST."
+   },
+   {
+    "left": "Never Stops",
+    "right": "Rests Then Returns",
+    "scene": "one runs and collapses, the other sleeps and sprints",
+    "punchline": "SLEEP SHARPENS AXES."
+   },
+   {
+    "left": "Empty Cup",
+    "right": "Full Cup",
+    "scene": "one pours from empty, the other from a full jug",
+    "punchline": "FILL YOURSELF FIRST."
+   }
+  ],
+  "title": "Burnout vs Balanced | Rest Is Part Of The Plan #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 12,
+  "slot": "B",
+  "id": "12B",
+  "status": "todo",
+  "theme": "energy",
+  "closing": "PROTECT YOUR ENERGY.",
+  "stories": [
+   {
+    "left": "Says Yes To All",
+    "right": "Says No",
+    "scene": "one holds 10 boxes and falls, the other holds one",
+    "punchline": "NO IS A FULL SENTENCE."
+   },
+   {
+    "left": "Energy Vampires",
+    "right": "Energy Givers",
+    "scene": "a leaching bat vs a battery charger",
+    "punchline": "CHOOSE YOUR CHARGERS."
+   },
+   {
+    "left": "Chaos",
+    "right": "Routine",
+    "scene": "a tangled thread vs a straight thread",
+    "punchline": "ROUTINES FREE YOU."
+   }
+  ],
+  "title": "Says Yes To All vs Says No | Protect Your Energy #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 13,
+  "slot": "A",
+  "id": "13A",
+  "status": "todo",
+  "theme": "comparison",
+  "closing": "STAY IN YOUR OWN LANE.",
+  "stories": [
+   {
+    "left": "Looks Sideways",
+    "right": "Looks Ahead",
+    "scene": "one runner turns head and crashes into a hurdle",
+    "punchline": "EYES ON YOUR LANE."
+   },
+   {
+    "left": "Their Highlights",
+    "right": "Your Behind-the-Scenes",
+    "scene": "a shiny poster vs a messy workshop",
+    "punchline": "POSTERS HIDE WORKSHOPS."
+   },
+   {
+    "left": "Envy",
+    "right": "Admire",
+    "scene": "one burns green, the other learns from the winner",
+    "punchline": "LEARN FROM WINNERS."
+   }
+  ],
+  "title": "Looks Sideways vs Looks Ahead | Stay In Your Own Lane #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 13,
+  "slot": "B",
+  "id": "13B",
+  "status": "todo",
+  "theme": "comparison",
+  "closing": "COMPARE TO YESTERDAY.",
+  "stories": [
+   {
+    "left": "Ranked Last",
+    "right": "Improved Daily",
+    "scene": "a podium vs a staircase of days",
+    "punchline": "PROGRESS IS PERSONAL."
+   },
+   {
+    "left": "Copy",
+    "right": "Create",
+    "scene": "a photocopy machine vs a painter",
+    "punchline": "ORIGINALS GET REMEMBERED."
+   },
+   {
+    "left": "Late Bloomer",
+    "right": "Never Bloomed",
+    "scene": "a flower opening in winter vs a bud never watered",
+    "punchline": "BLOOM ON YOUR CLOCK."
+   }
+  ],
+  "title": "Ranked Last vs Improved Daily | Compare To Yesterday #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 14,
+  "slot": "A",
+  "id": "14A",
+  "status": "todo",
+  "theme": "criticism",
+  "closing": "HATERS ARE JUST SPECTATORS.",
+  "stories": [
+   {
+    "left": "Hears Haters",
+    "right": "Hears the Goal",
+    "scene": "a crowd shouting vs one headphones-on runner",
+    "punchline": "TUNE THEM OUT."
+   },
+   {
+    "left": "Boo",
+    "right": "Build",
+    "scene": "a stage with a thrown tomato; one cries, one makes ketchup",
+    "punchline": "TURN IT INTO SAUCE."
+   },
+   {
+    "left": "Opinion",
+    "right": "Fact",
+    "scene": "a thousand speech bubbles vs one trophy",
+    "punchline": "BUBBLES POP."
+   }
+  ],
+  "title": "Hears Haters vs Hears the Goal | Haters Are Just Spectators #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 14,
+  "slot": "B",
+  "id": "14B",
+  "status": "todo",
+  "theme": "criticism",
+  "closing": "CRITICS DON'T BUILD STATUES.",
+  "stories": [
+   {
+    "left": "Critic",
+    "right": "Creator",
+    "scene": "a thrown stone becomes a step in the creator's tower",
+    "punchline": "STONES BECOME STAIRS."
+   },
+   {
+    "left": "Tears Down",
+    "right": "Builds Up",
+    "scene": "one kicks a sandcastle, the other builds a fortress",
+    "punchline": "BUILD, DON'T KICK."
+   },
+   {
+    "left": "Silent Doubt",
+    "right": "Silent Work",
+    "scene": "a loud mouth vs a quiet hammer",
+    "punchline": "LET RESULTS TALK."
+   }
+  ],
+  "title": "Critic vs Creator | Critics Don'T Build Statues #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 15,
+  "slot": "A",
+  "id": "15A",
+  "status": "todo",
+  "theme": "systems",
+  "closing": "GOALS SET DIRECTION. SYSTEMS MAKE PROGRESS.",
+  "stories": [
+   {
+    "left": "Goal Only",
+    "right": "Goal + System",
+    "scene": "one points at a mountain, the other builds stairs",
+    "punchline": "STAIRS BEAT WISHES."
+   },
+   {
+    "left": "Resolution",
+    "right": "Routine",
+    "scene": "a January gym full vs a March gym with one",
+    "punchline": "MARCH TELLS THE TRUTH."
+   },
+   {
+    "left": "Big Dream",
+    "right": "Daily Step",
+    "scene": "a huge map vs a single footprint",
+    "punchline": "FOOTPRINTS FINISH MAPS."
+   }
+  ],
+  "title": "Goal Only vs Goal + System | Goals Set Direction. Systems Make Progress #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 15,
+  "slot": "B",
+  "id": "15B",
+  "status": "todo",
+  "theme": "systems",
+  "closing": "TRACK IT TO GROW IT.",
+  "stories": [
+   {
+    "left": "Guess",
+    "right": "Measure",
+    "scene": "a foggy room vs a lit room with a ruler",
+    "punchline": "WHAT GETS MEASURED GROWS."
+   },
+   {
+    "left": "Forgets",
+    "right": "Writes It Down",
+    "scene": "a leaky brain vs a notebook",
+    "punchline": "INK BEATS MEMORY."
+   },
+   {
+    "left": "Random",
+    "right": "Reviewed",
+    "scene": "a spinning compass vs a steady one",
+    "punchline": "REVIEW. ADJUST. REPEAT."
+   }
+  ],
+  "title": "Guess vs Measure | Track It To Grow It #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 16,
+  "slot": "A",
+  "id": "16A",
+  "status": "todo",
+  "theme": "routine",
+  "closing": "WIN THE MORNING. WIN THE DAY.",
+  "stories": [
+   {
+    "left": "Phone First",
+    "right": "Water First",
+    "scene": "one grabs a phone in bed, the other opens the window",
+    "punchline": "START WITH YOURSELF."
+   },
+   {
+    "left": "Rushed",
+    "right": "Prepared",
+    "scene": "one runs for a bus, the other walks calmly",
+    "punchline": "PREP IS PEACE."
+   },
+   {
+    "left": "Late Night",
+    "right": "Early Night",
+    "scene": "a moon-lit scroll vs a sunrise workout",
+    "punchline": "SLEEP IS A WEAPON."
+   }
+  ],
+  "title": "Phone First vs Water First | Win The Morning. Win The Day #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 16,
+  "slot": "B",
+  "id": "16B",
+  "status": "todo",
+  "theme": "routine",
+  "closing": "BUILD A PERFECT EVENING.",
+  "stories": [
+   {
+    "left": "Doom Scroll",
+    "right": "Plan Tomorrow",
+    "scene": "a swamp of screens vs a neat list for tomorrow",
+    "punchline": "TOMORROW STARTS TONIGHT."
+   },
+   {
+    "left": "Junk",
+    "right": "Fuel",
+    "scene": "a soda tower vs a plate",
+    "punchline": "FUEL THE BUILDER."
+   },
+   {
+    "left": "Unplug",
+    "right": "Plugged",
+    "scene": "a cable disconnected from a head vs a tangled head",
+    "punchline": "UNPLUG TO RECHARGE."
+   }
+  ],
+  "title": "Doom Scroll vs Plan Tomorrow | Build A Perfect Evening #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 17,
+  "slot": "A",
+  "id": "17A",
+  "status": "todo",
+  "theme": "patience",
+  "closing": "FAST IS NOT ALWAYS FIRST.",
+  "stories": [
+   {
+    "left": "Shortcut",
+    "right": "Slow Road",
+    "scene": "a rocket fizzles vs a steady train",
+    "punchline": "STEADY ARRIVES."
+   },
+   {
+    "left": "Overnight Success",
+    "right": "Ten Years",
+    "scene": "an iceberg tip vs an iceberg body",
+    "punchline": "ICEBERGS HIDE YEARS."
+   },
+   {
+    "left": "Impatient",
+    "right": "Patient",
+    "scene": "one yanks a sprout, the other waits until it's a tree",
+    "punchline": "DON'T YANK THE SPROUT."
+   }
+  ],
+  "title": "Shortcut vs Slow Road | Fast Is Not Always First #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 17,
+  "slot": "B",
+  "id": "17B",
+  "status": "todo",
+  "theme": "patience",
+  "closing": "GOOD THINGS TAKE TIME.",
+  "stories": [
+   {
+    "left": "Microwave",
+    "right": "Slow Cook",
+    "scene": "a 30 sec meal vs a feast",
+    "punchline": "FEASTS NEED HOURS."
+   },
+   {
+    "left": "Pearl Rush",
+    "right": "Pearl Time",
+    "scene": "a grain of sand in an oyster",
+    "punchline": "PRESSURE MAKES PEARLS."
+   },
+   {
+    "left": "Quick Fix",
+    "right": "Slow Fix",
+    "scene": "duct tape vs a rebuilt wall",
+    "punchline": "FIX IT FOR LIFE."
+   }
+  ],
+  "title": "Microwave vs Slow Cook | Good Things Take Time #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 18,
+  "slot": "A",
+  "id": "18A",
+  "status": "todo",
+  "theme": "courage",
+  "closing": "COURAGE IS ACTING AFRAID.",
+  "stories": [
+   {
+    "left": "Stuck at Cliff",
+    "right": "Builds a Bridge",
+    "scene": "one stares at the gap, the other nails planks",
+    "punchline": "PLANK BY PLANK."
+   },
+   {
+    "left": "Comfort Zone",
+    "right": "Edge of Zone",
+    "scene": "a small circle vs a bigger circle expanding",
+    "punchline": "CIRCLES GROW."
+   },
+   {
+    "left": "Never Risk",
+    "right": "Calculated Risk",
+    "scene": "one never leaves the shore, the other sails with a map",
+    "punchline": "MAPS BEAT FEAR."
+   }
+  ],
+  "title": "Stuck at Cliff vs Builds a Bridge | Courage Is Acting Afraid #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 18,
+  "slot": "B",
+  "id": "18B",
+  "status": "todo",
+  "theme": "courage",
+  "closing": "RISK IS THE PRICE OF LIVING.",
+  "stories": [
+   {
+    "left": "Playing Safe",
+    "right": "Playing to Win",
+    "scene": "a chess pawn stays still vs a queen moves",
+    "punchline": "MOVE THE QUEEN."
+   },
+   {
+    "left": "Jump",
+    "right": "Look Back",
+    "scene": "a skydiver vs an unopened parachute pack",
+    "punchline": "OPEN THE PACK."
+   },
+   {
+    "left": "Regret",
+    "right": "Try",
+    "scene": "an old man with empty hands vs full hands",
+    "punchline": "TRY. EVEN IF."
+   }
+  ],
+  "title": "Playing Safe vs Playing to Win | Risk Is The Price Of Living #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 19,
+  "slot": "A",
+  "id": "19A",
+  "status": "todo",
+  "theme": "learning",
+  "closing": "EGO BLOCKS LEARNING.",
+  "stories": [
+   {
+    "left": "Knows It All",
+    "right": "Student",
+    "scene": "a full cup vs an empty cup being filled",
+    "punchline": "EMPTY YOUR CUP."
+   },
+   {
+    "left": "Hates Feedback",
+    "right": "Loves Feedback",
+    "scene": "a closed door vs a window",
+    "punchline": "OPEN A WINDOW."
+   },
+   {
+    "left": "Pride",
+    "right": "Humility",
+    "scene": "a tall tower that tips vs a wide base that stands",
+    "punchline": "WIDE BASES STAND."
+   }
+  ],
+  "title": "Knows It All vs Student | Ego Blocks Learning #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 19,
+  "slot": "B",
+  "id": "19B",
+  "status": "todo",
+  "theme": "learning",
+  "closing": "READ. LEARN. LEVEL UP.",
+  "stories": [
+   {
+    "left": "No Books",
+    "right": "One Book a Month",
+    "scene": "a blank stack vs a staircase of books",
+    "punchline": "BOOKS ARE STAIRS."
+   },
+   {
+    "left": "Opinion",
+    "right": "Education",
+    "scene": "a thought bubble vs a lightbulb",
+    "punchline": "INFORMED BEATS LOUD."
+   },
+   {
+    "left": "Tutorial Hell",
+    "right": "Build It",
+    "scene": "one watches 100 tutorials, the other builds one ugly app",
+    "punchline": "BUILD THE UGLY THING."
+   }
+  ],
+  "title": "No Books vs One Book a Month | Read. Learn. Level Up #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 20,
+  "slot": "A",
+  "id": "20A",
+  "status": "todo",
+  "theme": "health",
+  "closing": "YOUR BODY IS YOUR LONGEST PROJECT.",
+  "stories": [
+   {
+    "left": "Skip Leg Day",
+    "right": "Never Skip",
+    "scene": "a tiny-leg figure vs a balanced one",
+    "punchline": "NO SKIPS."
+   },
+   {
+    "left": "Sugar",
+    "right": "Fuel",
+    "scene": "a roller-coaster energy bar vs a steady bar",
+    "punchline": "ENERGY IS A CHOICE."
+   },
+   {
+    "left": "Sit",
+    "right": "Move",
+    "scene": "a chair-shaped figure vs a walking one",
+    "punchline": "MOVEMENT IS MEDICINE."
+   }
+  ],
+  "title": "Skip Leg Day vs Never Skip | Your Body Is Your Longest Project #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 20,
+  "slot": "B",
+  "id": "20B",
+  "status": "todo",
+  "theme": "health",
+  "closing": "STRONG BODY. STRONG MIND.",
+  "stories": [
+   {
+    "left": "Stressed",
+    "right": "Walks It Off",
+    "scene": "a storm cloud vs a sunny path",
+    "punchline": "WALK BEFORE YOU TALK."
+   },
+   {
+    "left": "No Sleep",
+    "right": "8 Hours",
+    "scene": "a dim battery vs a full battery",
+    "punchline": "CHARGE TO 100."
+   },
+   {
+    "left": "Water",
+    "right": "Soda",
+    "scene": "a drying plant vs a thriving plant",
+    "punchline": "HYDRATE TO THRIVE."
+   }
+  ],
+  "title": "Stressed vs Walks It Off | Strong Body. Strong Mind #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 21,
+  "slot": "A",
+  "id": "21A",
+  "status": "todo",
+  "theme": "relationships",
+  "closing": "YOU BECOME YOUR CIRCLE.",
+  "stories": [
+   {
+    "left": "Drains",
+    "right": "Lifts",
+    "scene": "a ball and chain vs a rope pulling up",
+    "punchline": "LIFTERS LIFT."
+   },
+   {
+    "left": "Yes Men",
+    "right": "Truth Tellers",
+    "scene": "a mirror that flatters vs a mirror that's true",
+    "punchline": "TRUTH IS A GIFT."
+   },
+   {
+    "left": "Lonely Climber",
+    "right": "Team Climber",
+    "scene": "one climbs alone slowly, a roped team climbs fast",
+    "punchline": "ROPE UP."
+   }
+  ],
+  "title": "Drains vs Lifts | You Become Your Circle #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 21,
+  "slot": "B",
+  "id": "21B",
+  "status": "todo",
+  "theme": "relationships",
+  "closing": "PROTECT WHO YOU SPEND TIME WITH.",
+  "stories": [
+   {
+    "left": "Gossip",
+    "right": "Goals",
+    "scene": "a whispering circle vs a planning circle",
+    "punchline": "TALK IDEAS."
+   },
+   {
+    "left": "Fake",
+    "right": "Real",
+    "scene": "a mask vs an open face",
+    "punchline": "REAL RECOGNIZES REAL."
+   },
+   {
+    "left": "Takes",
+    "right": "Gives",
+    "scene": "a hand grabbing vs a hand sharing",
+    "punchline": "GIVE FIRST."
+   }
+  ],
+  "title": "Gossip vs Goals | Protect Who You Spend Time With #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 22,
+  "slot": "A",
+  "id": "22A",
+  "status": "todo",
+  "theme": "mindset",
+  "closing": "CHANGE THE STORY YOU TELL YOURSELF.",
+  "stories": [
+   {
+    "left": "I Can't",
+    "right": "I Can't Yet",
+    "scene": "a locked door with YET key",
+    "punchline": "ADD YET."
+   },
+   {
+    "left": "Fixed",
+    "right": "Growth",
+    "scene": "a stone vs a seed",
+    "punchline": "SEEDS GROW."
+   },
+   {
+    "left": "Problem",
+    "right": "Puzzle",
+    "scene": "a wall vs a jigsaw",
+    "punchline": "SOLVE IT."
+   }
+  ],
+  "title": "I Can't vs I Can't Yet | Change The Story You Tell Yourself #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 22,
+  "slot": "B",
+  "id": "22B",
+  "status": "todo",
+  "theme": "mindset",
+  "closing": "ATTITUDE SETS ALTITUDE.",
+  "stories": [
+   {
+    "left": "Rain Is Bad",
+    "right": "Rain Is Water",
+    "scene": "one hides, the other waters his garden",
+    "punchline": "STORMS FEED GARDENS."
+   },
+   {
+    "left": "Glass Empty",
+    "right": "Glass Refillable",
+    "scene": "a half cup being filled",
+    "punchline": "REFILL."
+   },
+   {
+    "left": "Tired",
+    "right": "Tired But Going",
+    "scene": "a battery 5 percent still walking",
+    "punchline": "5 PERCENT STILL MOVES."
+   }
+  ],
+  "title": "Rain Is Bad vs Rain Is Water | Attitude Sets Altitude #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 23,
+  "slot": "A",
+  "id": "23A",
+  "status": "todo",
+  "theme": "focus",
+  "closing": "DEEP WORK BEATS BUSY WORK.",
+  "stories": [
+   {
+    "left": "Busy",
+    "right": "Productive",
+    "scene": "a spinning wheel vs a forward cart",
+    "punchline": "WHEELS NEED ROADS."
+   },
+   {
+    "left": "Emails",
+    "right": "Craft",
+    "scene": "an overflowing inbox vs a finished sculpture",
+    "punchline": "SHIP THE WORK."
+   },
+   {
+    "left": "Distracted",
+    "right": "Deep",
+    "scene": "a fishing line with ripples vs a drill to the core",
+    "punchline": "DRILL DEEP."
+   }
+  ],
+  "title": "Busy vs Productive | Deep Work Beats Busy Work #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 23,
+  "slot": "B",
+  "id": "23B",
+  "status": "todo",
+  "theme": "focus",
+  "closing": "PROTECT YOUR HOURS.",
+  "stories": [
+   {
+    "left": "Meetings",
+    "right": "Making",
+    "scene": "a calendar full of meetings vs a block called BUILD",
+    "punchline": "BLOCK TIME."
+   },
+   {
+    "left": "Notifications Off",
+    "right": "Notifications On",
+    "scene": "a quiet room vs a buzzing room",
+    "punchline": "MUTE TO MASTER."
+   },
+   {
+    "left": "Procrastinate",
+    "right": "Eat the Frog",
+    "scene": "a frog sits at breakfast; one avoids it, one eats it first",
+    "punchline": "FROG FIRST."
+   }
+  ],
+  "title": "Meetings vs Making | Protect Your Hours #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 24,
+  "slot": "A",
+  "id": "24A",
+  "status": "todo",
+  "theme": "communication",
+  "closing": "LISTEN MORE. TALK LESS.",
+  "stories": [
+   {
+    "left": "Talks",
+    "right": "Listens",
+    "scene": "a big mouth vs a big ear",
+    "punchline": "TWO EARS, ONE MOUTH."
+   },
+   {
+    "left": "Interrupts",
+    "right": "Waits",
+    "scene": "crossed speech bubbles vs a clean exchange",
+    "punchline": "LET THEM FINISH."
+   },
+   {
+    "left": "Assumes",
+    "right": "Asks",
+    "scene": "a guess arrow vs a question mark opening a door",
+    "punchline": "ASK. THEN DECIDE."
+   }
+  ],
+  "title": "Talks vs Listens | Listen More. Talk Less #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 24,
+  "slot": "B",
+  "id": "24B",
+  "status": "todo",
+  "theme": "communication",
+  "closing": "SAY LESS. MEAN MORE.",
+  "stories": [
+   {
+    "left": "Loud",
+    "right": "Clear",
+    "scene": "a megaphone of noise vs a single clear line",
+    "punchline": "CLEAR BEATS LOUD."
+   },
+   {
+    "left": "Promises",
+    "right": "Delivers",
+    "scene": "a long promise scroll vs a finished box",
+    "punchline": "DELIVER."
+   },
+   {
+    "left": "Vague",
+    "right": "Specific",
+    "scene": "a foggy sign vs a clear arrow",
+    "punchline": "BE SPECIFIC."
+   }
+  ],
+  "title": "Loud vs Clear | Say Less. Mean More #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 25,
+  "slot": "A",
+  "id": "25A",
+  "status": "todo",
+  "theme": "resilience",
+  "closing": "RESILIENCE IS REPEATING THE GET-UP.",
+  "stories": [
+   {
+    "left": "Falls",
+    "right": "Falls & Rises",
+    "scene": "one stays down, the other counts 7 falls 8 rises",
+    "punchline": "8TH TIME UP."
+   },
+   {
+    "left": "Breaks",
+    "right": "Bends",
+    "scene": "a rigid twig snaps vs a bamboo bends",
+    "punchline": "BEND, DON'T BREAK."
+   },
+   {
+    "left": "Storm",
+    "right": "Roots",
+    "scene": "a tree with shallow roots vs deep roots in a gale",
+    "punchline": "DEEP ROOTS."
+   }
+  ],
+  "title": "Falls vs Falls & Rises | Resilience Is Repeating The Get-Up #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 25,
+  "slot": "B",
+  "id": "25B",
+  "status": "todo",
+  "theme": "resilience",
+  "closing": "PAIN IS A TEACHER.",
+  "stories": [
+   {
+    "left": "Avoids Pain",
+    "right": "Learns From Pain",
+    "scene": "one runs from a thorn, the other pulls it and learns",
+    "punchline": "PULL THE THORN."
+   },
+   {
+    "left": "Grief",
+    "right": "Growth",
+    "scene": "a stone becomes a staircase",
+    "punchline": "STONES TO STAIRS."
+   },
+   {
+    "left": "Broken",
+    "right": "Rebuilt",
+    "scene": "a cracked vase vs gold-mended vase",
+    "punchline": "GOLD IN THE CRACKS."
+   }
+  ],
+  "title": "Avoids Pain vs Learns From Pain | Pain Is A Teacher #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 26,
+  "slot": "A",
+  "id": "26A",
+  "status": "todo",
+  "theme": "ambition",
+  "closing": "WANT MORE. BE GRATEFUL.",
+  "stories": [
+   {
+    "left": "Never Enough",
+    "right": "Enough Now",
+    "scene": "a grabbing hand vs an open hand",
+    "punchline": "OPEN HANDS HOLD MORE."
+   },
+   {
+    "left": "Hustle Only",
+    "right": "Hustle + Rest",
+    "scene": "a tightrope vs a balanced seesaw",
+    "punchline": "BALANCE THE SEESAW."
+   },
+   {
+    "left": "Chases",
+    "right": "Builds",
+    "scene": "one chases a carrot, the other plants carrots",
+    "punchline": "PLANT YOUR CARROTS."
+   }
+  ],
+  "title": "Never Enough vs Enough Now | Want More. Be Grateful #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 26,
+  "slot": "B",
+  "id": "26B",
+  "status": "todo",
+  "theme": "ambition",
+  "closing": "AMBITION NEEDS A COMPASS.",
+  "stories": [
+   {
+    "left": "Speed",
+    "right": "Direction",
+    "scene": "a fast car on a wrong road vs a slow car on the right one",
+    "punchline": "DIRECTION FIRST."
+   },
+   {
+    "left": "Busy Climber",
+    "right": "Right Ladder",
+    "scene": "a ladder on the wrong wall",
+    "punchline": "CHECK THE WALL."
+   },
+   {
+    "left": "Many Dreams",
+    "right": "One Dream",
+    "scene": "many seeds scattered vs one watered",
+    "punchline": "PICK ONE."
+   }
+  ],
+  "title": "Speed vs Direction | Ambition Needs A Compass #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 27,
+  "slot": "A",
+  "id": "27A",
+  "status": "todo",
+  "theme": "sacrifice",
+  "closing": "SACRIFICE TODAY. THRIVE TOMORROW.",
+  "stories": [
+   {
+    "left": "Party",
+    "right": "Practice",
+    "scene": "a night of lights vs a lone lamp",
+    "punchline": "LAMPS BUILD EMPIRES."
+   },
+   {
+    "left": "Pleasure",
+    "right": "Purpose",
+    "scene": "a candy vs a trophy",
+    "punchline": "TROPHIES TASTE BETTER."
+   },
+   {
+    "left": "Spends",
+    "right": "Saves",
+    "scene": "a leaking jar vs a full jar",
+    "punchline": "FILL THE JAR."
+   }
+  ],
+  "title": "Party vs Practice | Sacrifice Today. Thrive Tomorrow #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 27,
+  "slot": "B",
+  "id": "27B",
+  "status": "todo",
+  "theme": "sacrifice",
+  "closing": "SHORT PAIN. LONG GAIN.",
+  "stories": [
+   {
+    "left": "Early Alarm",
+    "right": "Late Alarm",
+    "scene": "a sunrise run vs a sleepy bed",
+    "punchline": "OWN YOUR MORNING."
+   },
+   {
+    "left": "Lazy Weekend",
+    "right": "Learning Weekend",
+    "scene": "a TV glow vs a desk lamp",
+    "punchline": "WEEKENDS ARE WEAPONS."
+   },
+   {
+    "left": "Skips Class",
+    "right": "Takes Notes",
+    "scene": "an empty seat vs a full notebook",
+    "punchline": "SHOW UP."
+   }
+  ],
+  "title": "Early Alarm vs Late Alarm | Short Pain. Long Gain #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 28,
+  "slot": "A",
+  "id": "28A",
+  "status": "todo",
+  "theme": "creativity",
+  "closing": "START UGLY. IMPROVE LOUD.",
+  "stories": [
+   {
+    "left": "Waits For Idea",
+    "right": "Makes Ideas",
+    "scene": "a blank canvas vs a messy canvas",
+    "punchline": "MESSY BEATS BLANK."
+   },
+   {
+    "left": "Perfect Plan",
+    "right": "Rough Draft",
+    "scene": "a blueprint never built vs a rough shed that stands",
+    "punchline": "DRAFT IT."
+   },
+   {
+    "left": "Fear Critique",
+    "right": "Share Work",
+    "scene": "a hidden drawing vs a posted drawing",
+    "punchline": "SHARE THE WORK."
+   }
+  ],
+  "title": "Waits For Idea vs Makes Ideas | Start Ugly. Improve Loud #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 28,
+  "slot": "B",
+  "id": "28B",
+  "status": "todo",
+  "theme": "creativity",
+  "closing": "CREATE MORE THAN YOU CONSUME.",
+  "stories": [
+   {
+    "left": "Consumes",
+    "right": "Creates",
+    "scene": "a mouth with a firehose vs a hand with a brush",
+    "punchline": "MAKE SOMETHING."
+   },
+   {
+    "left": "Copy",
+    "right": "Remix",
+    "scene": "a photocopy vs a mosaic",
+    "punchline": "REMIX AND MAKE IT YOURS."
+   },
+   {
+    "left": "Idea Hoard",
+    "right": "Idea Ship",
+    "scene": "a locked chest vs a sailing ship",
+    "punchline": "SHIP IT."
+   }
+  ],
+  "title": "Consumes vs Creates | Create More Than You Consume #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 29,
+  "slot": "A",
+  "id": "29A",
+  "status": "todo",
+  "theme": "leadership",
+  "closing": "LEAD YOURSELF FIRST.",
+  "stories": [
+   {
+    "left": "Follower",
+    "right": "Leader",
+    "scene": "a line of ducks vs a lead goose",
+    "punchline": "BE THE FIRST GOOSE."
+   },
+   {
+    "left": "Boss",
+    "right": "Coach",
+    "scene": "one points from a throne, the other runs beside",
+    "punchline": "RUN BESIDE THEM."
+   },
+   {
+    "left": "Gives Orders",
+    "right": "Sets Example",
+    "scene": "a pointing arrow vs a footprint",
+    "punchline": "SHOW, THEN TELL."
+   }
+  ],
+  "title": "Follower vs Leader | Lead Yourself First #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 29,
+  "slot": "B",
+  "id": "29B",
+  "status": "todo",
+  "theme": "leadership",
+  "closing": "SERVE TO LEAD.",
+  "stories": [
+   {
+    "left": "Takes Credit",
+    "right": "Shares Credit",
+    "scene": "a spotlight hog vs a shared spotlight",
+    "punchline": "SHARE THE LIGHT."
+   },
+   {
+    "left": "Blames",
+    "right": "Owns",
+    "scene": "a pointing finger vs an open palm",
+    "punchline": "OWN THE LOSS."
+   },
+   {
+    "left": "Alone",
+    "right": "Team",
+    "scene": "one lifts a log and sinks, a team carries it",
+    "punchline": "MANY HANDS."
+   }
+  ],
+  "title": "Takes Credit vs Shares Credit | Serve To Lead #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 30,
+  "slot": "A",
+  "id": "30A",
+  "status": "todo",
+  "theme": "legacy",
+  "closing": "BUILD A LIFE YOU'D BE PROUD OF.",
+  "stories": [
+   {
+    "left": "Lives for Today",
+    "right": "Builds for Years",
+    "scene": "a sandcastle vs a stone castle",
+    "punchline": "BUILD IN STONE."
+   },
+   {
+    "left": "Forgotten",
+    "right": "Remembered",
+    "scene": "an erased footprint vs a carved statue",
+    "punchline": "CARVE SOMETHING."
+   },
+   {
+    "left": "Take",
+    "right": "Leave",
+    "scene": "a hand taking apples vs a hand planting apple trees",
+    "punchline": "PLANT TREES."
+   }
+  ],
+  "title": "Lives for Today vs Builds for Years | Build A Life You'D Be Proud Of #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ },
+ {
+  "day": 30,
+  "slot": "B",
+  "id": "30B",
+  "status": "todo",
+  "theme": "legacy",
+  "closing": "START TODAY.",
+  "stories": [
+   {
+    "left": "Later",
+    "right": "Now",
+    "scene": "a calendar page tearing vs a pen writing START",
+    "punchline": "NOW IS NOW."
+   },
+   {
+    "left": "Dream",
+    "right": "Do",
+    "scene": "a thought bubble vs a finished creation",
+    "punchline": "DO THE DREAM."
+   },
+   {
+    "left": "Day 1",
+    "right": "Day 365",
+    "scene": "a seed vs a forest",
+    "punchline": "DAY 1 IS A SEED."
+   }
+  ],
+  "title": "Later vs Now | Start Today #shorts",
+  "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
+  "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
+ }
+]
