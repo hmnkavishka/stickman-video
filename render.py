@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EXCUSES vs EFFORT vs SACRIFICE - climbing a mountain, 365 days.
 Usage: python3 render.py [--day N] [--full]  ->  out/day-NN.mp4 + out/day-NN-preview.jpg
-Scenes: mountain (day 1), bar (day 2), boulder (day 3), swim (day 4). Words/unit/thoughts come from content/plan.json.
+Scenes: mountain (day 1), bar (day 2), boulder (day 3), swim (day 4), run (day 5). Words/unit/thoughts come from content/plan.json.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np
@@ -85,6 +85,8 @@ def day_at(t):
     return None
 
 def char_state(c, di, u, dur):
+    if SCENE == "run":
+        return run_state(c, di, u, dur)
     if SCENE == "swim":
         return swim_state(c, di, u, dur)
     if SCENE == "boulder":
@@ -176,6 +178,8 @@ TILT = math.radians(13)
 SC = 1.28   # character scale
 
 def joints_world(c, st, t):
+    if SCENE == "run":
+        return run_joints(c, st, t)
     if SCENE == "swim":
         return swim_joints(c, st, t)
     if SCENE == "boulder":
@@ -601,9 +605,97 @@ def draw_swim_fg(arr, c, st, t):
             g = np.exp(-(((xd - bxx) ** 2)[None, :] + (yd - by) ** 2) / (2 * (r * .7) ** 2))
             reg += (g * fade * 0.55 * st["bub"] * (1 - fr * .6))[..., None] * np.array((150, 175, 200), np.float32)
 
+
+
+# ---------------------------------------------------------------- run scene (running laps on a track)
+GY, SCR = 1330, 1.2
+_R_RANGES = {1: [(0, 3), (3, 15), (15, 45), (45, 100)],
+             2: [(0, 5), (5, 40), (40, 130), (130, 365)]}
+RUN_CAD = {1: [1.4, 1.3, 1.1, 0.9], 2: [1.6, 1.8, 2.0, 2.2]}
+LAZY_STOP = 4.6
+
+def run_state(c, di, u, dur):
+    ws = 0.0
+    fat = [0, .3, .6, 1.0][di] if c == 1 else 0.0
+    drv = [0, .3, .6, 1.0][di] if c == 2 else 0.0
+    slump = 0.0
+    if c == 0:
+        if di == 0:
+            slow = 1 - smooth((u - 1.5) / 3.0)
+            cad = 1.2 * max(slow, 0.3)
+            ws = smooth((u - LAZY_STOP) / 1.2)
+            cad *= (1 - ws)
+            m = 1.9 * smooth(u / LAZY_STOP)
+        else:
+            cad, ws, m, slump = 0.0, 1.0, 1.9, [0, .3, .7, 1.0][di]
+    else:
+        m0, m1 = _R_RANGES[c][di]
+        m = m0 + (m1 - m0) * u / dur
+        cad = RUN_CAD[c][di]
+    return dict(m=m, ws=ws, wh=0.0, fat=fat, drv=drv, slump=slump, cad=cad, vel=200 * cad)
+
+def run_pose(ph, fat, drv):
+    hip = (0, -104 + 6 * math.cos(2 * ph))
+    sh = (hip[0] + 10 + drv * 14 + fat * 8, hip[1] - 70 + fat * 6)
+    head = (sh[0] + 9, sh[1] - 36 + fat * 5)
+    feet, hands = [], []
+    for side in (0, 1):
+        p = ph + side * math.pi
+        feet.append((46 * math.cos(p), -(48 + 14 * drv) * max(0, -math.sin(p))))
+        q = p + math.pi
+        hands.append((sh[0] + 40 * math.cos(q) + 10, sh[1] + 40 + 18 * math.sin(q)))
+    J = dict(hip=hip, sh=sh, head=head)
+    limbs(J, hip, sh, feet, hands, [(1, -.1)] * 2, [(-1, .3)] * 2)
+    return J
+
+def run_joints(c, st, t):
+    cx = CX[c]
+    ws = st["ws"]
+    out = {}
+    run = run_pose(st["ph"], st["fat"], st["drv"])
+    sit = pose_sit(t, st["slump"]) if ws > 1e-4 else None
+    for k in KEYS:
+        x, y = run[k]
+        X, Y = cx + SCR * x, GY + SCR * y
+        if sit is not None:
+            sx_, sy_ = cx - 10 + SCR * sit[k][0], GY + SCR * sit[k][1]
+            X, Y = X * (1 - ws) + sx_ * ws, Y * (1 - ws) + sy_ * ws
+        out[k] = (X, Y)
+    return out
+
+def draw_run_bg(arr, c, st):
+    cx, sc = CX[c], st["sc"]
+    x0 = int(round((cx - CROP_X) * S)); y0 = int(round(CROP_Y * S))
+    xa, ya = max(x0, 0), max(y0, 0)
+    xb, yb = min(x0 + PW, W), min(y0 + PH_, H)
+    if xa >= xb or ya >= yb:
+        return
+    xd = (np.arange(xa, xb) + .5) / S
+    yd = ((np.arange(ya, yb) + .5) / S)[:, None]
+    fade = lane_fade(c)[ya - y0:yb - y0, xa - x0:xb - x0]
+    vig, lig = VIGA[ya:yb, xa:xb], LIGHTV[ya:yb, xa:xb]
+    reg = arr[ya:yb, xa:xb]
+    gm = np.clip((yd - GY) / 2 + .5, 0, 1) * np.ones_like(xd)[None, :]
+    col = np.array((22, 22, 26), np.float32) * vig + lig * 0.9
+    a = (gm * fade)[..., None]; reg *= (1 - a); reg += a * col
+    line = np.clip(1 - np.abs(yd - GY) / 3.5, 0, 1) * np.ones_like(xd)[None, :] * fade
+    reg += line[..., None] * np.array((84, 80, 76), np.float32) * 0.9
+    # ticks every 60 px, lap stripe every 400 px (scroll with the runner)
+    base_tick = int(math.floor((sc - 200) / 60))
+    for k in range(base_tick, base_tick + 10):
+        tx = cx + k * 60 - sc
+        m = (np.abs(xd - tx) < 1.6)[None, :] * ((yd > GY + 8) & (yd < GY + 26)) * fade
+        reg += m[..., None] * np.array((84, 80, 76), np.float32) * 0.6
+    base_lap = int(math.floor((sc - 200) / 400))
+    for k in range(base_lap, base_lap + 3):
+        tx = cx + k * 400 - sc
+        m = (np.abs(xd - tx) < 5)[None, :] * ((yd > GY + 4) & (yd < GY + 160)) * fade
+        reg += m[..., None] * np.array((150, 146, 138), np.float32) * 0.7
+
 # pre-pass: climbing phase must be integrated over time
 STATE = [None] * NF
 phase = [0.0, 1.3, 2.6]
+scroll = [0.0, 0.0, 0.0]
 for i in range(NF):
     t = i / FPS
     d = day_at(t)
@@ -615,6 +707,8 @@ for i in range(NF):
         s = char_state(c, di, u, dur)
         phase[c] += s["cad"] * 2 * math.pi / FPS
         s["ph"] = phase[c]
+        scroll[c] += s.get("vel", 0.0) / FPS
+        s["sc"] = scroll[c]
         row.append(s)
     STATE[i] = row
 
@@ -673,7 +767,7 @@ def make_backgrounds():
     VIGA = vig
     plain = base * vig
     scene = scene * vig
-    if SCENE in ("boulder", "swim"):
+    if SCENE in ("boulder", "swim", "run"):
         scene = plain + LIGHTV * 0.3
     return np.clip(scene, 0, 255), np.clip(plain, 0, 255)
 
@@ -751,6 +845,8 @@ def draw_characters(arr, i, t):
             draw_terrain_ball(arr, c, row[c])
         if SCENE == "swim":
             draw_swim_bg(arr, c, row[c], t)
+        if SCENE == "run":
+            draw_run_bg(arr, c, row[c])
         J = joints_world(c, row[c], t)
         small = char_mask(J, CX[c])
         a = np.asarray(small, np.float32) / 255.0
@@ -780,7 +876,7 @@ def draw_hud(d, row, di, u):
     for c in range(3):
         st = row[c]
         col = RED if c == 2 else (235, 235, 235)
-        tc(d, WORDS[c], CX[c], 335, 50, col)
+        tc(d, WORDS[c], CX[c], 335, fit(WORDS[c], 50, 300), col)
         num = f"{st['m']:.1f}" if UNIT == "km" else str(int(st["m"]))
         frozen = st["ws"]
         ncol = tuple(int(v * (1 - 0.55 * frozen)) for v in WHITE)
