@@ -1,7 +1,7 @@
 # Stickman Shorts studio
 
 Goal: 30 vertical "X vs Y vs Z" stickman Shorts (one per day). Plan: `content/plan.json` (+ `content/plan.md`).
-Done: day 1 (mountain), day 2 (bar), day 3 (boulder), day 4 (swim), day 5 (run: `scene` "run", also reusable for day 13). Render with `python3 render.py --day N [--full]` -> `out/day-NN.mp4`. Scenes implemented: `mountain`, `bar`, `boulder`, `swim`, `run` (all use use a scrolling-camera: world scrolls past a fixed-position character; reuse for running/pulling/digging scenes) (scrolling-hill camera: reuse this trick for running/pulling scenes); add new ones next to `bar_state`/`bar_joints` in render.py (dispatch on `SCENE`).
+Done: day 1 (mountain), day 2 (bar), day 3 (boulder), day 4 (swim), day 6 (barbell), day 5 (run: `scene` "run", also reusable for day 13). Render with `python3 render.py --day N [--full]` -> `out/day-NN.mp4`. Scenes implemented: `mountain`, `bar`, `boulder`, `swim`, `run`, `barbell` (static/scrolling; all use a scrolling-camera: world scrolls past a fixed-position character; reuse for running/pulling/digging scenes) (scrolling-hill camera: reuse this trick for running/pulling scenes); add new ones next to `bar_state`/`bar_joints` in render.py (dispatch on `SCENE`).
 
 ## When the user says "make video"
 1. Pick the first plan entry with status "todo". Say in one line which day/topic.

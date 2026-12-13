@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EXCUSES vs EFFORT vs SACRIFICE - climbing a mountain, 365 days.
 Usage: python3 render.py [--day N] [--full]  ->  out/day-NN.mp4 + out/day-NN-preview.jpg
-Scenes: mountain (day 1), bar (day 2), boulder (day 3), swim (day 4), run (day 5). Words/unit/thoughts come from content/plan.json.
+Scenes: mountain (day 1), bar (day 2), boulder (day 3), swim (day 4), run (day 5), barbell (day 6). Words/unit/thoughts come from content/plan.json.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np
@@ -85,6 +85,8 @@ def day_at(t):
     return None
 
 def char_state(c, di, u, dur):
+    if SCENE == "barbell":
+        return lift_state(c, di, u, dur)
     if SCENE == "run":
         return run_state(c, di, u, dur)
     if SCENE == "swim":
@@ -178,6 +180,8 @@ TILT = math.radians(13)
 SC = 1.28   # character scale
 
 def joints_world(c, st, t):
+    if SCENE == "barbell":
+        return lift_geom(c, st, t)[0]
     if SCENE == "run":
         return run_joints(c, st, t)
     if SCENE == "swim":
@@ -663,7 +667,7 @@ def run_joints(c, st, t):
         out[k] = (X, Y)
     return out
 
-def draw_run_bg(arr, c, st):
+def draw_run_bg(arr, c, st, ticks=True):
     cx, sc = CX[c], st["sc"]
     x0 = int(round((cx - CROP_X) * S)); y0 = int(round(CROP_Y * S))
     xa, ya = max(x0, 0), max(y0, 0)
@@ -680,6 +684,8 @@ def draw_run_bg(arr, c, st):
     a = (gm * fade)[..., None]; reg *= (1 - a); reg += a * col
     line = np.clip(1 - np.abs(yd - GY) / 3.5, 0, 1) * np.ones_like(xd)[None, :] * fade
     reg += line[..., None] * np.array((84, 80, 76), np.float32) * 0.9
+    if not ticks:
+        return
     # ticks every 60 px, lap stripe every 400 px (scroll with the runner)
     base_tick = int(math.floor((sc - 200) / 60))
     for k in range(base_tick, base_tick + 10):
@@ -691,6 +697,90 @@ def draw_run_bg(arr, c, st):
         tx = cx + k * 400 - sc
         m = (np.abs(xd - tx) < 5)[None, :] * ((yd > GY + 4) & (yd < GY + 160)) * fade
         reg += m[..., None] * np.array((150, 146, 138), np.float32) * 0.7
+
+
+
+# ---------------------------------------------------------------- barbell scene (deadlift reps, the bar gets heavier)
+LGY, SCL = 1420, 1.5
+_L_RANGES = {1: [(0, 50), (50, 90), (90, 130), (130, 180)],
+             2: [(0, 60), (60, 150), (150, 260), (260, 400)]}
+LIFT_CAD = {1: [0.6, 0.52, 0.45, 0.38], 2: [0.55, 0.5, 0.46, 0.42]}
+WISH_STOP, OVERHEAD_T = 4.8, 6.2
+
+def lift_state(c, di, u, dur):
+    ws = wh = 0.0
+    amp, slump = 1.0, 0.0
+    fat = [0, .3, .6, 1.0][di] if c == 1 else 0.0
+    if c == 0:
+        if di == 0:
+            k = smooth(u / WISH_STOP)
+            m, amp = 20 * k, 1 - 0.65 * k
+            cad = 0.45 * (1 - smooth((u - WISH_STOP + 0.3) / 0.6))
+            ws = smooth((u - WISH_STOP) / 1.2)
+        else:
+            m, cad, ws, slump = 20.0, 0.0, 1.0, [0, .3, .7, 1.0][di]
+            amp = 0.0
+    else:
+        m0, m1 = _L_RANGES[c][di]
+        m = m0 + (m1 - m0) * u / dur
+        cad = LIFT_CAD[c][di]
+        if c == 2 and di == 3:
+            wh = smooth((u - OVERHEAD_T) / 0.8)
+    return dict(m=m, ws=ws, wh=wh, amp=amp, fat=fat, slump=slump, cad=cad)
+
+def lift_geom(c, st, t):
+    cx = CX[c]
+    ox = cx - 20
+    r_w = 42 + 0.19 * st["m"]
+    r = r_w / SCL
+    ws, wh, fat = st["ws"], st["wh"], st["fat"]
+    rho = st["amp"] * (0.5 - 0.5 * math.cos(st["ph"]))
+    rho = rho + (1 - rho) * wh
+    lerp = lambda a, b: (a[0] + (b[0] - a[0]) * rho, a[1] + (b[1] - a[1]) * rho)
+    sh_b = (12, -r - 88); hip_b = (sh_b[0] - 48, sh_b[1] + 56); bar_b = (24, -r)
+    sh_t = (-3, -182); hip_t = (-3, -110); bar_t = (11, -90)
+    sh, hip, bar = lerp(sh_b, sh_t), lerp(hip_b, hip_t), lerp(bar_b, bar_t)
+    sh = (sh[0], sh[1] + 5 * fat)
+    bar = (bar[0] * (1 - wh) + (sh_t[0] + 2) * wh, bar[1] * (1 - wh) + (sh_t[1] - 94) * wh)
+    dx, dy = sh[0] - hip[0], sh[1] - hip[1]
+    n = math.hypot(dx, dy) or 1
+    head = (sh[0] + dx / n * 40, sh[1] + dy / n * 40)
+    feet = [(-12, 0), (14, 0)]
+    hands = [(bar[0] - 3, bar[1]), (bar[0] + 3, bar[1])]
+    J = dict(hip=hip, sh=sh, head=head)
+    limbs(J, hip, sh, feet, hands, [(1, 0)] * 2, [(-1, .4)] * 2)
+    world = {k: (ox + SCL * x, LGY + SCL * y) for k, (x, y) in J.items()}
+    if ws > 1e-4:
+        sit = pose_sit(t, st["slump"])
+        sw = {k: (cx - 80 + SCL * sit[k][0], LGY + SCL * sit[k][1]) for k in KEYS}
+        world = {k: (world[k][0] * (1 - ws) + sw[k][0] * ws, world[k][1] * (1 - ws) + sw[k][1] * ws) for k in KEYS}
+    bar_w = (ox + SCL * bar[0], LGY + SCL * bar[1])
+    return world, bar_w, r_w
+
+def draw_lift_bg(arr, c, st, t):
+    stg = dict(sc=0.0)
+    global GY
+    old, GY = GY, LGY
+    draw_run_bg(arr, c, stg, ticks=False)
+    GY = old
+    _, bar_w, r_w = lift_geom(c, st, t)
+    cx = CX[c]
+    ox, oy = cx - CROP_X, CROP_Y
+    P = lambda x, y: ((x - ox) * K, (y - oy) * K)
+    size = (PW * SS, PH_ * SS)
+    bf, br_, bh = (Image.new("L", size, 0) for _ in range(3))
+    cp = P(*bar_w)
+    def disc(im, rad, **kw):
+        q = rad * K
+        ImageDraw.Draw(im).ellipse([cp[0] - q, cp[1] - q, cp[0] + q, cp[1] + q], **kw)
+    disc(bf, r_w, fill=255)
+    disc(br_, r_w, outline=255, width=int(6 * K))
+    disc(br_, r_w * 0.62, outline=150, width=int(3 * K))
+    disc(bh, max(9, r_w * 0.16), fill=255)
+    ds = lambda im: np.asarray(im.resize((PW, PH_), Image.BOX), np.float32) / 255
+    paste_color(arr, ds(bf), c, (58, 56, 54), 0.6)
+    paste_color(arr, ds(br_), c, (176, 170, 160), 0.9)
+    paste_color(arr, ds(bh), c, (150, 146, 138), 0.9)
 
 # pre-pass: climbing phase must be integrated over time
 STATE = [None] * NF
@@ -767,7 +857,7 @@ def make_backgrounds():
     VIGA = vig
     plain = base * vig
     scene = scene * vig
-    if SCENE in ("boulder", "swim", "run"):
+    if SCENE in ("boulder", "swim", "run", "barbell"):
         scene = plain + LIGHTV * 0.3
     return np.clip(scene, 0, 255), np.clip(plain, 0, 255)
 
@@ -847,6 +937,8 @@ def draw_characters(arr, i, t):
             draw_swim_bg(arr, c, row[c], t)
         if SCENE == "run":
             draw_run_bg(arr, c, row[c])
+        if SCENE == "barbell":
+            draw_lift_bg(arr, c, row[c], t)
         J = joints_world(c, row[c], t)
         small = char_mask(J, CX[c])
         a = np.asarray(small, np.float32) / 255.0

@@ -7,7 +7,7 @@
 | 3 | DOUBT vs HOPE vs RAGE | Pushing a giant boulder uphill | done |
 | 4 | FEAR vs COURAGE vs RECKLESS | Swimming across an ocean | done |
 | 5 | LAZY vs CONSISTENT vs RELENTLESS | Running laps on a track | done |
-| 6 | WISHING vs WORKING vs BURNING | Lifting a barbell | todo |
+| 6 | WISHING vs WORKING vs BURNING | Lifting a barbell | done |
 | 7 | PATIENCE vs GRIND vs OBSESSION | Chopping a giant tree | todo |
 | 8 | AVERAGE vs DRIVEN vs UNSTOPPABLE | Digging a hole | todo |
 | 9 | HESITATE vs COMMIT vs ALL-IN | Pulling a heavy truck with a rope | todo |
