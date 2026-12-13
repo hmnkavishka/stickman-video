@@ -14,4 +14,4 @@ Specs: 30 fps, 38-45 s, no audio, `--full` = 1080x1920. Replies in English, shor
 
 ## Series B: "3 stories" Shorts (2 per day, 60 total)
 Plan: `content/stories_plan.json` (+ `stories_plan.md`), style: `content/stories_style.md` (copied from a reference Short). Ids `01A`, `01B` ... `30B`.
-When the user says "make stories" (or "make 2 videos"): take the next two entries with status "todo", research a little (WebSearch), build/extend a `stories` scene engine in `render.py` (`--stories ID`), render each to `out/stories-ID.mp4` + `out/stories-ID-preview.jpg` + `out/stories-ID-upload.md`, mark done, commit, push. Series A (X vs Y vs Z) continues with "make video".
+When the user says "make stories" (or "make 2 videos"): take the next two entries with status "todo", research a little (WebSearch), write the 3 story scenes for each id in `stories.py` (engine exists; add `s<ID>_1..3` functions and register them in `SCENES`), run `python3 stories.py --id ID [--full]`, render each to `out/stories-ID.mp4` + `out/stories-ID-preview.jpg` + `out/stories-ID-upload.md`, mark done, commit, push. Series A (X vs Y vs Z) continues with "make video".

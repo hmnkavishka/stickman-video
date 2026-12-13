@@ -2,7 +2,7 @@
 
 | Day | Video | Title | Stories | Closing | Status |
 |---|---|---|---|---|---|
-| 1 | 01A | Mood-Driven vs Plan-Driven - Motivation is a mood. Discipline is a choice #shorts | Mood-Driven vs Plan-Driven / Tomorrow vs Today / Waiting vs Building | MOTIVATION IS A MOOD. DISCIPLINE IS A CHOICE. | todo |
+| 1 | 01A | Mood-Driven vs Plan-Driven - Motivation is a mood. Discipline is a choice #shorts | Mood-Driven vs Plan-Driven / Tomorrow vs Today / Waiting vs Building | MOTIVATION IS A MOOD. DISCIPLINE IS A CHOICE. | done |
 | 1 | 01B | Talker vs Doer - Small steps beat big talk #shorts | Talker vs Doer / Big Leap vs Small Steps / Perfectionist vs Finisher | SMALL STEPS BEAT BIG TALK. | todo |
 | 2 | 02A | Sprinter vs Steady - Show up when it's boring #shorts | Sprinter vs Steady / Fresh Start vs Every Day / Skipped Day vs Showed Up | SHOW UP WHEN IT'S BORING. | todo |
 | 2 | 02B | Seed vs Seed - Patience is a skill #shorts | Seed vs Seed / Rush vs Wait / Quit at 99 vs Kept Going | PATIENCE IS A SKILL. | todo |
