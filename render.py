@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EXCUSES vs EFFORT vs SACRIFICE - climbing a mountain, 365 days.
 Usage: python3 render.py [--day N] [--full]  ->  out/day-NN.mp4 + out/day-NN-preview.jpg
-Scenes: mountain (day 1), bar (day 2), boulder (day 3). Words/unit/thoughts come from content/plan.json.
+Scenes: mountain (day 1), bar (day 2), boulder (day 3), swim (day 4). Words/unit/thoughts come from content/plan.json.
 """
 import argparse, json, math, os, subprocess, sys
 import numpy as np
@@ -85,6 +85,8 @@ def day_at(t):
     return None
 
 def char_state(c, di, u, dur):
+    if SCENE == "swim":
+        return swim_state(c, di, u, dur)
     if SCENE == "boulder":
         return boulder_state(c, di, u, dur)
     if SCENE == "bar":
@@ -174,6 +176,8 @@ TILT = math.radians(13)
 SC = 1.28   # character scale
 
 def joints_world(c, st, t):
+    if SCENE == "swim":
+        return swim_joints(c, st, t)
     if SCENE == "boulder":
         return boulder_joints(c, st, t)
     if SCENE == "bar":
@@ -450,6 +454,153 @@ def draw_terrain_ball(arr, c, st):
     paste_color(arr, ds2(bc) * ds2(bf), c, (26, 24, 24), 0.0)
     paste_color(arr, ds2(br_), c, (178, 172, 162), 0.9)
 
+
+
+# ---------------------------------------------------------------- swim scene (swim across an ocean)
+# the camera follows the swimmer; waves, the starting shore and the far coast scroll past.
+WY, LAND_Y, BOTTOM_Y = 1150, 1105, 1470
+PXK = 100.0                 # screen px per km
+LPK = 10 * PXK              # ocean width in px (10 km)
+SWSC = 0.95
+_S_RANGES = {1: [(0, 1.2), (1.2, 3.0), (3.0, 4.6), (4.6, 6.2)],
+             2: [(0, 2.0), (2.0, 4.6), (4.6, 7.6), (7.6, 10.0)]}
+FEAR_MAX, FEAR_T = 0.3, 3.0
+
+def s_fwd(c, di, u, dur):
+    u = min(max(u, 0.0), dur)
+    if c == 0:
+        return FEAR_MAX * smooth(u / 2.8) if di == 0 else FEAR_MAX
+    m0, m1 = _S_RANGES[c][di]
+    if c == 1:
+        return m0 + (m1 - m0) * prof(u / dur, 0.1 if di == 0 else 0, 0.4 if di == 3 else 0)
+    if di == 3:
+        return m0 + (m1 - m0) * prof(u / SUMMIT_T, 0, 0.35)
+    return m0 + (m1 - m0) * prof(u / dur, 0.08 if di == 0 else 0, 0)
+
+def swim_state(c, di, u, dur):
+    m = s_fwd(c, di, u, dur)
+    ws = wh = wp = dy = 0.0
+    bub = 0.0
+    fat = [0, .3, .6, 1.0][di] if c == 1 else 0.0
+    slump = [0, .3, .7, 1.0][di] if c == 0 else 0.0
+    if c == 0:
+        if di == 0:
+            wp = smooth((u - 2.4) / 0.5)
+            tau = u - FEAR_T
+            if tau > 0:
+                dy = (BOTTOM_Y - WY - 35) * smooth(tau / 2.2)
+                ws = smooth((tau - 1.0) / 1.2)
+                bub = smooth((tau - 0.4) / 0.4)
+        else:
+            ws, dy, bub = 1.0, BOTTOM_Y - WY - 35, 1.0
+    if c == 2 and di == 3:
+        wh = smooth((u - SUMMIT_T) / 1.0)
+    sp = (s_fwd(c, di, u + .05, dur) - s_fwd(c, di, u - .05, dur)) / .1 * PXK
+    cad = (0.75 + 0.012 * sp) * (1 - 0.35 * fat) * (1 - ws) * (1 - wh) if sp > 0.3 else 0.7 * (1 - ws) * (1 - wh)
+    if wp > 0:
+        cad = max(cad, 1.6 * wp * (1 - ws))
+    return dict(m=m, s=m, ws=ws, wh=wh, wp=wp, dy=dy, bub=bub, fat=fat, slump=slump, cad=cad)
+
+def wave_y(x, t, sp):
+    return WY + 5 * np.sin((x - sp) * 0.045 + t * 1.4) + 2.5 * np.sin((x - sp) * 0.11 + 1 + t * 2.1)
+
+def swim_joints(c, st, t):
+    cx = CX[c]
+    sx = cx - 10
+    sp = st["s"] * PXK
+    ay = float(wave_y(sx, t, sp))
+    ph, fat, wp = st["ph"], st["fat"], st["wp"]
+    S = (0, -4 + 1.5 * math.sin(2 * ph) + 3 * fat)
+    head = (S[0] + 38, S[1] - 24 + 5 * fat)
+    hip = (-68, 8 + 3 * fat)
+    feet, hands, kp, ep = [], [], [], []
+    for side in (0, 1):
+        feet.append((hip[0] - 108, hip[1] + 4 + 20 * math.sin(3 * ph + side * math.pi)))
+        th = ph + side * math.pi
+        r = 92 if math.sin(th) < 0 else 78
+        h = (S[0] + r * math.cos(th), S[1] + r * math.sin(th))
+        hp = (S[0] + (-34 if side == 0 else 40), S[1] - 90 + 26 * math.sin(14 * t + side * 2))
+        hands.append((h[0] * (1 - wp) + hp[0] * wp, h[1] * (1 - wp) + hp[1] * wp))
+        kp.append((0, -1))
+        ep.append((-.3, -1) if math.sin(th) < 0 or wp > 0.5 else (-.5, .6))
+    J = dict(hip=hip, sh=S, head=head)
+    limbs(J, hip, S, feet, hands, kp, ep)
+    ws, wh = st["ws"], st["wh"]
+    sw = {k: (sx + SWSC * x, ay + st["dy"] + SWSC * y) for k, (x, y) in J.items()}
+    pw = max(0.0, 1 - ws - wh)
+    acc = {k: [sw[k][0] * pw, sw[k][1] * pw] for k in KEYS}
+    for w, fn, ax, ayy in ((ws, lambda: pose_sit(t, st["slump"]), sx, BOTTOM_Y),
+                           (wh, lambda: pose_cheer(t), sx + 110, LAND_Y)):
+        if w <= 1e-4:
+            continue
+        L = fn()
+        for k in KEYS:
+            acc[k][0] += (ax + 1.15 * L[k][0]) * w
+            acc[k][1] += (ayy + 1.15 * L[k][1]) * w
+    return {k: tuple(v) for k, v in acc.items()}
+
+_SFADE, _SM = {}, {}
+def swim_fade(c):
+    if c not in _SFADE:
+        xd = (CX[c] - CROP_X) + (np.arange(PW) + .5) / S
+        yd = CROP_Y + (np.arange(PH_) + .5) / S
+        fx = np.clip((178 - np.abs(xd - CX[c])) / 60, 0, 1)
+        fy = np.clip((1720 - yd) / 260, 0, 1)
+        _SFADE[c] = (fy[:, None] * fx[None, :]).astype(np.float32)
+    return _SFADE[c]
+
+def draw_swim_bg(arr, c, st, t):
+    cx = CX[c]
+    sx, sp = cx - 10, st["s"] * PXK
+    x0 = int(round((cx - CROP_X) * S)); y0 = int(round(CROP_Y * S))
+    xa, ya = max(x0, 0), max(y0, 0)
+    xb, yb = min(x0 + PW, W), min(y0 + PH_, H)
+    if xa >= xb or ya >= yb:
+        _SM[c] = None
+        return
+    xd = (np.arange(xa, xb) + .5) / S
+    yd = ((np.arange(ya, yb) + .5) / S)[:, None]
+    wave = wave_y(xd, t, sp)[None, :]
+    fade = swim_fade(c)[ya - y0:yb - y0, xa - x0:xb - x0]
+    shore_x, far_x = sx - 90 - sp, sx + LPK - sp
+    land = np.maximum(np.clip((shore_x - xd) / 3 + .5, 0, 1), np.clip((xd - far_x) / 3 + .5, 0, 1))[None, :]
+    wm = np.clip((yd - wave) / 2 + .5, 0, 1) * (1 - land)
+    lm = land * np.clip((yd - LAND_Y) / 3 + .5, 0, 1)
+    vig, lig = VIGA[ya:yb, xa:xb], LIGHTV[ya:yb, xa:xb]
+    reg = arr[ya:yb, xa:xb]
+    wcol = np.array((12, 22, 34), np.float32) * vig + lig * 0.5
+    lcol = np.array((24, 24, 28), np.float32) * vig + lig * 0.8
+    a = (wm * fade)[..., None]; reg *= (1 - a); reg += a * wcol
+    a = (lm * fade)[..., None]; reg *= (1 - a); reg += a * lcol
+    # drifting foam dashes
+    for k in range(8):
+        wx = k * 71 + (k * 37) % 53
+        dx = cx - 170 + ((wx - sp) % 340)
+        dyy = WY + 26 + (k * 47) % 200
+        m = (np.abs(xd - dx - 14) < 14)[None, :] * (np.abs(yd - dyy) < 1.6) * wm * fade
+        reg += m[..., None] * np.array((70, 90, 112), np.float32) * 0.5
+    _SM[c] = (xa, ya, xb, yb, xd, yd, wave, wm, fade, vig)
+
+def draw_swim_fg(arr, c, st, t):
+    sm = _SM.get(c)
+    if sm is None:
+        return
+    xa, ya, xb, yb, xd, yd, wave, wm, fade, vig = sm
+    reg = arr[ya:yb, xa:xb]
+    a = (wm * fade * 0.5)[..., None]          # submerged parts look dimmer
+    reg *= (1 - a); reg += a * np.array((8, 14, 24), np.float32)
+    line = np.clip(1 - np.abs(yd - wave) / 2.6, 0, 1) * (wm > 0.01) * fade
+    reg += line[..., None] * np.array((110, 130, 150), np.float32) * 0.8
+    if c == 0 and st["bub"] > 0:               # bubbles rising from the sunk swimmer
+        sx = CX[0] - 10
+        for j in range(6):
+            fr = ((t + j * 0.43) % 2.6) / 2.6
+            by = BOTTOM_Y - 90 - fr * (BOTTOM_Y - 90 - WY)
+            bxx = sx + 16 * math.sin(t * 2 + j) + (j - 2.5) * 6
+            r = (4 + j % 3 * 2)
+            g = np.exp(-(((xd - bxx) ** 2)[None, :] + (yd - by) ** 2) / (2 * (r * .7) ** 2))
+            reg += (g * fade * 0.55 * st["bub"] * (1 - fr * .6))[..., None] * np.array((150, 175, 200), np.float32)
+
 # pre-pass: climbing phase must be integrated over time
 STATE = [None] * NF
 phase = [0.0, 1.3, 2.6]
@@ -522,7 +673,7 @@ def make_backgrounds():
     VIGA = vig
     plain = base * vig
     scene = scene * vig
-    if SCENE == "boulder":
+    if SCENE in ("boulder", "swim"):
         scene = plain + LIGHTV * 0.3
     return np.clip(scene, 0, 255), np.clip(plain, 0, 255)
 
@@ -598,6 +749,8 @@ def draw_characters(arr, i, t):
     for c in range(3):
         if SCENE == "boulder":
             draw_terrain_ball(arr, c, row[c])
+        if SCENE == "swim":
+            draw_swim_bg(arr, c, row[c], t)
         J = joints_world(c, row[c], t)
         small = char_mask(J, CX[c])
         a = np.asarray(small, np.float32) / 255.0
@@ -607,6 +760,8 @@ def draw_characters(arr, i, t):
             glow = np.clip(b1 * 1.5, 0, 1) * 0.8 + np.clip(b2 * 2.6, 0, 1) * 0.65
             paste_layer(arr, np.clip(glow * gscale, 0, 1.6), CX[c], "add", RED)
         paste_layer(arr, a, CX[c], "over")
+        if SCENE == "swim":
+            draw_swim_fg(arr, c, row[c], t)
 
 # ---------------------------------------------------------------- text
 def tc(d, txt, cx, cy, size, fill, alpha=1.0, anchor="mm"):
@@ -626,7 +781,7 @@ def draw_hud(d, row, di, u):
         st = row[c]
         col = RED if c == 2 else (235, 235, 235)
         tc(d, WORDS[c], CX[c], 335, 50, col)
-        num = str(int(st["m"]))
+        num = f"{st['m']:.1f}" if UNIT == "km" else str(int(st["m"]))
         frozen = st["ws"]
         ncol = tuple(int(v * (1 - 0.55 * frozen)) for v in WHITE)
         size = 100
