@@ -470,6 +470,121 @@ def s01B_3(cv, u):
 
 SCENES.update({("01B", 0): s01B_1, ("01B", 1): s01B_2, ("01B", 2): s01B_3})
 
+
+# ------------------------------------------------------------------ the stories of 02A
+def blend(Ja, Jb, w):
+    return {k: (Ja[k][0] * (1 - w) + Jb[k][0] * w, Ja[k][1] * (1 - w) + Jb[k][1] * w) for k in Ja}
+
+def ell(cv, c, rx, ry, w=4, layer="w", val=255, rot=0.0):
+    pts = []
+    for i in range(33):
+        a = 2 * math.pi * i / 32
+        x, y = rx * math.cos(a), ry * math.sin(a)
+        pts.append((c[0] + x * math.cos(rot) - y * math.sin(rot), c[1] + x * math.sin(rot) + y * math.cos(rot)))
+    cv.line(pts, w, layer, val)
+
+def flame(cv, cx, base, h, wdt, t, layer="w", val=255):
+    if h < 4:
+        return
+    for sc, v in ((1.0, val), (0.55, val * 0.7)):
+        left, right = [], []
+        for i in range(21):
+            y = i / 20
+            hw = (wdt * sc / 2) * math.sin(math.pi * min(1.0, y) ** 0.62) ** 0.9 * (1 - 0.25 * y)
+            wob = 5 * math.sin(t * 9 + y * 5) * y
+            yy = base - h * sc * y
+            left.append((cx - hw + wob, yy))
+            right.append((cx + hw + wob, yy))
+        cv.line(left + right[::-1], 4, layer, v)
+
+def logs(cv, cx, y, layer="w", val=255):
+    cv.line([(cx - 50, y), (cx + 40, y - 18)], 5, layer, val)
+    cv.line([(cx + 50, y), (cx - 40, y - 18)], 5, layer, val)
+
+def tick_ground(cv, x0, x1, scroll):
+    span = x1 - x0
+    for k in range(-1, 12):
+        x = x0 + ((k * 70 - scroll) % span)
+        cv.line([(x, GY + 10), (x, GY + 26)], 3, "d", 150)
+
+def s02A_1(cv, u):
+    # LEFT: sprints, collapses after 100 m.  RIGHT: walks steadily, far beyond.
+    sc_l = sum(520 * (1 - smooth((k * 0.05 - 2.4) / 0.8)) * 0.05 for k in range(int(min(u, 3.2) / 0.05)))
+    tick_ground(cv, 40, 520, sc_l)
+    tick_ground(cv, 580, 1040, 100 * u)
+    w = smooth((u - 2.9) / 0.9)
+    Jr_ = walker(270, u, f=3.0 * (1 - 0.5 * smooth((u - 2.2) / 0.8)))
+    Js = sit(270, GY, u, slump=1.0)
+    for k in ("sh", "head"):                       # heaving breath once down
+        Js[k] = (Js[k][0], Js[k][1] + 3 * math.sin(2 * math.pi * 1.1 * u) * w)
+    draw_fig(cv, blend(Jr_, Js, w))
+    draw_fig(cv, walker(810, u, f=1.25))
+    ml = 100 * smooth(u / 3.1)
+    mr = 1000 * min(1.0, max(0.0, (u - 0.4) / 7.4))
+    return dict(lc=f"METERS  {int(ml)}", rc=f"METERS  {int(mr)}")
+
+def s02A_2(cv, u):
+    # LEFT: huge fire that dies.  RIGHT: small flame, fed a twig every day.
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    hl = 240 * smooth((u - 0.3) / 0.9) * (1 - smooth((u - 2.4) / 2.6))
+    logs(cv, 400, GY)
+    flame(cv, 400, GY - 16, hl, 130 * (0.5 + 0.5 * smooth((u - 0.3) / 0.9)), u)
+    if u > 4.5:                                    # ash, a thin smoke line
+        a = min(1.0, (u - 4.5) / 1.0)
+        cv.line([(400, GY - 30), (392, GY - 80), (410, GY - 130), (398, GY - 190)], 3, "d", 130 * a * (1 - smooth((u - 7.0) / 1.5)))
+    cold = smooth((u - 3.0) / 1.5)
+    sh0 = (150, GY - 108 * 1.3 - 72 * 1.3)
+    Jl = stand(150, u, hands=[(sh0[0] + 10, sh0[1] + 80 + 10 * cold), (sh0[0] + 40 - 20 * cold, sh0[1] + 60 + 30 * cold)], lean=14 * cold, sag=8 * cold)
+    draw_fig(cv, Jl)
+    # right
+    cyc = ((u - 0.8) % 1.0) if u > 0.8 else 1.0
+    fl = 22 * math.exp(-4 * cyc)
+    logs(cv, 860, GY, "g")
+    flame(cv, 860, GY - 16, 70 + fl + 4 * math.sin(u * 3), 48, u, "g")
+    shr = (700, GY - 108 * 1.3 - 72 * 1.3)
+    thr = smooth(cyc / 0.4) if cyc < 0.4 else 0
+    Jr = stand(700, u, hands=[(shr[0] - 10, shr[1] + 86), (shr[0] + 40 + 20 * thr, shr[1] + 40 - 20 * thr)], lean=6)
+    draw_fig(cv, Jr)
+    if u > 0.8 and cyc < 0.45:
+        f = cyc / 0.45
+        p0 = (Jr["hR"][0], Jr["hR"][1])
+        p1 = (860, GY - 40)
+        tw = (p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f - 60 * math.sin(math.pi * f))
+        cv.line([(tw[0] - 10, tw[1] + 3), (tw[0] + 10, tw[1] - 3)], 4, "g")
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+def s02A_3(cv, u):
+    # chains, one link per day.  LEFT: a missing link.  RIGHT: unbroken.
+    day = min(22, 1 + int(max(0, u - 0.5) / 0.3))
+    step, y = 22, 800
+    def link(i, x, layer, val=255):
+        if i % 2 == 0:
+            ell(cv, (x, y), 17, 10, 4, layer, val)
+        else:
+            ell(cv, (x, y), 10, 7, 4, layer, val)
+    for i in range(22):
+        t0 = 0.5 + 0.3 * i
+        a = smooth((u - t0) / 0.2)
+        if a <= 0:
+            continue
+        link(i, 590 + i * step, "g", 255 * a)
+        if i < 6 or i > 6:
+            link(i, 60 + i * step, "w", 255 * a)
+        else:
+            ell(cv, (60 + i * step, y), 17, 10, 3, "d", 130 * a)
+    if u > 0.5 + 0.3 * 6:
+        cv.texts.append(("MISSED", 60 + 6 * step, y + 42, 22, DIM, smooth((u - 2.5) / 0.4), 3))
+    sh0 = (270, GY - 108 * 1.3 - 72 * 1.3)
+    Jl = sit(270, GY, u, slump=0.8) if u > 3.0 else stand(270, u)
+    draw_fig(cv, Jl if u > 3.0 else blend(stand(270, u), sit(270, GY, u, slump=0.8), 0))
+    shr = (810, GY - 108 * 1.3 - 72 * 1.3)
+    pt = 0.5 - 0.5 * math.cos(2 * math.pi * u / 0.3)
+    Jr = stand(810, u, hands=[(shr[0] - 10, shr[1] + 86), (shr[0] + 20, shr[1] - 40 - 40 * pt)], lean=0)
+    draw_fig(cv, Jr)
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+SCENES.update({("02A", 0): s02A_1, ("02A", 1): s02A_2, ("02A", 2): s02A_3})
+
 # ------------------------------------------------------------------ frame composition
 def make_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
