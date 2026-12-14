@@ -345,8 +345,7 @@ def compose(cv, fade):
     return img
 
 def brand(cv, alpha):
-    cv.text("•  •  •", 540, 1790, 20, DIM, alpha, 6)
-    cv.text("DAILY MINDSET", 540, 1830, 22, DIM, alpha, 8)
+    pass   # no footer / brand text on any video
 
 def story_frame(si, u):
     st = VID["stories"][si]
