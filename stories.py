@@ -109,7 +109,7 @@ def draw_fig(cv, J, layer="w", val=255, face=1, headr=25):
     cv.circle((hx, hy), headr, 5, layer, val)
     cv.circle((hx + face * 9, hy - 3), 2.6, layer=layer, val=val, fill=True)
 
-def stand(x, t, sc=1.3, hands=None, lean=0.0, phase=0.0, sag=0.0):
+def stand(x, t, sc=1.3, hands=None, lean=0.0, phase=0.0, sag=0.0, asc=None):
     br = 1.6 * math.sin(2 * math.pi * 0.35 * t + phase)
     hip = (x, GY - 108 * sc + sag)
     sh = (x + lean, hip[1] - 72 * sc + br)
@@ -117,7 +117,7 @@ def stand(x, t, sc=1.3, hands=None, lean=0.0, phase=0.0, sag=0.0):
     feet = [(x - 14 * sc, GY), (x + 14 * sc, GY)]
     if hands is None:
         hands = [(sh[0] - 8, sh[1] + 86 * sc), (sh[0] + 10, sh[1] + 86 * sc)]
-    return rig(hip, sh, head, feet, hands, sc=sc)
+    return rig(hip, sh, head, feet, hands, sc=sc, asc=asc)
 
 def sit(x, gy, t, sc=1.2, slump=0.5, foot_tap=0.0):
     br = 1.4 * math.sin(2 * math.pi * 0.4 * t)
@@ -301,6 +301,175 @@ def s01A_3(cv, u):
 
 SCENES = {("01A", 0): s01A_1, ("01A", 1): s01A_2, ("01A", 2): s01A_3}
 
+
+# ------------------------------------------------------------------ the stories of 01B
+NOGROUND = {("01B", 1)}
+
+def walker(x, t, sc=1.3, f=1.7, y=None):
+    y = GY if y is None else y
+    p = 2 * math.pi * f * t
+    hip = (x, y - 106 * sc + 2.5 * abs(math.sin(p)))
+    sh = (x + 3, hip[1] - 72 * sc)
+    head = (sh[0] + 3, sh[1] - 33 * sc)
+    feet = [(x + 24 * math.sin(p + i * math.pi), y - 16 * sc * max(0, math.cos(p + i * math.pi))) for i in (0, 1)]
+    hands = [(sh[0] + 26 * math.sin(p + (i + 1) * math.pi) , sh[1] + 78 * sc - 6) for i in (0, 1)]
+    return rig(hip, sh, head, feet, hands, sc=sc)
+
+def jump_pose(x, y, sc=1.3):
+    hip = (x, y - 100 * sc)
+    sh = (x + 4, hip[1] - 70 * sc)
+    head = (sh[0] + 4, sh[1] - 33 * sc)
+    feet = [(x - 12 * sc, y - 22 * sc), (x + 20 * sc, y - 8 * sc)]
+    hands = [(sh[0] - 22, sh[1] - 100), (sh[0] + 30, sh[1] - 92)]
+    return rig(hip, sh, head, feet, hands, kpref=((0, -1), (1, 0)), sc=sc)
+
+def brick(cv, c, layer="g", bw=56, bh=26):
+    cv.rect(c[0] - bw / 2 + 1, c[1] - bh / 2 + 1, c[0] + bw / 2 - 1, c[1] + bh / 2 - 1, 3, layer)
+
+def s01B_1(cv, u):
+    # LEFT: talker, words float away.  RIGHT: doer, bricks pile up.
+    words = ["SOON", "BIG PLAN", "SOMEDAY", "I WILL", "WATCH ME", "TRUST ME"]
+    n = int(max(0, u - 0.5) / 0.55) + 1 if u > 0.5 else 0
+    n = min(n, 13)
+    sh0 = (150, GY - 108 * 1.3 - 72 * 1.3)
+    ges = math.sin(2 * math.pi * 0.9 * u)
+    Jl = stand(150, u, hands=[(sh0[0] - 40, sh0[1] + 60 - 28 * ges), (sh0[0] + 44, sh0[1] + 60 + 28 * ges)], lean=-4)
+    draw_fig(cv, Jl)
+    for i in range(n):
+        age = u - (0.5 + i * 0.55)
+        if age < 0 or age > 2.6:
+            continue
+        a = smooth(age / 0.3) * (1 - smooth((age - 1.6) / 1.0))
+        x = 150 + 70 * math.sin(i * 1.7) + 26 * age
+        y = 880 - 120 * age
+        w = 150
+        bubble(cv, x, y, w, 56, a, "d")
+        cv.texts.append((words[i % 6], x, y, 22, DIM, a, 2))
+    # right: doer
+    bw, bh = 56, 26
+    k = min(12, int(max(0, u - 0.8) / 0.55) + 1) if u > 0.8 else 0
+    cyc = ((u - 0.8) / 0.55) % 1 if u > 0.8 else 0
+    swing = 0.5 - 0.5 * math.cos(2 * math.pi * cyc)
+    shr = (700, GY - 108 * 1.3 - 72 * 1.3)
+    Jr = stand(700, u, hands=[(shr[0] - 20 + 36 * swing, shr[1] + 78), (shr[0] + 28 + 36 * swing, shr[1] + 60 - 26 * swing)], lean=10)
+    draw_fig(cv, Jr)
+    for i in range(12):
+        row, col = i // 2, i % 2
+        tgt = (880 + col * bw + bw / 2 + 16, GY - (row + 0.5) * bh)
+        t0 = 0.8 + i * 0.55
+        if u - t0 > 0.45:
+            brick(cv, tgt)
+        elif u - t0 > 0:
+            f = (u - t0) / 0.45
+            src = (780, GY - 150)
+            brick(cv, (src[0] + (tgt[0] - src[0]) * smooth(f), src[1] + (tgt[1] - src[1]) * smooth(f) - 60 * math.sin(math.pi * f)))
+    return dict(lc=f"WORDS  {n * 3}", rc=f"BRICKS  {max(0, k - 1) if u < 0.8 + 11 * 0.55 + 0.45 else 12}")
+
+def s01B_2(cv, u):
+    # a gap in the ground. LEFT: one big leap (falls, twice).  RIGHT: lays stepping stones and walks across.
+    for x0, x1 in ((40, 170), (370, 540), (580, 710), (910, 1040)):
+        cv.line([(x0, GY), (x1, GY)], 3, "d", 150)
+    for x in (170, 370, 710, 910):
+        cv.line([(x, GY), (x, GY + 150)], 3, "d", 90)
+    # left: two failed leaps
+    att = [(0.6, 1.5, 2.4), (4.4, 5.3, 6.2)]
+    jumps = 0
+    drawn = False
+    for (r0, j0, j1) in att:
+        if r0 - 0.3 <= u < j1 + 1.1:
+            if u < r0:
+                a = smooth((u - (r0 - 0.3)) / 0.3)
+                J = stand(60, u, sc=1.3)
+                draw_fig(cv, J, val=255 * a)
+            elif u < j0:
+                J = walker(60 + 90 * smooth((u - r0) / (j0 - r0)), u, f=2.4)
+                draw_fig(cv, J)
+            elif u < j1:
+                f = (u - j0) / (j1 - j0)
+                J = jump_pose(150 + 195 * f, GY - 120 * math.sin(math.pi * f))
+                draw_fig(cv, J)
+            else:
+                tf = u - j1
+                J = jump_pose(345 + 40 * tf, GY + 900 * tf * tf)
+                draw_fig(cv, J, val=255 * (1 - smooth(tf / 0.8)))
+            drawn = True
+        if u > j0:
+            jumps += 1
+    if not drawn and u > 7.0:
+        draw_fig(cv, stand(120, u, lean=-6, sag=0))
+    # right: stones, then walk across
+    stones = 4
+    placed = [0.8 + 0.9 * i for i in range(stones)]
+    for i, t0 in enumerate(placed):
+        x = 710 + 24 + 48 * i
+        if u > t0 + 0.4:
+            cv.rect(x - 22, GY - 12, x + 22, GY + 6, 3, "g")
+        elif u > t0:
+            f = (u - t0) / 0.4
+            cv.rect(x - 22, GY - 12 - 70 * (1 - f), x + 22, GY + 6 - 70 * (1 - f), 3, "g")
+    if u < 4.4:
+        px = 680 + 48 * max(0.0, (u - 0.8) / 0.9)
+        px = min(px, 824)
+        reach = 0.5 - 0.5 * math.cos(2 * math.pi * ((u - 0.8) / 0.9)) if u > 0.8 else 0
+        shr = (px, GY - 108 * 1.3 - 72 * 1.3)
+        Jr = stand(px, u, hands=[(shr[0] - 10, shr[1] + 90), (shr[0] + 50, shr[1] + 40 + 30 * reach)], lean=8)
+    else:
+        px = 824 + 140 * smooth((u - 4.4) / 2.6)
+        Jr = walker(px, u, f=1.7) if u < 7.1 else stand(px, u)
+    draw_fig(cv, Jr)
+    placed_n = sum(1 for t0 in placed if u > t0 + 0.4)
+    return dict(lc=f"LEAPS  {jumps}", rc=f"STONES  {placed_n}")
+
+def s01B_3(cv, u):
+    # LEFT: polishes one brick forever.  RIGHT: builds a whole house.
+    day = min(24, 1 + int(max(0, u - 0.6) / 0.28))
+    stool_x, ytop = 230, 1180
+    cv.line([(stool_x - 40, ytop), (stool_x + 40, ytop)], 4)
+    cv.line([(stool_x - 30, ytop), (stool_x - 30, GY)], 4)
+    cv.line([(stool_x + 30, ytop), (stool_x + 30, GY)], 4)
+    bc = (stool_x, ytop - 15)
+    brick(cv, bc, "w")
+    rub = 16 * math.sin(2 * math.pi * 2.0 * u)
+    sh0 = (130 + 34, GY - 108 * 1.3 - 72 * 1.3 + 30)
+    Jl = stand(120, u, hands=[(sh0[0] - 10, sh0[1] + 90), (bc[0] - 12 + rub, bc[1] - 14)], lean=34, asc=1.6)
+    draw_fig(cv, Jl)
+    for i in range(4):
+        a = max(0.0, math.sin(2 * math.pi * 1.1 * u + i * 1.6))
+        ang = -2.4 + i * 0.55
+        c = (bc[0] + math.cos(ang) * 52, bc[1] + math.sin(ang) * 40)
+        cv.line([(c[0] - 6, c[1]), (c[0] + 6, c[1])], 3, "w", 255 * a)
+        cv.line([(c[0], c[1] - 6), (c[0], c[1] + 6)], 3, "w", 255 * a)
+    polish = int(u * 2.0)
+    # right: house drawn stroke by stroke
+    paths = [[(800, GY), (800, 1050), (900, 960), (1000, 1050), (1000, GY)],
+             [(800, 1050), (1000, 1050)],
+             [(880, GY), (880, 1150), (920, 1150), (920, GY)],
+             [(945, 1090), (985, 1090), (985, 1130), (945, 1130), (945, 1090)]]
+    segs = []
+    for p in paths:
+        for a, b in zip(p[:-1], p[1:]):
+            segs.append((a, b, math.hypot(b[0] - a[0], b[1] - a[1])))
+    total = sum(sg[2] for sg in segs)
+    done = total * smooth((u - 0.8) / 6.4)
+    acc = 0.0
+    tip = (800, GY)
+    for a, b, ln in segs:
+        if acc + ln <= done:
+            cv.line([a, b], 4, "g")
+            tip = b
+        elif acc < done:
+            f = (done - acc) / ln
+            tip = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+            cv.line([a, tip], 4, "g")
+        acc += ln
+    hit = math.sin(2 * math.pi * 2.2 * u)
+    shr = (700, GY - 108 * 1.3 - 72 * 1.3)
+    Jr = stand(700, u, hands=[(shr[0] - 12, shr[1] + 90), (shr[0] + 62 + 10 * hit, shr[1] + 20 - 14 * hit)], lean=8)
+    draw_fig(cv, Jr)
+    return dict(lc=f"POLISH  {polish}", rc=f"DAY  {day}")
+
+SCENES.update({("01B", 0): s01B_1, ("01B", 1): s01B_2, ("01B", 2): s01B_3})
+
 # ------------------------------------------------------------------ frame composition
 def make_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -350,7 +519,8 @@ def brand(cv, alpha):
 def story_frame(si, u):
     st = VID["stories"][si]
     cv = Cv()
-    ground(cv)
+    if (VID["id"][:3], si) not in NOGROUND:
+        ground(cv)
     info = SCENES[(VID["id"][:3], si)](cv, u)
     fade = smooth(u / 0.5) * smooth((STORY_T - u) / 0.4)
     gold = smooth((u - 7.9) / 0.5)          # punchline moment
