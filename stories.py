@@ -34,8 +34,8 @@ def F(size):
 
 WHITE, GOLD, DIM = (232, 238, 250), (232, 184, 74), (96, 108, 128)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"02A": 1420}
-PUNCH_Y = {"02A": 1650}
+GYS = {"02A": 1420, "02B": 1420}
+PUNCH_Y = {"02A": 1650, "02B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -800,6 +800,253 @@ def s02A_3(cv, u):
     return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
 
 SCENES.update({("02A", 0): s02A_1, ("02A", 1): s02A_2, ("02A", 2): s02A_3})
+
+
+# ------------------------------------------------------------------ the stories of 02B
+def drop(cv, x, y, a, layer="w"):
+    cv.circle((x, y), 4, 3, layer, 230 * a, fill=True)
+
+def tree(cv, x, h, layer="g"):
+    """a growing gold tree: trunk, branches, leaf rings, canopy"""
+    if h < 6:
+        return
+    top = GY - h
+    pts = [(x + 6 * math.sin(i / 5), GY - h * i / 10) for i in range(11)]
+    cv.line(pts, 6, layer)
+    for k in range(4):
+        fy = 0.30 + 0.17 * k
+        if h / 420 < fy - 0.05:
+            continue
+        g = smooth((h / 420 - (fy - 0.05)) / 0.2)
+        y = GY - h * fy
+        for sgn in (-1, 1):
+            ex, ey = x + sgn * (36 + 14 * k) * g, y - 30 * g
+            cv.line([(x, y), (ex, ey)], 4, layer)
+            cv.circle((ex, ey - 8), 18 * g, 4, layer)
+    cv.circle((x, top - 10), 56 * smooth(h / 420), 4, layer)
+    if h > 380:
+        cv.circle((x - 20, top - 10), 8, 3, layer, fill=True)
+        cv.circle((x + 24, top + 6), 8, 3, layer, fill=True)
+
+def s02B_1(cv, u):
+    # LEFT: digs the seed up every day to check.  RIGHT: waters it and waits, a tree grows.
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    # --- left
+    cyc = ((u - 0.3) % 1.6) / 1.6 if u > 0.3 else 0.0
+    mx = 400
+    cv.line([(mx - 80 + 160 * i / 16, GY - 30 * math.sin(math.pi * i / 16)) for i in range(17)], 4)
+    lift = bump(cyc, 0.0, 0.2, 0.3, 0.5)
+    up = bump(cyc, 0.3, 0.45, 0.6, 0.8)
+    seed = (mx, GY - 22 - 150 * up)
+    cv.circle(seed, 9, 4, "w")
+    if up < 0.05:
+        a = smooth(cyc / 0.3) * (1 - smooth((cyc - 0.9) / 0.1))
+        cv.line([(mx, GY - 30), (mx - 3, GY - 30 - 14 * a)], 3, "w", 200)
+    sh = (230, GY - 108 * SC2 - 72 * SC2)
+    H = (sh[0] + 54, sh[1] + 92)
+    T = (mx - 14, GY - 6 - 8 * lift + (1 - lift) * -30 * (1 - smooth(cyc / .1)) if False else GY - 10 - 40 * (1 - lift) * 0)
+    T = (mx - 16, GY + 6 - 10 * lift - 150 * (1 - lift) * (1 if cyc < 0.45 and cyc > 0.0 and False else 0))
+    stab = bump(cyc, 0.02, 0.15, 0.25, 0.4)
+    T = (mx - 16 - 60 * (1 - stab), GY - 20 - 110 * (1 - stab) + 14 * stab)
+    dx, dy = H[0] - T[0], H[1] - T[1]
+    n = math.hypot(dx, dy)
+    ux, uy = dx / n, dy / n
+    top = (H[0] + ux * 70, H[1] + uy * 70)
+    Jl = stand(210, u, sc=SC2, hands=[(sh[0] + 50, sh[1] + 70), H], lean=18)
+    draw_fig(cv, Jl)
+    cv.line([T, top], 5)
+    px, py = -uy, ux
+    cv.line([T, (T[0] + ux * 46 + px * 15, T[1] + uy * 46 + py * 15), (T[0] + ux * 46 - px * 15, T[1] + uy * 46 - py * 15), T], 4)
+    if 0.12 < cyc < 0.45:                                   # flying soil
+        a = (cyc - 0.12) / 0.33
+        for i in range(6):
+            cv.circle((mx + (i - 2.5) * 22 * a, GY - 40 - 90 * math.sin(math.pi * a) * (0.5 + i * 0.1)), 4, 3, "d", 200 * (1 - a), fill=True)
+    # --- right
+    h = 14 + 410 * smooth((u - 0.6) / 7.2)
+    tree(cv, 850, h)
+    cyc2 = ((u - 0.5) % 1.4) / 1.4 if u > 0.5 else 0.0
+    pour = bump(cyc2, 0.1, 0.25, 0.75, 0.9)
+    shr = (690, GY - 108 * SC2 - 72 * SC2)
+    Hc = (shr[0] + 66, shr[1] + 62)
+    Jr = stand(690, u, sc=SC2, hands=[(shr[0] - 10, shr[1] + 100), Hc], lean=6)
+    draw_fig(cv, Jr)
+    can = [(Hc[0] - 24, Hc[1] - 14), (Hc[0] + 26, Hc[1] - 14), (Hc[0] + 22, Hc[1] + 26), (Hc[0] - 24, Hc[1] + 26), (Hc[0] - 24, Hc[1] - 14)]
+    cv.line(can, 4, "g")
+    tip = (Hc[0] + 70, Hc[1] + 8 + 22 * pour)
+    cv.line([(Hc[0] + 22, Hc[1] + 10), tip], 4, "g")
+    if pour > 0.1:
+        for j in range(6):
+            a = ((u * 2.2 + j / 6) % 1)
+            drop(cv, tip[0] + 8 + 6 * j * 0.3, tip[1] + 8 + (GY - 20 - tip[1]) * a, pour * (1 - a * .3), "g")
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+def oven(cv, x0, opened, layer="w", val=255):
+    cv.rect(x0, GY - 260, x0 + 220, GY, 5, layer, val)
+    cv.rect(x0 + 25, GY - 200, x0 + 195, GY - 60, 4, layer, val * (0.45 if opened < 0.5 else 0.9))
+    for k in range(3):
+        cv.circle((x0 + 50 + 60 * k, GY - 232), 9, 3, layer, val)
+    if opened > 0.5:
+        cv.line([(x0 + 15, GY - 45), (x0 + 205, GY - 45), (x0 + 188, GY - 6), (x0 + 32, GY - 6), (x0 + 15, GY - 45)], 4, layer, val)
+    else:
+        cv.line([(x0 + 25, GY - 130), (x0 + 195, GY - 130)], 2, layer, 120)
+
+def clock_face(cv, c, minute, layer="w", r=36):
+    cv.circle(c, r, 4, layer)
+    for k in range(4):
+        a = k * math.pi / 2
+        cv.line([(c[0] + (r - 8) * math.cos(a), c[1] + (r - 8) * math.sin(a)), (c[0] + r * math.cos(a), c[1] + r * math.sin(a))], 3, layer)
+    a = 2 * math.pi * minute / 60 - math.pi / 2
+    cv.line([c, (c[0] + (r - 8) * math.cos(a), c[1] + (r - 8) * math.sin(a))], 4, layer)
+
+def s02B_2(cv, u):
+    # LEFT: pulls the cake out at minute 2, raw.  RIGHT: waits 30 minutes, a perfect cake.
+    m_l = min(2.0, 2.0 * u / 1.2)
+    m_r = 30 * min(1.0, max(0.0, (u - 0.4) / 6.2))
+    open_l = u > 1.3
+    oven(cv, 300, 1.0 if open_l else 0.0)
+    clock_face(cv, (410, GY - 330), m_l)
+    tray_y = GY - 62
+    pan_t = smooth((u - 1.5) / 0.7)
+    sh = (150, GY - 108 * SC2 - 72 * SC2)
+    Hl = (sh[0] + 70, sh[1] + 70)
+    if u > 1.3:
+        px = 410 + (Hl[0] + 20 - 410) * pan_t
+        py = tray_y + (Hl[1] + 16 - tray_y) * pan_t
+    else:
+        px, py = 410, tray_y
+    if u < 1.3:
+        cv.line([(340, tray_y + 6), (480, tray_y + 6)], 4, "w", 150)
+    # raw cake: flat blob with drips
+    cv.line([(px - 55, py + 8), (px + 55, py + 8)], 4)
+    blob = [(px - 50 + 100 * i / 14, py + 4 - 14 * math.sin(math.pi * i / 14)) for i in range(15)]
+    cv.line(blob, 4)
+    if u > 1.7:
+        k = smooth((u - 1.7) / 1.5)
+        for dx in (-34, -4, 30):
+            cv.line([(px + dx, py + 10), (px + dx, py + 10 + 46 * k)], 3, "w", 200)
+            cv.circle((px + dx, py + 10 + 46 * k + 6), 5, 3, "w", 200)
+        cv.texts.append(("RAW", px, py - 38, 26, DIM, smooth((u - 2.2) / 0.4), 3))
+    slump = smooth((u - 2.2) / 0.8)
+    Jl = stand(150, u, sc=SC2, hands=[(sh[0] + 20, sh[1] + 100), Hl if u > 1.3 else (sh[0] + 90, sh[1] + 60)], lean=22 * slump + 6 * (1 - slump), sag=8 * slump)
+    draw_fig(cv, Jl)
+    # right
+    x0 = 830
+    done = u > 6.7
+    oven(cv, x0, 1.0 if done else 0.0, "w")
+    clock_face(cv, (x0 + 110, GY - 330), m_r, "g")
+    rise = smooth((u - 1.0) / 5.5)
+    if not done:
+        cv.line([(x0 + 40, tray_y + 6), (x0 + 180, tray_y + 6)], 4, "g", 160)
+        if rise > 0.02:
+            cv.line([(x0 + 60 + 100 * i / 18, tray_y + 2 - 14 * math.sin(math.pi * i / 18) - 70 * rise * math.sin(math.pi * i / 18) ** .8) for i in range(19)], 4, "g")
+    # figure: sits and waits, then stands and lifts the perfect cake
+    wk = smooth((u - 6.6) / 0.6)
+    Js = sit(660, GY, u, sc=SC2, slump=0.1)
+    if wk < 1:
+        for k in range(3):
+            a = (u * 0.5 + k * .33) % 1
+            cv.texts.append(("Z", Js["head"][0] + 30 + 22 * k, Js["head"][1] - 46 - 130 * a, 24 + 6 * k, DIM, (1 - a) * (1 - wk), 0))
+    shr = (660, GY - 108 * SC2 - 72 * SC2)
+    cake_c = (x0 + 110, tray_y - 10)
+    lift = smooth((u - 7.2) / 0.7)
+    Hup = (shr[0] + 30, shr[1] - 120)
+    hand_t = (cake_c[0] + (Hup[0] - cake_c[0]) * lift - 60 * (1 - lift) * 0, cake_c[1] + (Hup[1] - cake_c[1]) * lift)
+    st = stand(660, u, sc=SC2, hands=[(shr[0] - 30 - 10 * lift, shr[1] + 100 - 190 * lift), (hand_t[0] if u > 7.0 else shr[0] + 130, hand_t[1] if u > 7.0 else shr[1] + 80)], lean=8)
+    Jr = blend(Js, st, wk)
+    draw_fig(cv, Jr)
+    if done:
+        cx = cake_c[0] + (Hup[0] + 40 - cake_c[0]) * lift
+        cy = cake_c[1] + (Hup[1] - 6 - cake_c[1]) * lift
+        cv.line([(cx - 52, cy + 10), (cx + 52, cy + 10)], 4, "g")
+        cv.line([(cx - 48 + 96 * i / 18, cy + 8 - 52 * math.sin(math.pi * i / 18) ** .8) for i in range(19)], 4, "g")
+        for k in range(3):
+            a = (u * 0.8 + k * .33) % 1
+            cv.line([(cx - 20 + 20 * k, cy - 50 - 90 * a), (cx - 14 + 20 * k, cy - 70 - 90 * a)], 3, "g", 200 * (1 - a))
+        star(cv, (cx, cy - 66), 12, u * 3)
+    return dict(lc=f"MINUTE  {int(m_l)}", rc=f"MINUTE  {int(m_r)}")
+
+def s02B_3(cv, u):
+    # two miners in a tunnel. LEFT stops 1 m from the gold, RIGHT keeps hacking and strikes it.
+    ceil = 1010
+    m_l = 99 * min(1.0, max(0.0, (u - 0.4) / 5.0))
+    m_r = 100 * min(1.0, max(0.0, (u - 0.4) / 6.4))
+    for (x0, m, col, gold_x) in ((40, m_l, 0, 462), (580, m_r, 1, 1002)):
+        face = x0 + 290 + 1.2 * m
+        cv.line([(x0, ceil), (face, ceil)], 4, "d", 200)
+        cv.line([(face, ceil), (face, GY)], 4, "w", 230)
+        for i in range(14):                                   # rock hatch beyond the face
+            for j in range(7):
+                xx, yy = face + 18 + i * 24, ceil + 24 + j * 58
+                if xx < x0 + 490:
+                    cv.line([(xx, yy), (xx + 12, yy - 10)], 2, "d", 120)
+        cv.line([(face, ceil), (x0 + 495, ceil)], 4, "d", 200)
+        cv.line([(x0 + 495, ceil), (x0 + 495, GY)], 4, "d", 200)
+    # --- left miner: hacks, quits, walks away
+    face_l = 40 + 290 + 1.2 * m_l
+    quit_t = 5.6
+    if u < quit_t:
+        swing = 0.5 - 0.5 * math.cos(2 * math.pi * u / 0.55)
+        px = face_l - 165
+        sh = (px, GY - 108 * SC2 - 72 * SC2)
+        Hh = (sh[0] + 80 - 90 * (1 - swing), sh[1] + 40 - 80 * (1 - swing))
+        J = stand(px, u, sc=SC2, hands=[(Hh[0] - 10, Hh[1] + 10), Hh], lean=10)
+        draw_fig(cv, J)
+        tipx, tipy = face_l - 10, GY - 190 + 20 * swing
+        cv.line([Hh, (tipx, tipy)], 5)
+        cv.line([(tipx - 4, tipy - 34), (tipx - 4, tipy + 34)], 5)
+        if swing > 0.9:
+            for i in range(4):
+                cv.circle((face_l - 14 - 20 * i, tipy - 20 + 30 * i * .3), 3, 3, "d", 220, fill=True)
+    else:
+        a = u - quit_t
+        px = face_l - 165 - 90 * smooth(a / 2.0)
+        J = walker(px, u, sc=SC2, f=0.9)
+        draw_fig(cv, J, face=-1)
+        if a < 1.2:                                          # throws the pickaxe away
+            tx, ty = px + 80 - 220 * a, GY - 300 - 90 * math.sin(math.pi * a / 1.2) + 260 * a * a
+            ang = a * 9
+            cv.line([(tx - 30 * math.cos(ang), ty - 30 * math.sin(ang)), (tx + 30 * math.cos(ang), ty + 30 * math.sin(ang))], 5)
+        else:
+            cv.line([(px - 160, GY - 6), (px - 100, GY - 18)], 5)
+            cv.line([(px - 140, GY - 40), (px - 140, GY + 8)], 5)
+        g = smooth((u - 7.0) / 0.8)                          # the gold was one metre away
+        gx = 462
+        if g > 0:
+            cv.line([(gx - 20, GY - 150), (gx, GY - 190), (gx + 24, GY - 150), (gx, GY - 110), (gx - 20, GY - 150)], 4, "g", 200 * g)
+            star(cv, (gx + 36, GY - 200), 10, u * 3, 255 * g)
+            cv.texts.append(("1 M", gx, GY - 70, 28, GOLD, g, 3))
+    # --- right miner keeps hacking, then strikes gold
+    face_r = 580 + 290 + 1.2 * m_r
+    hit_t = 6.8
+    swing = 0.5 - 0.5 * math.cos(2 * math.pi * u / 0.55)
+    px = face_r - 165
+    sh = (px, GY - 108 * SC2 - 72 * SC2)
+    if u < hit_t + 0.3:
+        Hh = (sh[0] + 80 - 90 * (1 - swing), sh[1] + 40 - 80 * (1 - swing))
+        Jr = stand(px, u, sc=SC2, hands=[(Hh[0] - 10, Hh[1] + 10), Hh], lean=10)
+        draw_fig(cv, Jr)
+        tipx, tipy = face_r - 10, GY - 190 + 20 * swing
+        cv.line([Hh, (tipx, tipy)], 5)
+        cv.line([(tipx - 4, tipy - 34), (tipx - 4, tipy + 34)], 5)
+    else:
+        b = smooth((u - hit_t - 0.3) / 0.5)
+        Jr = stand(px, u, sc=SC2, hands=[(sh[0] - 50 - 10 * b, sh[1] - 90 * b + 100 * (1 - b)), (sh[0] + 50 + 10 * b, sh[1] - 90 * b + 100 * (1 - b))], lean=0)
+        draw_fig(cv, Jr)
+    if u > hit_t:
+        a = u - hit_t
+        cx, cy = 1002, GY - 150
+        cv.circle((cx, cy), 30 + 260 * a, 4, "g", 255 * max(0, 1 - a / 0.9))
+        for i in range(16):
+            ang = i * 0.39
+            r1 = 40 + 220 * a
+            cv.line([(cx + r1 * 0.6 * math.cos(ang), cy + r1 * 0.6 * math.sin(ang)), (cx + r1 * math.cos(ang), cy + r1 * math.sin(ang))], 3, "g", 255 * max(0, 1 - a / 1.2))
+        for i in range(7):                                    # nuggets rain down
+            nx = 940 + i * 20
+            ny = min(GY - 12 - (i % 3) * 14, cy - 90 + 700 * (a - i * .04) ** 2 if a > i * .04 else cy)
+            cv.line([(nx - 12, ny + 8), (nx - 4, ny - 10), (nx + 8, ny - 8), (nx + 12, ny + 8), (nx - 12, ny + 8)], 4, "g")
+    return dict(lc=f"DEPTH  {int(m_l)} M", rc=f"DEPTH  {int(m_r)} M")
+
+SCENES.update({("02B", 0): s02B_1, ("02B", 1): s02B_2, ("02B", 2): s02B_3})
 
 # ------------------------------------------------------------------ frame composition
 def make_bg():

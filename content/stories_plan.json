@@ -96,13 +96,13 @@
   "day": 2,
   "slot": "B",
   "id": "02B",
-  "status": "todo",
+  "status": "done",
   "theme": "patience",
   "closing": "PATIENCE IS A SKILL.",
   "stories": [
    {
-    "left": "Seed",
-    "right": "Seed",
+    "left": "Impatient",
+    "right": "Patient",
     "scene": "one digs it up every day to check, the other waters and waits",
     "punchline": "STOP DIGGING IT UP."
    },
@@ -119,7 +119,7 @@
     "punchline": "GOLD HIDES LAST."
    }
   ],
-  "title": "Seed vs Seed | Patience is a skill #shorts",
+  "title": "Impatient vs Patient | Patience is a skill #shorts",
   "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
   "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s"
  },
