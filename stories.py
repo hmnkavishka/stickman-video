@@ -33,7 +33,9 @@ def F(size):
     return _fc[k]
 
 WHITE, GOLD, DIM = (232, 238, 250), (232, 184, 74), (96, 108, 128)
-GY = 1250            # ground line of every story
+GY = 1250            # ground line (a scene set can change it via GYS)
+GYS = {"02A": 1420}
+PUNCH_Y = {"02A": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -98,7 +100,7 @@ def rig(hip, sh, head, feet, hands, kpref=((1, 0), (1, 0)), epref=((-1, .4), (-1
         J["k" + n], J["f" + n], J["e" + n], J["h" + n] = k, f, e, h
     return J
 
-def draw_fig(cv, J, layer="w", val=255, face=1, headr=25):
+def draw_fig(cv, J, layer="w", val=255, face=1, headr=25, eyes="dot", hscale=1.0):
     for a, b in (("hip", "sh"), ("hip", "kL"), ("kL", "fL"), ("hip", "kR"), ("kR", "fR"),
                  ("sh", "eL"), ("eL", "hL"), ("sh", "eR"), ("eR", "hR")):
         cv.line([J[a], J[b]], 5, layer, val)
@@ -107,7 +109,12 @@ def draw_fig(cv, J, layer="w", val=255, face=1, headr=25):
     n = math.hypot(dx, dy) or 1
     cv.line([(hx + dx / n * headr, hy + dy / n * headr), J["sh"]], 5, layer, val)
     cv.circle((hx, hy), headr, 5, layer, val)
-    cv.circle((hx + face * 9, hy - 3), 2.6, layer=layer, val=val, fill=True)
+    if eyes == "x":
+        ex, ey = hx + face * 9, hy - 3
+        cv.line([(ex - 4, ey - 4), (ex + 4, ey + 4)], 3, layer, val)
+        cv.line([(ex - 4, ey + 4), (ex + 4, ey - 4)], 3, layer, val)
+    else:
+        cv.circle((hx + face * 9, hy - 3), 2.6, layer=layer, val=val, fill=True)
 
 def stand(x, t, sc=1.3, hands=None, lean=0.0, phase=0.0, sag=0.0, asc=None):
     br = 1.6 * math.sin(2 * math.pi * 0.35 * t + phase)
@@ -585,6 +592,215 @@ def s02A_3(cv, u):
 
 SCENES.update({("02A", 0): s02A_1, ("02A", 1): s02A_2, ("02A", 2): s02A_3})
 
+
+# ------------------------------------------------------------------ 02A v2: bigger, livelier scenes
+SC2 = 1.6
+
+def flat(x, t):
+    """lying face-down after a collapse (head to the right)"""
+    br = 1.5 * math.sin(2 * math.pi * 0.9 * t)
+    hip = (x - 110, GY - 14)
+    sh = (x, GY - 16 + br)
+    head = (x + 54, GY - 28 + br)
+    feet = [(hip[0] - 175, GY - 8), (hip[0] - 185, GY - 20)]
+    hands = [(head[0] + 40, GY - 6), (head[0] + 70, GY - 10)]
+    return rig(hip, sh, head, feet, hands, kpref=((0, -1), (0, -1)), epref=((0, -1), (0, -1)), sc=SC2)
+
+def sign(cv, x, label, layer="w", val=255):
+    cv.line([(x, GY), (x, GY - 190)], 4, layer, val)
+    cv.rect(x - 62, GY - 250, x + 62, GY - 190, 4, layer, val)
+    cv.texts.append((label, x, GY - 220, 28, GOLD if layer == "g" else WHITE, val / 255, 2))
+
+def puff(cv, c, age, layer="w"):
+    if age < 0 or age > 1.2:
+        return
+    a = 1 - age / 1.2
+    for i, (dx, dy) in enumerate(((-40, 0), (0, -14), (44, 0))):
+        cv.circle((c[0] + dx * (0.6 + age), c[1] + dy - 20 * age), 14 + 60 * age, 4, layer, 200 * a)
+
+def s02A_1(cv, u):
+    # LEFT: sprints with a rocket trail, collapses, the days pass.  RIGHT: calm steady walk past every milestone.
+    sc_l = sum(900 * (1 - smooth((k * 0.05 - 2.7) / 0.5)) * 0.05 for k in range(int(min(u, 3.3) / 0.05)))
+    tick_ground(cv, 40, 520, sc_l)
+    tick_ground(cv, 580, 1040, 170 * u)
+    # --- left
+    tcol = 3.3
+    if u < tcol + 0.2:
+        for i in range(10):                                   # speed lines
+            y = GY - 60 - (i * 37) % 300
+            x = 520 - ((u * 900 + i * 97) % 520)
+            ln = 70 + (i * 29) % 90
+            cv.line([(max(30, x), y), (max(30, x) + ln * (1 - smooth((u - 2.7) / 0.5)), y)], 3, "d", 150 * (1 - smooth((u - 2.7) / 0.5)))
+    run_f = 3.3 * (1 - 0.35 * smooth((u - 2.4) / 0.9))
+    Jrun = walker(270, u, sc=SC2, f=run_f)
+    if u < 3.2:
+        for i in (3, 2, 1):                                   # ghost afterimages
+            Jg = walker(270 - 38 * i, u - 0.04 * i, sc=SC2, f=run_f)
+            draw_fig(cv, Jg, val=70 + (3 - i) * 20 if u > 0.4 else 0)
+    w = smooth((u - 3.0) / 0.55)
+    Jf = flat(340, u)
+    J = blend(Jrun, Jf, w)
+    draw_fig(cv, J, eyes="x" if u > 3.55 else "dot")
+    puff(cv, (400, GY), u - 3.4)
+    for i in range(5):                                        # sweat flying off
+        a = u - (2.7 + i * .12)
+        if 0 < a < .8:
+            cv.circle((J["head"][0] + 20 + 120 * a * (1 + i * .1), J["head"][1] - 30 + 400 * a * a - 160 * a), 5, 3, "d", 220 * (1 - a / .8))
+    if u > 4.3:
+        for i in range(3):
+            a = (u * 0.5 + i * 0.33) % 1
+            cv.texts.append(("Z", J["head"][0] + 20 + 22 * i + 8 * a, J["head"][1] - 50 - 150 * a, 26 + 8 * i, DIM, (1 - a) * smooth((u - 4.3) / 0.5), 0))
+    if u > 6.2:                                               # tumbleweed rolls past the fallen sprinter
+        xw = 560 - (u - 6.2) * 230
+        ang = -(u - 6.2) * 5
+        cv.circle((xw, GY - 28), 28, 3, "d", 180)
+        for k in range(3):
+            ell(cv, (xw, GY - 28), 24, 9, 2, "d", 160, rot=ang + k * 1.05)
+    # sign "100M": where the sprint ended
+    sx_sign = 270 + 150 + (sc_l if u < 3.3 else sc_l) * 0 + 0
+    if u > 3.5:
+        sign(cv, 470, "100M", "w", 255 * smooth((u - 3.5) / 0.4))
+    # --- right
+    uk = [0.4 + 7.4 * k * 0.25 for k in (1, 2, 3, 4)]
+    for k, lab in zip(uk, ("250M", "500M", "750M", "1000M")):
+        x = 810 + (k - u) * 170 + 60
+        if 570 < x < 1030:
+            sign(cv, x, lab, "g" if x < 840 else "w", 255)
+    draw_fig(cv, walker(810, u, sc=SC2, f=1.25))
+    ml = 100 * smooth(u / 3.3)
+    mr = 1000 * min(1.0, max(0.0, (u - 0.4) / 7.4))
+    return dict(lc=f"METERS  {int(ml)}", rc=f"METERS  {int(mr)}")
+
+def s02A_2(cv, u):
+    # LEFT: a huge bonfire that burns out, then snow.  RIGHT: a small flame fed daily, warmth rings keep the snow away.
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    life = smooth((u - 0.3) / 0.7) * (1 - smooth((u - 2.6) / 2.2))
+    for dx, k, wd in ((-55, .72, 95), (0, 1.0, 150), (55, .85, 105)):
+        flame(cv, 410 + dx, GY - 16, 330 * life * k, wd * (0.55 + 0.45 * life), u + dx * .01)
+    logs(cv, 410, GY)
+    if u < 0.5 and u > 0.25:                                  # ignition flash ring
+        cv.circle((410, GY - 40), 40 + 400 * (u - .25), 4, "w", 255 * (1 - (u - .25) / .25))
+    for i in range(26):                                       # sparks
+        tb = 0.5 + i * 0.13
+        age = u - tb
+        if 0 < age < 1.7 and tb < 3.8:
+            x = 410 + 70 * math.sin(i * 2.3) + 34 * age * math.cos(i)
+            y = GY - 60 - 330 * age * (0.6 + 0.4 * math.sin(i))
+            cv.circle((x, y), 4, 3, "w", 255 * (1 - age / 1.7), fill=True)
+    if u > 4.6:
+        a = min(1.0, (u - 4.6) / 0.8)
+        cv.line([(410, GY - 30), (400, GY - 90), (422, GY - 150), (408, GY - 220)], 3, "d", 120 * a * (1 - smooth((u - 7.5) / 1.5)))
+    cold = smooth((u - 3.2) / 1.3)
+    shv = 4 * math.sin(u * 55) * cold
+    shw = (150 + shv, GY - 108 * SC2 - 72 * SC2)
+    warm = stand(150, u, sc=SC2, hands=[(shw[0] - 46, shw[1] - 70 - 12 * math.sin(u * 3)), (shw[0] + 52, shw[1] - 66 + 12 * math.sin(u * 3))])
+    chill = stand(150 + shv, u, sc=SC2, hands=[(shw[0] + 30, shw[1] + 40), (shw[0] - 30, shw[1] + 40)], lean=-8, sag=10)
+    draw_fig(cv, blend(warm, chill, cold))
+    # snow (both columns)
+    sn = smooth((u - 3.4) / 1.0)
+    for i in range(46):
+        col = 0 if i < 23 else 1
+        x = (60 + (i * 83) % 440) + (540 if col else 0) + 12 * math.sin(u * 1.5 + i)
+        y = 480 + ((i * 53) + 140 * max(0.0, u - 3.4)) % (GY - 480)
+        if col and math.hypot(x - 850, y - (GY - 60)) < 190:
+            continue
+        cv.circle((x, y), 3.4, 3, "w", 200 * sn, fill=True)
+    # right: small gold flame, fed a twig every second
+    cyc = ((u - 0.8) % 1.0) if u > 0.8 else 1.0
+    fl = 30 * math.exp(-4 * cyc)
+    logs(cv, 850, GY, "g")
+    flame(cv, 850, GY - 16, 95 + fl + 5 * math.sin(u * 3), 60, u, "g")
+    if u > 0.8:
+        for j in range(3):                                    # warmth rings
+            age = (u - 0.8 - j * 1.0) % 3.0 if False else ((u - 0.8) % 1.0) + j
+            r = 50 + 150 * (age / 3.0)
+            cv.circle((850, GY - 60), r, 3, "g", 170 * (1 - age / 3.0))
+    shr = (690, GY - 108 * SC2 - 72 * SC2)
+    thr = smooth(cyc / 0.4) if cyc < 0.4 else 0
+    Jr = stand(690, u, sc=SC2, hands=[(shr[0] - 10, shr[1] + 100), (shr[0] + 50 + 26 * thr, shr[1] + 50 - 28 * thr)], lean=8)
+    draw_fig(cv, Jr)
+    if u > 0.8 and cyc < 0.45:
+        f = cyc / 0.45
+        p0, p1 = Jr["hR"], (850, GY - 50)
+        tw = (p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f - 80 * math.sin(math.pi * f))
+        cv.line([(tw[0] - 12, tw[1] + 4), (tw[0] + 12, tw[1] - 4)], 4, "g")
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+def climb_pose(x, fy, u, sc=SC2, still=False):
+    p = 0 if still else u * 2 * math.pi * 1.1
+    hip = (x, fy - 104 * sc)
+    sh = (x, hip[1] - 72 * sc)
+    head = (x, sh[1] - 36 * sc * .9)
+    feet = [(x - 14, fy - 22 * max(0, math.sin(p + math.pi))), (x + 14, fy - 22 * max(0, math.sin(p)))]
+    hands = [(x - 10, sh[1] - 84 + 38 * math.sin(p)), (x + 10, sh[1] - 84 - 38 * math.sin(p))]
+    return rig(hip, sh, head, feet, hands, kpref=((-1, 0), (1, 0)), epref=((-1, .3), (1, .3)), sc=sc)
+
+def tumble(J, ang, dy):
+    cx, cy = J["hip"]
+    ca, sa = math.cos(ang), math.sin(ang)
+    return {k: (cx + (x - cx) * ca - (y - cy) * sa, cy + dy + (x - cx) * sa + (y - cy) * ca) for k, (x, y) in J.items()}
+
+def star(cv, c, r, rot, val=255):
+    for i in range(2):
+        a = rot + i * math.pi / 2
+        cv.line([(c[0] - r * math.cos(a), c[1] - r * math.sin(a)), (c[0] + r * math.cos(a), c[1] + r * math.sin(a))], 3, "w", val)
+
+def s02A_3(cv, u):
+    # two chains hang from a beam, one link per day.  LEFT: a missing link: the climber falls.  RIGHT: unbroken, climbs to the top.
+    day = min(22, 1 + int(max(0, u - 0.5) / 0.3))
+    beam, step = 560, 22
+    cv.line([(60, beam), (1020, beam)], 5, "d", 200)
+    gap_y, u_b, g = 900, 2.4, 2600.0
+    # RIGHT: gold chain + climber
+    for i in range(int((GY - beam) / step)):
+        y = beam + 14 + i * step
+        if i % 2 == 0:
+            ell(cv, (810, y), 8, 14, 4, "g")
+        else:
+            ell(cv, (810, y), 5, 10, 4, "g")
+    fyr = max(GY - 80 * max(0.0, u - 0.5), 890)
+    draw_fig(cv, climb_pose(810, fyr, u, still=(fyr <= 890)))
+    # LEFT: chain with a missing link
+    sway = 3 * math.sin(u * 2.5)
+    tau = u - u_b
+    n_up = int((gap_y - 10 - beam) / step)
+    for i in range(n_up):                                      # upper part stays on the beam
+        y = beam + 14 + i * step
+        x = 270 + sway * (1 - i / n_up) if tau > 0 else 270
+        ell(cv, (x, y), 8 if i % 2 == 0 else 5, 14 if i % 2 == 0 else 10, 4, "w")
+    for i in range(int((GY - gap_y - 14) / step)):             # lower part: falls when the climber arrives
+        y0 = gap_y + 22 + i * step
+        if tau <= 0:
+            ell(cv, (270, y0), 8 if i % 2 == 0 else 5, 14 if i % 2 == 0 else 10, 4, "w")
+        else:
+            t2 = max(0.0, tau - i * 0.004)
+            yy = min(y0 + 0.5 * g * t2 * t2, GY - 8 - (i % 3) * 6)
+            xx = 270 + (24 + (i * 37) % 70) * (smooth(t2 / 0.5)) * (1 if i % 2 else -1)
+            rot = 2.5 * min(t2, 0.6) * (1 if i % 2 else -1)
+            ell(cv, (xx, yy), 14 if (i % 2 == 0) else 9, 8 if (i % 2 == 0) else 6, 4, "w", rot=rot)
+    if tau <= 0:
+        ell(cv, (270, gap_y), 8, 14, 3, "d", 130)             # the missing link, dashed ghost
+        cv.texts.append(("MISSED", 270 + 70, gap_y, 22, DIM, smooth((u - 1.0) / 0.4), 3))
+    fyl = GY - 80 * max(0.0, min(u, u_b) - 0.5)
+    Jc = climb_pose(270, fyl, min(u, u_b))
+    if tau <= 0:
+        draw_fig(cv, Jc)
+    else:
+        dymax = GY - fyl
+        tland = math.sqrt(2 * dymax / g)
+        f = min(tau / tland, 1.0)
+        J = tumble(Jc, 2 * math.pi * smooth(f) * -1, min(0.5 * g * tau * tau, dymax))
+        if tau > tland:
+            w = smooth((tau - tland - 0.1) / 0.5)
+            J = blend(J, sit(270, GY, u, sc=SC2, slump=1.0), w)
+            for i in range(3):
+                a = u * 4 + i * 2.1
+                star(cv, (J["head"][0] + 55 * math.cos(a), J["head"][1] - 48 + 12 * math.sin(a)), 9, a, 255 * w)
+        draw_fig(cv, J, eyes="x" if tau > tland else "dot")
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+SCENES.update({("02A", 0): s02A_1, ("02A", 1): s02A_2, ("02A", 2): s02A_3})
+
 # ------------------------------------------------------------------ frame composition
 def make_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -634,6 +850,8 @@ def brand(cv, alpha):
 def story_frame(si, u):
     st = VID["stories"][si]
     cv = Cv()
+    global GY
+    GY = GYS.get(VID["id"][:3], 1250)
     if (VID["id"][:3], si) not in NOGROUND:
         ground(cv)
     info = SCENES[(VID["id"][:3], si)](cv, u)
@@ -644,7 +862,7 @@ def story_frame(si, u):
     lab(st["right"], RX, gold)
     cv.text(info["lc"], LX, 205, 30, DIM, 1, 3)
     cv.text(info["rc"], RX, 205, 30, tuple(int(a + (b - a) * gold) for a, b in zip(DIM, GOLD)), 1, 3)
-    cv.text(st["punchline"], 540, 1560, 58, GOLD, gold, 5)
+    cv.text(st["punchline"], 540, PUNCH_Y.get(VID["id"][:3], 1560), 58, GOLD, gold, 5)
     brand(cv, 1)
     return compose(cv, fade)
 

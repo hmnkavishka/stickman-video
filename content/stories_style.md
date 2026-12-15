@@ -22,3 +22,5 @@ Reference: ~30 s vertical Short, 5 mini-stories + closing card, channel watermar
 **Copy rules**
 - Labels: 1-2 words, contrast pairs (Overthinker/Decider style). Punchline: <= 5 words, ends with a period.
 - Originals only: do not reuse the reference's exact stories.
+
+**Creativity rule (added after feedback "too boring")**: each story must have a visual twist, not just two people standing still: speed lines + ghost trails, collapse with dust/sweat, scrolling milestone signs, sparks + snow + warmth rings, a falling/tumbling chain, a climb. Figures are drawn big (scale ~1.6), motion is dramatic, and something unexpected happens at the loser's moment.
