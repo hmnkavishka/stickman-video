@@ -34,6 +34,7 @@ def F(size):
 
 WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
 BACKC, DARKC = (150, 150, 152), (22, 22, 24)
+PROPC, REDC = (64, 64, 69), (214, 46, 52)
 GY = 1250            # ground line (a scene set can change it via GYS)
 GYS = {"02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
 PUNCH_Y = {"02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
@@ -50,7 +51,7 @@ def bump(t, a, b, c, d):
 # ------------------------------------------------------------------ canvas
 class Cv:
     def __init__(s):
-        s.L = {k: Image.new("L", (W * SS, H * SS), 0) for k in ("w", "d", "g", "b", "k")}
+        s.L = {k: Image.new("L", (W * SS, H * SS), 0) for k in ("w", "d", "g", "b", "k", "p", "r")}
         s.D = {k: ImageDraw.Draw(v) for k, v in s.L.items()}
         s.texts = []
 
@@ -61,6 +62,9 @@ class Cv:
         r = w * K / 2
         for p in (P[0], P[-1]):
             d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=int(val))
+
+    def poly(s, pts, layer="p", val=255):
+        s.D[layer].polygon([(x * K, y * K) for x, y in pts], fill=int(val))
 
     def circle(s, c, r, w=5, layer="w", val=255, fill=False):
         x, y = c[0] * K, c[1] * K
@@ -1055,8 +1059,17 @@ SCENES.update({("02B", 0): s02B_1, ("02B", 1): s02B_2, ("02B", 2): s02B_3})
 def shifted(J, dx=0.0, dy=0.0):
     return {k: (x + dx, y + dy) for k, (x, y) in J.items()}
 
+def solid_ell(cv, c, rx, ry, layer="p", val=255):
+    cv.poly([(c[0] + rx * math.cos(2 * math.pi * i / 28), c[1] + ry * math.sin(2 * math.pi * i / 28)) for i in range(28)], layer, val)
+
 def balloon(cv, c, layer="w", val=255, r=30):
-    ell(cv, c, r, r * 1.25, 4, layer, val)
+    if layer == "g":
+        solid_ell(cv, c, r, r * 1.25, "g", 255)
+        ell(cv, (c[0] - r * .35, c[1] - r * .4), r * .22, r * .34, 3, "w", 120, rot=0.4)
+    else:
+        solid_ell(cv, c, r, r * 1.25, "p", val)
+        ell(cv, c, r, r * 1.25, 3, "d", 200)
+        ell(cv, (c[0] - r * .35, c[1] - r * .4), r * .2, r * .3, 3, "w", 110, rot=0.4)
     cv.line([(c[0] - 6, c[1] + r * 1.25 + 7), (c[0], c[1] + r * 1.25), (c[0] + 6, c[1] + r * 1.25 + 7)], 3, layer, val)
 
 def burst(cv, c, age, layer="w", n=9, r0=20, r1=70):
@@ -1116,7 +1129,8 @@ def s03A_2(cv, u):
     draw_fig(cv, Jl)
     ph = (Jl["hL"][0] + 8, Jl["hL"][1] - 12)
     sh = 3 * math.sin(u * 70) * (1 if n else 0)
-    cv.rect(ph[0] - 12 + sh, ph[1] - 20, ph[0] + 12 + sh, ph[1] + 20, 3)
+    cv.poly([(ph[0] - 13 + sh, ph[1] - 22), (ph[0] + 13 + sh, ph[1] - 22), (ph[0] + 13 + sh, ph[1] + 22), (ph[0] - 13 + sh, ph[1] + 22)], "p")
+    cv.rect(ph[0] - 13 + sh, ph[1] - 22, ph[0] + 13 + sh, ph[1] + 22, 2, "d", 220)
     for k in range(12):
         t0 = 0.8 + 0.5 * k
         age = u - t0
@@ -1129,8 +1143,8 @@ def s03A_2(cv, u):
         f = smooth(age / 0.45)
         x, y = sx + (tx - sx) * f, sy + (ty - sy) * f
         x = min(max(x, 40), 520)
-        bubble(cv, x, y, 44, 34, 1.0, "w")
-        cv.texts.append(("!", x, y - 4, 22, WHITE, 1.0, 0))
+        cv.poly([(x - 24, y - 17), (x + 24, y - 17), (x + 24, y + 17), (x - 24, y + 17)], "r")
+        cv.texts.append(("!", x, y - 1, 24, WHITE, 1.0, 0))
     # right
     cv.line([(805 + 235 * math.cos(a), GY - 40 + 235 * math.sin(a)) for a in [math.pi + i * math.pi / 30 for i in range(31)]], 4, "g", 150)
     for k in range(12):
@@ -1144,34 +1158,37 @@ def s03A_2(cv, u):
         f = min(1.0, age / 0.4)
         x, y = sx + (tx - sx) * f, sy + (ty - sy) * f
         if age < 0.4:
-            bubble(cv, x, y, 44, 34, 1.0, "d")
+            cv.poly([(x - 24, y - 17), (x + 24, y - 17), (x + 24, y + 17), (x - 24, y + 17)], "r", 190)
         else:
             burst(cv, (tx, ty), age - 0.4, "g", 8, 10, 46)
     Jr = sit(790, GY, u, sc=SC2, slump=0.1)
     draw_fig(cv, Jr)
     pg = int(max(0, u - 0.6) / 0.5)
     bk = (Jr["hL"][0] + 22, Jr["hL"][1] - 20)
+    cv.poly([(bk[0] - 32, bk[1] - 32), (bk[0], bk[1] - 24), (bk[0] + 32, bk[1] - 32), (bk[0] + 32, bk[1] - 6), (bk[0], bk[1] + 2), (bk[0] - 32, bk[1] - 6)], "p")
     cv.line([(bk[0] - 30, bk[1] - 8), (bk[0], bk[1]), (bk[0] + 30, bk[1] - 8)], 4, "g")
     cv.line([(bk[0] - 30, bk[1] - 30), (bk[0], bk[1] - 22), (bk[0] + 30, bk[1] - 30)], 3, "g", 200)
     cv.line([(bk[0] - 30, bk[1] - 30), (bk[0] - 30, bk[1] - 8)], 3, "g")
     cv.line([(bk[0] + 30, bk[1] - 30), (bk[0] + 30, bk[1] - 8)], 3, "g")
     for i in range(min(pg, 7)):
         x0 = 930 + i * 16
+        cv.poly([(x0, GY - (i + 1) * 20), (x0 + 16, GY - (i + 1) * 20), (x0 + 16, GY), (x0, GY)], "p")
         cv.rect(x0, GY - (i + 1) * 20, x0 + 16, GY, 3, "g")
     return dict(lc=f"BUZZ  {n}", rc=f"PAGES  {pg}")
 
 def s03A_3(cv, u):
     # LEFT: sprints on a treadmill, smokes, goes nowhere.  RIGHT: easy jog on a real road, finish arch appears.
     belt_y = GY - 30
-    cv.line([(100, belt_y), (440, belt_y)], 5)
-    cv.line([(100, belt_y + 22), (440, belt_y + 22)], 4)
+    cv.poly([(100, belt_y), (440, belt_y), (440, belt_y + 24), (100, belt_y + 24)], "p")
+    cv.line([(100, belt_y), (440, belt_y)], 5, "d", 230)
     cv.line([(100, belt_y), (100, belt_y + 22)], 4)
     cv.line([(440, belt_y), (440, belt_y + 22)], 4)
     for k in range(9):
         x = 100 + ((k * 40 - u * 420) % 340)
         cv.line([(x, belt_y + 5), (x, belt_y + 17)], 3, "d", 180)
     cv.line([(450, belt_y), (470, belt_y - 300), (360, belt_y - 330)], 4, "w", 200)
-    cv.rect(340, belt_y - 360, 400, belt_y - 320, 3, "w", 200)
+    cv.poly([(336, belt_y - 366), (404, belt_y - 366), (404, belt_y - 318), (336, belt_y - 318)], "p")
+    cv.rect(336, belt_y - 366, 404, belt_y - 318, 3, "d", 220)
     J = walker(270, u, sc=SC2, f=3.4, y=belt_y)
     draw_fig(cv, J)
     for i in range(5):
@@ -1188,8 +1205,8 @@ def s03A_3(cv, u):
     for k in range(-1, 6):
         x = 640 + ((k * 260 - sc_r) % 1300) - 60
         if 580 < x < 1040:
-            cv.line([(x, GY), (x, GY - 130)], 4, "d", 200)
-            cv.circle((x, GY - 170), 42, 3, "d", 200)
+            cv.poly([(x - 6, GY), (x + 6, GY), (x + 4, GY - 130), (x - 4, GY - 130)], "p")
+            solid_ell(cv, (x, GY - 170), 44, 46, "p")
     if u > 5.2:
         ax = 1100 - (u - 5.2) * 210
         ax = max(ax, 930)
@@ -1450,13 +1467,13 @@ def reflect(mask):
 def compose(cv, fade):
     arr = BG.copy()
     m = {k: np.asarray(v.resize((W, H), Image.BOX), np.float32) / 255 * fade for k, v in cv.L.items()}
-    for k in ("w", "b", "d", "g"):
+    for k in ("w", "b", "d", "g", "p", "r"):
         m[k] = np.clip(m[k] + reflect(m[k]), 0, 1)
     gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     gl_g = np.asarray(cv.L["g"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.10
     arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.45
-    for k, col in (("b", BACKC), ("w", WHITE), ("d", DIM), ("g", GOLD), ("k", DARKC)):
+    for k, col in (("p", PROPC), ("b", BACKC), ("w", WHITE), ("d", DIM), ("g", GOLD), ("r", REDC), ("k", DARKC)):
         a_ = m[k][..., None] * (0.95 if k != "k" else 1.0)
         arr = arr * (1 - a_) + a_ * np.array(col, np.float32)
     img = Image.fromarray(np.uint8(np.clip(arr, 0, 255)))
