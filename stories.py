@@ -32,7 +32,8 @@ def F(size):
         _fc[k] = ImageFont.truetype(FONT, k)
     return _fc[k]
 
-WHITE, GOLD, DIM = (232, 238, 250), (232, 184, 74), (96, 108, 128)
+WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
+BACKC, DARKC = (150, 150, 152), (22, 22, 24)
 GY = 1250            # ground line (a scene set can change it via GYS)
 GYS = {"02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
 PUNCH_Y = {"02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
@@ -49,7 +50,7 @@ def bump(t, a, b, c, d):
 # ------------------------------------------------------------------ canvas
 class Cv:
     def __init__(s):
-        s.L = {k: Image.new("L", (W * SS, H * SS), 0) for k in ("w", "d", "g")}
+        s.L = {k: Image.new("L", (W * SS, H * SS), 0) for k in ("w", "d", "g", "b", "k")}
         s.D = {k: ImageDraw.Draw(v) for k, v in s.L.items()}
         s.texts = []
 
@@ -101,20 +102,21 @@ def rig(hip, sh, head, feet, hands, kpref=((1, 0), (1, 0)), epref=((-1, .4), (-1
     return J
 
 def draw_fig(cv, J, layer="w", val=255, face=1, headr=25, eyes="dot", hscale=1.0):
-    for a, b in (("hip", "sh"), ("hip", "kL"), ("kL", "fL"), ("hip", "kR"), ("kR", "fR"),
-                 ("sh", "eL"), ("eL", "hL"), ("sh", "eR"), ("eR", "hR")):
-        cv.line([J[a], J[b]], 5, layer, val)
+    """solid white figure with a shaded (grey) far side, like a cut-out puppet"""
+    back = "b" if layer == "w" else layer
+    lw = 17
+    for a, b in (("hip", "kL"), ("kL", "fL"), ("sh", "eL"), ("eL", "hL")):
+        cv.line([J[a], J[b]], lw, back, val)
+    cv.line([J["hip"], J["sh"]], lw + 3, layer, val)
+    for a, b in (("hip", "kR"), ("kR", "fR"), ("sh", "eR"), ("eR", "hR")):
+        cv.line([J[a], J[b]], lw, layer, val)
     hx, hy = J["head"]
-    dx, dy = J["sh"][0] - hx, J["sh"][1] - hy
-    n = math.hypot(dx, dy) or 1
-    cv.line([(hx + dx / n * headr, hy + dy / n * headr), J["sh"]], 5, layer, val)
-    cv.circle((hx, hy), headr, 5, layer, val)
+    cv.line([J["sh"], (hx, hy)], 11, layer, val)
+    cv.circle((hx, hy), 24, 0, layer, val, fill=True)
     if eyes == "x":
-        ex, ey = hx + face * 9, hy - 3
-        cv.line([(ex - 4, ey - 4), (ex + 4, ey + 4)], 3, layer, val)
-        cv.line([(ex - 4, ey + 4), (ex + 4, ey - 4)], 3, layer, val)
-    else:
-        cv.circle((hx + face * 9, hy - 3), 2.6, layer=layer, val=val, fill=True)
+        ex, ey = hx + face * 8, hy - 2
+        cv.line([(ex - 5, ey - 5), (ex + 5, ey + 5)], 3, "k", 255)
+        cv.line([(ex - 5, ey + 5), (ex + 5, ey - 5)], 3, "k", 255)
 
 def stand(x, t, sc=1.3, hands=None, lean=0.0, phase=0.0, sag=0.0, asc=None):
     br = 1.6 * math.sin(2 * math.pi * 0.35 * t + phase)
@@ -1396,14 +1398,31 @@ def s03B_3(cv, u):
 SCENES.update({("03B", 0): s03B_1, ("03B", 1): s03B_2, ("03B", 2): s03B_3})
 
 # ------------------------------------------------------------------ frame composition
+GY0 = GYS.get(VID["id"][:3], 1250)
+LAMPS = [(135, 520), (540, 470), (945, 520)]
+
 def make_bg():
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     xd, yd = xx / S, yy / S
-    t = yd / DH
-    top, bot = np.array((14, 22, 40), np.float32), np.array((6, 9, 18), np.float32)
-    bg = top[None, None, :] * (1 - t[..., None]) + bot[None, None, :] * t[..., None]
-    vr = np.sqrt(((xd - 540) / 540) ** 2 + ((yd - 900) / 1000) ** 2)
-    return bg * np.clip(1.05 - 0.45 * vr ** 2, 0.35, 1.0)[..., None]
+    wall = np.array((19, 19, 21), np.float32) * (1 - yd[..., None] / DH * 0.5)
+    fl = np.clip((yd - GY0) / (DH - GY0), 0, 1)
+    floor = (np.array((27, 27, 29), np.float32) * (1 - fl[..., None]) + np.array((7, 7, 8), np.float32) * fl[..., None])
+    isfloor = (yd >= GY0)[..., None]
+    bg = np.where(isfloor, floor, wall)
+    for lx, ly in LAMPS:                                   # pendant lamps: bulb glow + a pool of light on the floor
+        d2 = (xd - lx) ** 2 + (yd - ly) ** 2
+        bg = bg + np.exp(-d2 / (2 * 105 ** 2))[..., None] * np.array((255, 238, 205), np.float32) * 0.30
+        pool = np.exp(-(((xd - lx) / 260) ** 2 + ((yd - GY0 - 20) / 50) ** 2) / 2)
+        bg = bg + (pool * (yd >= GY0))[..., None] * np.array((255, 240, 215), np.float32) * 0.10
+    img = Image.fromarray(np.uint8(np.clip(bg, 0, 255)))
+    d = ImageDraw.Draw(img)
+    for lx, ly in LAMPS:
+        d.line([(lx * S, 300 * S), (lx * S, ly * S)], fill=(62, 62, 64), width=max(1, int(2 * S)))
+        r = 9 * S
+        d.ellipse([lx * S - r, ly * S - r, lx * S + r, ly * S + r], fill=(255, 246, 225))
+    bg = np.asarray(img, np.float32)
+    vr = np.sqrt(((xd - 540) / 560) ** 2 + ((yd - 900) / 1100) ** 2)
+    return bg * np.clip(1.08 - 0.5 * vr ** 2, 0.3, 1.0)[..., None]
 
 BG = make_bg()
 
@@ -1415,16 +1434,31 @@ def spaced(d, txt, cx, cy, font, fill, spacing):
         d.text((x, cy * S), ch, font=font, fill=fill, anchor="lm")
         x += w + spacing * S
 
+GYP = int(round(GY0 * S))
+_RF = None
+def reflect(mask):
+    global _RF
+    if _RF is None:
+        n = min(H - GYP, GYP)
+        i = np.arange(n, dtype=np.float32)
+        _RF = (n, (0.36 * np.exp(-i / (105 * S)))[:, None])
+    n, f = _RF
+    out = np.zeros_like(mask)
+    out[GYP:GYP + n] = mask[GYP - n:GYP][::-1] * f
+    return out
+
 def compose(cv, fade):
     arr = BG.copy()
     m = {k: np.asarray(v.resize((W, H), Image.BOX), np.float32) / 255 * fade for k, v in cv.L.items()}
-    gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(7 * S)), np.float32) / 255 * fade
+    for k in ("w", "b", "d", "g"):
+        m[k] = np.clip(m[k] + reflect(m[k]), 0, 1)
+    gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     gl_g = np.asarray(cv.L["g"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
-    arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.28
-    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.55
-    arr = arr * (1 - m["w"][..., None] * 0.9) + m["w"][..., None] * np.array(WHITE, np.float32)
-    arr = arr * (1 - m["d"][..., None] * 0.9) + m["d"][..., None] * np.array(DIM, np.float32)
-    arr = arr * (1 - m["g"][..., None] * 0.95) + m["g"][..., None] * np.array(GOLD, np.float32)
+    arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.10
+    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.45
+    for k, col in (("b", BACKC), ("w", WHITE), ("d", DIM), ("g", GOLD), ("k", DARKC)):
+        a_ = m[k][..., None] * (0.95 if k != "k" else 1.0)
+        arr = arr * (1 - a_) + a_ * np.array(col, np.float32)
     img = Image.fromarray(np.uint8(np.clip(arr, 0, 255)))
     d = ImageDraw.Draw(img)
     for txt, x, y, size, col, alpha, spacing in cv.texts:
