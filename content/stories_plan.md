@@ -6,8 +6,8 @@
 | 1 | 01B | Talker vs Doer - Small steps beat big talk #shorts | Talker vs Doer / Big Leap vs Small Steps / Perfectionist vs Finisher | SMALL STEPS BEAT BIG TALK. | done |
 | 2 | 02A | Sprinter vs Steady - Show up when it's boring #shorts | Sprinter vs Steady / Fresh Start vs Every Day / Skipped Day vs Showed Up | SHOW UP WHEN IT'S BORING. | done |
 | 2 | 02B | Impatient vs Patient - Patience is a skill #shorts | Impatient vs Patient / Rush vs Wait / Quit at 99 vs Kept Going | PATIENCE IS A SKILL. | done |
-| 3 | 03A | Scattered vs Focused - Where attention goes, life goes #shorts | Scattered vs Focused / Phone vs Book / Busy vs Productive | WHERE ATTENTION GOES, LIFE GOES. | todo |
-| 3 | 03B | Ten Goals vs One Goal - Cut the noise #shorts | Ten Goals vs One Goal / Multitask vs Single-Task / Noise vs Signal | CUT THE NOISE. | todo |
+| 3 | 03A | Scattered vs Focused - Where attention goes, life goes #shorts | Scattered vs Focused / Phone vs Book / Busy vs Productive | WHERE ATTENTION GOES, LIFE GOES. | done |
+| 3 | 03B | Ten Goals vs One Goal - Cut the noise #shorts | Ten Goals vs One Goal / Multitask vs Single-Task / Noise vs Signal | CUT THE NOISE. | done |
 | 4 | 04A | Waits Until Ready vs Starts Scared - Fear is a door, not a wall #shorts | Waits Until Ready vs Starts Scared / Fear Won vs Fear Felt / What If It Fails vs What If It Works | FEAR IS A DOOR, NOT A WALL. | todo |
 | 4 | 04B | Overthinks vs Tries - Action kills anxiety #shorts | Overthinks vs Tries / Hides vs Shows Up / Safe vs Brave | ACTION KILLS ANXIETY. | todo |
 | 5 | 05A | Fell Once vs Fell Fifty - Failure is tuition #shorts | Fell Once vs Fell Fifty / Blames vs Learns / Avoids Losing vs Risks Losing | FAILURE IS TUITION. | todo |

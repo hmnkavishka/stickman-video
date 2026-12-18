@@ -34,8 +34,8 @@ def F(size):
 
 WHITE, GOLD, DIM = (232, 238, 250), (232, 184, 74), (96, 108, 128)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"02A": 1420, "02B": 1420}
-PUNCH_Y = {"02A": 1650, "02B": 1650}
+GYS = {"02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
+PUNCH_Y = {"02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -1047,6 +1047,353 @@ def s02B_3(cv, u):
     return dict(lc=f"DEPTH  {int(m_l)} M", rc=f"DEPTH  {int(m_r)} M")
 
 SCENES.update({("02B", 0): s02B_1, ("02B", 1): s02B_2, ("02B", 2): s02B_3})
+
+
+# ------------------------------------------------------------------ the stories of 03A
+def shifted(J, dx=0.0, dy=0.0):
+    return {k: (x + dx, y + dy) for k, (x, y) in J.items()}
+
+def balloon(cv, c, layer="w", val=255, r=30):
+    ell(cv, c, r, r * 1.25, 4, layer, val)
+    cv.line([(c[0] - 6, c[1] + r * 1.25 + 7), (c[0], c[1] + r * 1.25), (c[0] + 6, c[1] + r * 1.25 + 7)], 3, layer, val)
+
+def burst(cv, c, age, layer="w", n=9, r0=20, r1=70):
+    if age < 0 or age > 0.35:
+        return
+    a = age / 0.35
+    for i in range(n):
+        ang = i * 2 * math.pi / n + 0.3
+        cv.line([(c[0] + (r0 + (r1 - r0) * a * .6) * math.cos(ang), c[1] + (r0 + (r1 - r0) * a * .6) * math.sin(ang)),
+                 (c[0] + (r0 + (r1 - r0) * a) * math.cos(ang), c[1] + (r0 + (r1 - r0) * a) * math.sin(ang))], 3, layer, 255 * (1 - a))
+
+def cloud(cv, c, s=1.0):
+    for dx, dy, r in ((-34, 6, 22), (0, -8, 30), (36, 4, 24)):
+        cv.circle((c[0] + dx * s, c[1] + dy * s), r * s, 3, "d", 150)
+
+def s03A_1(cv, u):
+    # LEFT: five balloons pull him five ways and pop.  RIGHT: one gold balloon lifts him into the sky.
+    pulls = [-62, -26, 2, 30, 64]
+    pop_t = {0: 2.2, 4: 3.3, 1: 4.4, 3: 5.5}
+    alive = [i for i in range(5) if not (i in pop_t and u > pop_t[i])]
+    frac = len(alive) / 5
+    dx = 44 * math.sin(u * 1.9) * frac
+    hop = 16 * abs(math.sin(u * 3.2)) * frac
+    shy = GY - 108 * SC2 - 72 * SC2
+    cx = 270 + dx
+    J = shifted(stand(cx, u, sc=SC2, hands=[(cx - 14, shy - 80), (cx + 14, shy - 80)], lean=dx * 0.25), 0, -hop)
+    draw_fig(cv, J)
+    hc = (cx, shy - 80 - hop)
+    for i in range(5):
+        ang = math.radians(pulls[i] + 12 * math.sin(u * 2.1 + i * 1.3))
+        b = (hc[0] + (250 + 14 * math.sin(u * 2.7 + i)) * math.sin(ang), hc[1] - (250 + 14 * math.sin(u * 2.7 + i)) * math.cos(ang))
+        if i in pop_t and u > pop_t[i]:
+            burst(cv, b if u < pop_t[i] + 0.4 else hc, u - pop_t[i])
+            cv.line([hc, (hc[0] + (i - 2) * 9, hc[1] + 54 + 8 * math.sin(u * 3 + i))], 3, "w", 170)
+            continue
+        cv.line([hc, b], 3, "w", 200)
+        balloon(cv, b)
+    rise = 400 * smooth((u - 0.8) / 6.4)
+    Jr = shifted(stand(810, u, sc=SC2, hands=[(810 - 12, shy - 80), (810 + 12, shy - 80)]), 8 * math.sin(u * 1.6) * smooth(rise / 60), -rise - 6)
+    draw_fig(cv, Jr, )
+    hr = (810 + 8 * math.sin(u * 1.6) * smooth(rise / 60), shy - 80 - rise - 6)
+    bpos = (hr[0], hr[1] - 235)
+    cv.line([hr, bpos], 3, "g", 220)
+    balloon(cv, bpos, "g", r=34)
+    for k, (cxk, cyk) in enumerate(((650, 700), (980, 860), (700, 1050), (960, 1180), (760, 560))):
+        yy = cyk + rise * 0.8
+        if 480 < yy < 1330:
+            cloud(cv, (cxk, yy), 0.9)
+    return dict(lc=f"BALLOONS  {len(alive)}", rc=f"ALTITUDE  {int(rise * 2)} M")
+
+def s03A_2(cv, u):
+    # LEFT: phone buzzes, notifications bury him.  RIGHT: reads; a gold dome bounces them off and the pages become stairs.
+    n = min(12, int(max(0, u - 0.8) / 0.5) + 1) if u > 0.8 else 0
+    Jl = sit(270, GY, u, sc=SC2, slump=0.4)
+    buzz = max([bump(u, 0.8 + 0.5 * k, 0.85 + 0.5 * k, 0.9 + 0.5 * k, 1.1 + 0.5 * k) for k in range(12)] + [0])
+    Jl["head"] = (Jl["head"][0] + 9 * buzz, Jl["head"][1])
+    draw_fig(cv, Jl)
+    ph = (Jl["hL"][0] + 8, Jl["hL"][1] - 12)
+    sh = 3 * math.sin(u * 70) * (1 if n else 0)
+    cv.rect(ph[0] - 12 + sh, ph[1] - 20, ph[0] + 12 + sh, ph[1] + 20, 3)
+    for k in range(12):
+        t0 = 0.8 + 0.5 * k
+        age = u - t0
+        if age < 0:
+            continue
+        side = -1 if k % 2 == 0 else 1
+        sx, sy = 270 + side * 330, 760 + (k * 97) % 380
+        tx = 270 + ((k % 4) - 1.5) * 52
+        ty = GY - 44 - (k // 4) * 50
+        f = smooth(age / 0.45)
+        x, y = sx + (tx - sx) * f, sy + (ty - sy) * f
+        x = min(max(x, 40), 520)
+        bubble(cv, x, y, 44, 34, 1.0, "w")
+        cv.texts.append(("!", x, y - 4, 22, WHITE, 1.0, 0))
+    # right
+    cv.line([(805 + 235 * math.cos(a), GY - 40 + 235 * math.sin(a)) for a in [math.pi + i * math.pi / 30 for i in range(31)]], 4, "g", 150)
+    for k in range(12):
+        t0 = 0.8 + 0.5 * k
+        age = u - t0
+        if age < 0 or age > 0.9:
+            continue
+        side = -1 if k % 2 == 0 else 1
+        sx, sy = 810 + side * 250, 760 + (k * 97) % 380
+        tx, ty = 805 + side * 235 * 0.93, GY - 40 - 85
+        f = min(1.0, age / 0.4)
+        x, y = sx + (tx - sx) * f, sy + (ty - sy) * f
+        if age < 0.4:
+            bubble(cv, x, y, 44, 34, 1.0, "d")
+        else:
+            burst(cv, (tx, ty), age - 0.4, "g", 8, 10, 46)
+    Jr = sit(790, GY, u, sc=SC2, slump=0.1)
+    draw_fig(cv, Jr)
+    pg = int(max(0, u - 0.6) / 0.5)
+    bk = (Jr["hL"][0] + 22, Jr["hL"][1] - 20)
+    cv.line([(bk[0] - 30, bk[1] - 8), (bk[0], bk[1]), (bk[0] + 30, bk[1] - 8)], 4, "g")
+    cv.line([(bk[0] - 30, bk[1] - 30), (bk[0], bk[1] - 22), (bk[0] + 30, bk[1] - 30)], 3, "g", 200)
+    cv.line([(bk[0] - 30, bk[1] - 30), (bk[0] - 30, bk[1] - 8)], 3, "g")
+    cv.line([(bk[0] + 30, bk[1] - 30), (bk[0] + 30, bk[1] - 8)], 3, "g")
+    for i in range(min(pg, 7)):
+        x0 = 930 + i * 16
+        cv.rect(x0, GY - (i + 1) * 20, x0 + 16, GY, 3, "g")
+    return dict(lc=f"BUZZ  {n}", rc=f"PAGES  {pg}")
+
+def s03A_3(cv, u):
+    # LEFT: sprints on a treadmill, smokes, goes nowhere.  RIGHT: easy jog on a real road, finish arch appears.
+    belt_y = GY - 30
+    cv.line([(100, belt_y), (440, belt_y)], 5)
+    cv.line([(100, belt_y + 22), (440, belt_y + 22)], 4)
+    cv.line([(100, belt_y), (100, belt_y + 22)], 4)
+    cv.line([(440, belt_y), (440, belt_y + 22)], 4)
+    for k in range(9):
+        x = 100 + ((k * 40 - u * 420) % 340)
+        cv.line([(x, belt_y + 5), (x, belt_y + 17)], 3, "d", 180)
+    cv.line([(450, belt_y), (470, belt_y - 300), (360, belt_y - 330)], 4, "w", 200)
+    cv.rect(340, belt_y - 360, 400, belt_y - 320, 3, "w", 200)
+    J = walker(270, u, sc=SC2, f=3.4, y=belt_y)
+    draw_fig(cv, J)
+    for i in range(5):
+        a = (u * 1.4 + i * .2) % 1
+        cv.circle((J["head"][0] - 30 - 90 * a, J["head"][1] - 20 + 120 * a * a - 60 * a), 5, 3, "d", 220 * (1 - a))
+    if u > 3.5:
+        for i in range(3):
+            a = (u * 0.6 + i * 0.33) % 1
+            x = 120 + 14 * math.sin(u * 3 + i)
+            cv.circle((x + 10 * i, belt_y - 20 - 190 * a), 10 + 22 * a, 3, "d", 150 * (1 - a) * smooth((u - 3.5) / 0.6))
+    # right: road with trees
+    sc_r = 210 * u
+    tick_ground(cv, 580, 1040, sc_r)
+    for k in range(-1, 6):
+        x = 640 + ((k * 260 - sc_r) % 1300) - 60
+        if 580 < x < 1040:
+            cv.line([(x, GY), (x, GY - 130)], 4, "d", 200)
+            cv.circle((x, GY - 170), 42, 3, "d", 200)
+    if u > 5.2:
+        ax = 1100 - (u - 5.2) * 210
+        ax = max(ax, 930)
+        cv.line([(ax - 60, GY), (ax - 60, GY - 300), (ax + 60, GY - 300), (ax + 60, GY)], 6, "g")
+        cv.texts.append(("FINISH", ax, GY - 330, 26, GOLD, smooth((u - 5.4) / 0.4), 3))
+    Jr = walker(760, u, sc=SC2, f=1.6)
+    draw_fig(cv, Jr)
+    dist = 800 * min(1.0, max(0.0, (u - 0.4) / 5.6))
+    return dict(lc="DISTANCE  0 M", rc=f"DISTANCE  {int(dist)} M")
+
+SCENES.update({("03A", 0): s03A_1, ("03A", 1): s03A_2, ("03A", 2): s03A_3})
+
+# ------------------------------------------------------------------ the stories of 03B
+def arrow(cv, p0, p1, layer="w", val=255):
+    cv.line([p0, p1], 4, layer, val)
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    n = math.hypot(dx, dy) or 1
+    ux, uy = dx / n, dy / n
+    for s_ in (-1, 1):
+        cv.line([p1, (p1[0] - ux * 14 - s_ * uy * 8, p1[1] - uy * 14 + s_ * ux * 8)], 3, layer, val)
+    for s_ in (-1, 1):
+        cv.line([p0, (p0[0] - ux * -12 - s_ * uy * 8 - ux * 14, p0[1] - uy * -12 + s_ * ux * 8 - uy * 14)], 3, layer, val * .8)
+
+def target(cv, c, layer="w", val=255):
+    cv.line([(c[0], c[1] + 56), (c[0], GY)], 4, layer, val)
+    for r in (56, 36, 16):
+        cv.circle(c, r, 4, layer, val)
+
+def archer(cv, x, u, pull, layer="w"):
+    shy = GY - 108 * SC2 - 72 * SC2
+    front = (x + 120, shy + 16)
+    back = (x + 120 - 70 * pull - 20, shy + 16)
+    J = stand(x, u, sc=SC2, hands=[front, back], lean=4)
+    draw_fig(cv, J)
+    bx, by = front
+    pts = [(bx - 40 * math.sin(math.pi * i / 12) + 0, by - 80 + 160 * i / 12) for i in range(13)]
+    cv.line(pts, 5, layer)
+    nock = (back[0], back[1]) if pull > 0.02 else (bx - 2, by)
+    cv.line([pts[0], nock, pts[-1]], 3, layer, 220)
+    return J, nock
+
+def s03B_1(cv, u):
+    # LEFT: ten arrows at once, all miss.  RIGHT: one arrow, bullseye, again and again.
+    tl, tr = (470, GY - 190), (1010, GY - 190)
+    target(cv, tl)
+    target(cv, tr, "g")
+    per = 2.0
+    k = int(max(0, u - 0.2) // per) if u > 0.2 else 0
+    ph = ((u - 0.2) % per) if u > 0.2 else 0
+    pull = smooth(ph / 0.7) if ph < 0.8 else 0
+    J, nock = archer(cv, 90, u, pull)
+    fired = ph >= 0.8
+    shy = GY - 108 * SC2 - 72 * SC2
+    bow = (210, shy + 16)
+    # ten arrows (this volley in flight, previous volleys stuck on the ground)
+    for vol in range(k + 1):
+        for j in range(10):
+            ang = math.radians(-34 + 7.5 * j)
+            land_x = 250 + 25 * j + 10 * math.sin(j * 5 + vol)
+            if abs(land_x - 470) < 55:
+                land_x = 570 if j % 2 else 330 + 8 * j
+            if land_x > 536:
+                land_x = 300 + 17 * j
+            if vol < k:
+                a = 1.0
+            elif fired:
+                a = min(1.0, (ph - 0.8) / 0.8)
+            else:
+                continue
+            x = bow[0] + (land_x - bow[0]) * a
+            y = bow[1] + (GY - 8 - bow[1]) * a - 330 * math.sin(math.pi * a) * (0.5 + 0.05 * j)
+            if a >= 1.0:
+                cv.line([(land_x, GY), (land_x - 22 * math.sin(ang) - 6, GY - 40)], 3, "w", 200)
+            else:
+                arrow(cv, (x - 20, y - 6 * math.sin(ang) * 0), (x, y))
+    if not fired and pull > 0.02:
+        for j in range(10):
+            ang = math.radians(-34 + 7.5 * j)
+            cv.line([nock, (bow[0] + 40 * math.cos(ang), bow[1] + 40 * math.sin(ang) * 0.8)], 3, "w", 170)
+    # right: one arrow
+    shyr = shy
+    pullr = smooth(ph / 0.7) if ph < 0.8 else 0
+    Jr, nockr = archer(cv, 640, u, pullr, "g")
+    hits = k + (1 if ph >= 1.5 else 0)
+    for vol in range(k + 1):
+        if vol < k or ph >= 0.8:
+            a = 1.0 if vol < k else min(1.0, (ph - 0.8) / 0.7)
+            off = ((vol * 7) % 5 - 2) * 3
+            tip = (tr[0] - 8, tr[1] + off)
+            sx, sy = 760, shyr + 16
+            x = sx + (tip[0] - sx) * a
+            y = sy + (tip[1] - sy) * a - 30 * math.sin(math.pi * a)
+            tail = (x - 90 * (1 if a >= 1 else 1), y + 0)
+            if a >= 1.0:
+                cv.line([tip, (tip[0] - 80, tip[1] - 6 + off * .2)], 4, "g")
+            else:
+                arrow(cv, (x - 70, y), (x, y), "g")
+    if 1.5 <= ph < 2.0:
+        cv.circle(tr, 20 + 80 * (ph - 1.5), 4, "g", 255 * (1 - (ph - 1.5) / 0.5))
+    return dict(lc="HITS  0", rc=f"HITS  {hits}")
+
+def s03B_2(cv, u):
+    # LEFT: juggles four things and drops them all.  RIGHT: carries one box all the way and delivers it.
+    drops = {0: 2.0, 1: 3.4, 2: 4.8, 3: 6.0}
+    shy = GY - 108 * SC2 - 72 * SC2
+    hy = shy + 40
+    inair = sum(1 for i in range(4) if u < drops[i])
+    mess = 1 - inair / 4
+    J = stand(270, u, sc=SC2, hands=[(270 - 70 + 14 * math.sin(u * 5), hy + 6 * math.sin(u * 5)), (270 + 70 - 14 * math.sin(u * 5), hy - 6 * math.sin(u * 5))], lean=-4 * mess)
+    draw_fig(cv, J)
+    for i in range(4):
+        phi = u * 5.0 + i * math.pi / 2
+        bx = 270 + 70 * math.cos(phi)
+        by = hy - 20 - 210 * abs(math.sin(phi * 0.5)) ** 1.0
+        if u >= drops[i]:
+            tau = u - drops[i]
+            phd = drops[i] * 5.0 + i * math.pi / 2
+            x0 = 270 + 70 * math.cos(phd)
+            y0 = hy - 20 - 210 * abs(math.sin(phd * 0.5))
+            yy = min(y0 + 1800 * tau * tau * 0.5, GY - 16)
+            xx = x0 + (90 + 30 * i) * (1 - math.exp(-3 * tau)) * (1 if i % 2 else -1) * 0.8
+            if yy >= GY - 16:
+                yy = GY - 16 - 14 * abs(math.sin((tau - math.sqrt(2 * (GY - 16 - y0) / 1800)) * 7)) * math.exp(-(tau - 0.3) * 2.5) if tau > math.sqrt(2 * (GY - 16 - y0) / 1800) else yy
+            cv.circle((min(max(xx, 40), 520), yy), 16, 4, "w", 230)
+        else:
+            cv.circle((bx, by), 16, 4, "w")
+    # right
+    sc_r = 150 * min(u, 6.3)
+    tick_ground(cv, 580, 1040, sc_r)
+    px = 1090 - 110 * max(0.0, u - 2.5)
+    px = max(px, 930)
+    cv.rect(px - 60, GY - 60, px + 60, GY, 4, "w", 200)
+    done = u > 6.6
+    shr = GY - 108 * SC2 - 72 * SC2
+    if u < 6.4:
+        Jr = walker(740, u, sc=SC2, f=1.4)
+        for k in ("hL", "hR"):
+            Jr[k] = (Jr["sh"][0] + 56, Jr["sh"][1] + 70)
+        draw_fig(cv, Jr)
+        bc = (Jr["sh"][0] + 78, Jr["sh"][1] + 60)
+        cv.rect(bc[0] - 30, bc[1] - 28, bc[0] + 30, bc[1] + 28, 4, "g")
+    else:
+        b = smooth((u - 6.6) / 0.5)
+        Jr = walker(740, 0, sc=SC2, f=0)
+        Jr = stand(740, u, sc=SC2, hands=[(740 - 50, shr - 90 * b + 100 * (1 - b)), (740 + 50, shr - 90 * b + 100 * (1 - b))])
+        draw_fig(cv, Jr)
+        cv.rect(px - 30, GY - 90, px + 30, GY - 60, 4, "g")
+        if u > 6.5:
+            star(cv, (px, GY - 130), 14, u * 3)
+    return dict(lc=f"IN THE AIR  {inair}", rc=f"DELIVERED  {1 if u > 6.5 else 0}")
+
+def s03B_3(cv, u):
+    # LEFT: drowned in noise.  RIGHT: calm inside a gold dome; the noise dies at the edge, one clear signal rises.
+    words = ["LOL", "?!", "BUY NOW", "OMG", "WATCH", "NEWS", "!!!", "CLICK"]
+    hy = GY - 300
+    N = 16
+    # left
+    cx = 270
+    for i in range(N):
+        a = i * 2 * math.pi / N + 0.3
+        R0, R1 = 300, 95
+        pts = []
+        for k in range(15):
+            f = k / 14
+            r = R0 + (R1 - R0) * f
+            off = 16 * math.sin(u * 6 + i + k * 1.7) * (1 - f * 0.3)
+            pts.append((cx + (r) * math.cos(a) - off * math.sin(a), hy + r * math.sin(a) * 0.9 + off * math.cos(a)))
+        pts = [(min(max(x, 30), 530), y) for x, y in pts]
+        cv.line(pts, 3, "d", 190)
+    for i, w_ in enumerate(words):
+        a = (u * 0.35 + i / len(words)) % 1
+        ang = i * 0.8 + 0.5
+        r = 280 - 190 * a
+        cv.texts.append((w_, min(max(cx + r * math.cos(ang), 60), 480), hy + r * math.sin(ang) * 0.9, 26, DIM, 1 - 0.3 * a, 1))
+    shy = GY - 108 * SC2 - 72 * SC2
+    shake = 3 * math.sin(u * 40)
+    Jl = stand(cx + shake, u, sc=SC2, hands=[(cx - 30 + shake, shy - 90), (cx + 38 + shake, shy - 90)], lean=-6, sag=6)
+    draw_fig(cv, Jl, eyes="x")
+    # right
+    cx2 = 810
+    pts = [(cx2 + 235 * math.cos(math.pi + i * math.pi / 40), hy + 150 + 235 * math.sin(math.pi + i * math.pi / 40)) for i in range(41)]
+    cv.line(pts, 4, "g", 160)
+    for i in range(N):
+        a = i * 2 * math.pi / N + 0.3
+        pts = []
+        for k in range(8):
+            f = k / 7
+            r = 270 - 35 * f
+            off = 16 * math.sin(u * 6 + i + k * 1.7) * (1 - f)
+            pts.append((cx2 + r * math.cos(a) - off * math.sin(a), hy + 150 + r * math.sin(a) * 0.9 + off * math.cos(a)))
+        pts = [(min(max(x, 575), 1050), y) for x, y in pts]
+        if math.sin(a) < 0.35:
+            cv.line(pts, 3, "d", 120)
+    Jr = stand(cx2, u, sc=SC2)
+    draw_fig(cv, Jr, eyes="dot")
+    top = (Jr["head"][0], Jr["head"][1] - 34)
+    sig = smooth((u - 1.0) / 1.5)
+    sy = 700
+    cv.line([top, (top[0], top[1] + (sy + 60 - top[1]) * sig)], 4, "g", 255)
+    if sig > 0.99:
+        star(cv, (cx2, sy), 26 + 4 * math.sin(u * 3), u * 1.2)
+        star(cv, (cx2, sy), 18, -u * 1.2)
+    noise = int(100 - 3 * min(u, 8)) if False else min(99, 40 + int(u * 8))
+    return dict(lc=f"NOISE  {noise}%", rc=f"SIGNAL  {int(100 * sig)}%")
+
+SCENES.update({("03B", 0): s03B_1, ("03B", 1): s03B_2, ("03B", 2): s03B_3})
 
 # ------------------------------------------------------------------ frame composition
 def make_bg():
