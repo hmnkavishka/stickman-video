@@ -17,3 +17,5 @@ Plan: `content/stories_plan.json` (+ `stories_plan.md`), style: `content/stories
 When the user says "make stories" (or "make 2 videos"): take the next two entries with status "todo", research a little (WebSearch), write the 3 story scenes for each id in `stories.py` (engine exists; add `s<ID>_1..3` functions and register them in `SCENES`), run `python3 stories.py --id ID [--full]`, render each to `out/stories-ID.mp4` + `out/stories-ID-preview.jpg` + `out/stories-ID-upload.md`, mark done, commit, push. Series A (X vs Y vs Z) continues with "make video".
 
 Rule: never put a brand/footer text (e.g. "Daily Mindset") at the bottom of any video.
+
+Style: `python3 stories.py --id ID` now defaults to `--style old` (original thin navy line art, the look the user wants for new videos). `--style new` = dark store-style look used for the re-renders of 01A, 01B, 02A, 03A.

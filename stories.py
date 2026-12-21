@@ -10,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ap = argparse.ArgumentParser()
 ap.add_argument("--id", required=True)
 ap.add_argument("--full", action="store_true")
+ap.add_argument("--style", choices=["old", "new"], default="old", help="old = thin navy line art, new = dark store look")
 args = ap.parse_args()
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLAN = {v["id"]: v for v in json.load(open(os.path.join(HERE, "content", "stories_plan.json")))}
@@ -36,8 +37,8 @@ WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
 BACKC, DARKC = (150, 150, 152), (22, 22, 24)
 PROPC, REDC = (64, 64, 69), (214, 46, 52)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
-PUNCH_Y = {"02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
+GYS = {"04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
+PUNCH_Y = {"04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -1414,6 +1415,56 @@ def s03B_3(cv, u):
 
 SCENES.update({("03B", 0): s03B_1, ("03B", 1): s03B_2, ("03B", 2): s03B_3})
 
+# ---- old (thin line art, navy) look, kept for --style old
+def draw_fig_old(cv, J, layer="w", val=255, face=1, headr=25, eyes="dot", hscale=1.0):
+    for a, b in (("hip", "sh"), ("hip", "kL"), ("kL", "fL"), ("hip", "kR"), ("kR", "fR"),
+                 ("sh", "eL"), ("eL", "hL"), ("sh", "eR"), ("eR", "hR")):
+        cv.line([J[a], J[b]], 5, layer, val)
+    hx, hy = J["head"]
+    dx, dy = J["sh"][0] - hx, J["sh"][1] - hy
+    n = math.hypot(dx, dy) or 1
+    cv.line([(hx + dx / n * headr, hy + dy / n * headr), J["sh"]], 5, layer, val)
+    cv.circle((hx, hy), headr, 5, layer, val)
+    if eyes == "x":
+        ex, ey = hx + face * 9, hy - 3
+        cv.line([(ex - 4, ey - 4), (ex + 4, ey + 4)], 3, layer, val)
+        cv.line([(ex - 4, ey + 4), (ex + 4, ey - 4)], 3, layer, val)
+    else:
+        cv.circle((hx + face * 9, hy - 3), 2.6, layer=layer, val=val, fill=True)
+
+def make_bg_old():
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    xd, yd = xx / S, yy / S
+    t = yd / DH
+    top, bot = np.array((14, 22, 40), np.float32), np.array((6, 9, 18), np.float32)
+    bg = top[None, None, :] * (1 - t[..., None]) + bot[None, None, :] * t[..., None]
+    vr = np.sqrt(((xd - 540) / 540) ** 2 + ((yd - 900) / 1000) ** 2)
+    return bg * np.clip(1.05 - 0.45 * vr ** 2, 0.35, 1.0)[..., None]
+
+def compose_old(cv, fade):
+    arr = BG.copy()
+    m = {k: np.asarray(v.resize((W, H), Image.BOX), np.float32) / 255 * fade for k, v in cv.L.items()}
+    gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(7 * S)), np.float32) / 255 * fade
+    gl_g = np.asarray(cv.L["g"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
+    arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.28
+    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.55
+    arr = arr * (1 - m["w"][..., None] * 0.9) + m["w"][..., None] * np.array(WHITE, np.float32)
+    arr = arr * (1 - m["d"][..., None] * 0.9) + m["d"][..., None] * np.array(DIM, np.float32)
+    arr = arr * (1 - m["g"][..., None] * 0.95) + m["g"][..., None] * np.array(GOLD, np.float32)
+    img = Image.fromarray(np.uint8(np.clip(arr, 0, 255)))
+    d = ImageDraw.Draw(img)
+    for txt, x, y, size, col, alpha, spacing in cv.texts:
+        a = alpha * fade
+        if a < 0.02:
+            continue
+        b = BG[min(H - 1, int(y * S)), min(W - 1, int(x * S))]
+        c = tuple(int(b[k] + (col[k] - b[k]) * a) for k in range(3))
+        while size > 20 and sum(F(size).getlength(ch) for ch in txt) + spacing * S * len(txt) > 960 * S:
+            size -= 2
+        spaced(d, txt, x, y, F(size), c, spacing)
+    return img
+
+
 # ------------------------------------------------------------------ frame composition
 GY0 = GYS.get(VID["id"][:3], 1250)
 LAMPS = [(135, 520), (540, 470), (945, 520)]
@@ -1521,6 +1572,177 @@ def close_frame(u):
     cv.line([(480, y0 + len(lines) * 120 - 20), (600, y0 + len(lines) * 120 - 20)], 3, "g", 200)
     brand(cv, 1)
     return compose(cv, fade)
+
+
+# ------------------------------------------------------------------ the stories of 04A
+NOGROUND |= {("04A", 2)}
+
+def tower(cv, x0, by, layer="w"):
+    cv.line([(x0, GY), (x0, by)], 5, layer, 220)
+    cv.line([(x0 - 6, by), (x0 + 230, by)], 7, layer)
+    for k in range(5):
+        cv.line([(x0 - 12, GY - 70 - k * 80), (x0, GY - 70 - k * 80 + 0)], 3, layer, 150)
+    # pool
+    px = x0 + 262
+    cv.line([(px, GY - 70), (px, GY), (px + 170, GY), (px + 170, GY - 70)], 4, "d", 200)
+    cv.line([(px + 6 + 158 * i / 16, GY - 52 + 4 * math.sin(i * 1.6)) for i in range(17)], 3, "w", 150)
+
+def splash(cv, c, age, layer="w"):
+    if age < 0 or age > 0.9:
+        return
+    a = 1 - age / 0.9
+    for k in range(3):
+        r = 20 + 90 * age + 26 * k
+        ell(cv, (c[0], c[1] + 6), r, r * 0.22, 3, layer, 230 * a)
+    for i in range(7):
+        ang = -math.pi * (0.15 + 0.7 * i / 6)
+        d = 100 * age
+        cv.circle((c[0] + d * math.cos(ang), c[1] - 160 * age * math.sin(-ang) + 260 * age * age), 4, 3, layer, 255 * a, fill=True)
+
+def page(cv, c, ang, val=200):
+    pts = []
+    for dx, dy in ((-12, -16), (12, -16), (12, 16), (-12, 16), (-12, -16)):
+        pts.append((c[0] + dx * math.cos(ang) - dy * math.sin(ang), c[1] + dx * math.sin(ang) + dy * math.cos(ang)))
+    cv.line(pts, 3, "d", val)
+
+def s04A_1(cv, u):
+    # LEFT: stands on the high board "until ready", pages of the calendar blow away.  RIGHT: shaking, jumps anyway, again and again.
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    by = GY - 440
+    x0l, x0r = 70, 610
+    tower(cv, x0l, by)
+    tower(cv, x0r, by, "g")
+    xe = x0l + 200
+    tre = 5 * math.sin(u * 45)
+    Jl = shifted(stand(xe + tre * 0.3, u, sc=SC2, hands=[(xe - 10, GY - 300 + 20), (xe + 28, GY - 296 + 24)], lean=6, sag=10 + 4 * abs(math.sin(u * 20))), 0, -(GY - by))
+    draw_fig(cv, Jl)
+    for i in range(3):                                         # cobweb in the corner grows over the days
+        a = smooth((u - 3.0) / 3.0)
+        cv.line([(x0l, by + 20 * (i + 1)), (x0l + 26 * (i + 1), by)], 2, "d", 150 * a)
+    for k in range(16):
+        t0 = 0.5 + 0.5 * k
+        age = u - t0
+        if 0 < age < 2.2:
+            f = age / 2.2
+            page(cv, (560 - 560 * f, 760 + (k * 83) % 420 + 30 * math.sin(age * 4 + k)), age * 4 + k, 200 * (1 - f * .4))
+    # right
+    per = 2.7
+    kk = int(max(0, u - 0.3) // per)
+    cyc = ((u - 0.3) % per) if u > 0.3 else 0.0
+    xe2 = x0r + 200
+    xw = x0r + 262 + 85
+    if u > 0.3:
+        fade_in = smooth(cyc / 0.35)
+        if cyc < 1.2:
+            trem = max(0.0, 6 - 1.4 * kk) * math.sin(u * 50)
+            crouch = 14 * smooth((cyc - 0.5) / 0.4) * (1 - smooth((cyc - 1.0) / 0.2))
+            J = shifted(stand(xe2 + trem * 0.3, u, sc=SC2, hands=[(xe2 - 10, GY - 300 + 20), (xe2 + 28, GY - 296 + 24)], lean=6, sag=10 + crouch), 0, -(GY - by))
+            draw_fig(cv, J, val=255 * fade_in)
+        elif cyc < 1.95:
+            f = (cyc - 1.2) / 0.75
+            x = xe2 + (xw - xe2) * f
+            y = by + (GY - 58 - by) * f * f - 190 * math.sin(math.pi * f) * (1 - f * 0.5)
+            J = tumble(jump_pose(x, y, SC2), math.pi * 0.95 * smooth(f), 0)
+            draw_fig(cv, J)
+        splash(cv, (xw, GY - 54), cyc - 1.95, "g")
+    return dict(lc=f"DAY  {day}", rc=f"JUMPS  {kk + (1 if u > 0.3 and cyc > 1.2 else 0)}")
+
+def s04A_2(cv, u):
+    # a dark tunnel. LEFT: walks up, shakes, runs away.  RIGHT: shaking too, but walks all the way through to the light.
+    def tunnel(x0, layer="w"):
+        cv.line([(x0, GY), (x0, GY - 300), (x0 + 130, GY - 300), (x0 + 130, GY)], 4, "d", 220)
+        pts = [(x0 + 25 + 80 * i / 14, GY - 150 - 90 * math.sin(math.pi * i / 14)) for i in range(15)]
+        cv.line([(x0 + 25, GY)] + pts + [(x0 + 105, GY)], 4, layer)
+        for i in range(8):
+            cv.line([(x0 + 28 + i * 10, GY - 6), (x0 + 36 + i * 10, GY - 150 - 60 * math.sin(math.pi * i / 8))], 2, "d", 90)
+    tunnel(400)
+    blink = 1 - bump(u % 3.0, 2.8, 2.85, 2.9, 2.95)
+    for ex in (452, 478):
+        cv.circle((ex, GY - 130), 7, 3, "w", 255 * blink, fill=True)
+    if u < 2.6:
+        x = 40 + (330 - 40) * smooth((u - 0.4) / 2.2) if u > 0.4 else 40
+        draw_fig(cv, walker(x, u, sc=SC2, f=1.3 * (0.4 + 0.6 * (1 - smooth((u - 2.0) / 0.6)))))
+    elif u < 4.0:
+        sh = 4 * math.sin(u * 45)
+        shy = GY - 108 * SC2 - 72 * SC2
+        draw_fig(cv, stand(330 + sh, u, sc=SC2, hands=[(330 + sh - 40, shy + 40), (330 + sh + 40, shy + 40)], lean=-10, sag=8))
+    elif u < 5.4:
+        x = 330 - 240 * smooth((u - 4.0) / 1.3)
+        draw_fig(cv, walker(x, u, sc=SC2, f=3.0), face=-1)
+    else:
+        w = smooth((u - 5.4) / 0.6)
+        draw_fig(cv, blend(walker(90, u, sc=SC2, f=0.0), sit(90, GY, u, sc=SC2, slump=1.0), w), face=-1)
+    # right
+    tunnel(760, "g")
+    for r in range(5):                                         # the light waiting on the far side
+        cv.line([(895, GY - 150 + (r - 2) * 36), (990 + 30 * r % 40, GY - 150 + (r - 2) * 60)], 3, "g", 120)
+    x = 580 + (950 - 580) * smooth((u - 0.4) / 6.0) if u > 0.4 else 580
+    inside = 770 < x < 880
+    shy = GY - 108 * SC2 - 72 * SC2
+    if u < 6.6:
+        J = walker(x + 3 * math.sin(u * 40) * (1 - smooth((u - 1.0) / 1.5)), u, sc=SC2, f=1.1)
+    else:
+        b = smooth((u - 6.6) / 0.5)
+        J = stand(x, u, sc=SC2, hands=[(x - 50 - 8 * b, shy + 100 - 190 * b), (x + 50 + 8 * b, shy + 100 - 190 * b)])
+    draw_fig(cv, J, val=90 if inside else 255)
+    n = int(max(0, x - 760) / 8)
+    return dict(lc="STEPS IN  0", rc=f"STEPS IN  {max(0, min(n, 28))}")
+
+def s04A_3(cv, u):
+    # LEFT: "what if it fails?" and the ground gives way.  RIGHT: "what if it works?" and stairs rise under every step.
+    hw = 18 + 100 * smooth((u - 0.5) / 6.5)
+    cv.line([(40, GY), (270 - hw, GY)], 3, "d", 120)
+    cv.line([(270 + hw, GY), (520, GY)], 3, "d", 120)
+    cv.line([(270 - hw, GY), (270 - hw + 6, GY + 380)], 3, "d", 150)
+    cv.line([(270 + hw, GY), (270 + hw - 6, GY + 380)], 3, "d", 150)
+    dy = 300 * smooth((u - 0.8) / 6.5)
+    shy = GY - 108 * SC2 - 72 * SC2
+    fl = 14 * math.sin(u * 7)
+    Jl = shifted(stand(270, u, sc=SC2, hands=[(270 - 46, shy - 40 - fl), (270 + 50, shy - 40 + fl)], lean=-4, sag=0), 0, dy)
+    draw_fig(cv, Jl)
+    hy = Jl["head"][1] - 150
+    bubble(cv, 270, max(hy, 560), 330, 74, 1.0, "w")
+    cv.texts.append(("WHAT IF IT FAILS?", 270, max(hy, 560) - 2, 24, WHITE, 1.0, 1))
+    for i in range(6):                                         # crumbs falling into the hole
+        a = (u * 0.9 + i / 6) % 1
+        cv.circle((270 + (i - 2.5) * hw * .35, GY + 20 + 300 * a), 4, 3, "d", 200 * (1 - a), fill=True)
+    # right: stairs
+    n = 10
+    for i in range(n):
+        t0 = 0.5 + 0.6 * i
+        a = smooth((u - t0) / 0.35)
+        if a <= 0:
+            continue
+        x = 690 + 32 * i
+        h = 30 * (i + 1)
+        cv.rect(x, GY - h * a, x + 32, GY, 4, "g", 255)
+    p = min(float(n - 1), max(0.0, (u - 0.9) / 0.62))
+    ip, fr = int(p), p - int(p)
+    hg = 30 * (1 + ip + smooth(fr * 1.4))
+    xf = 680 + 32 * p
+    if u < 6.8:
+        Jr = walker(xf, u, sc=SC2, f=1.5, y=GY - hg)
+    else:
+        b = smooth((u - 6.8) / 0.5)
+        Jr = shifted(stand(xf, u, sc=SC2, hands=[(xf - 50, shy + 100 - 190 * b), (xf + 50, shy + 100 - 190 * b)]), 0, -hg)
+    draw_fig(cv, Jr)
+    if u > 6.4:
+        top = (690 + 32 * (n - 1) + 16, GY - 30 * n)
+        a = smooth((u - 6.4) / 0.4)
+        cv.line([(top[0] + 14, top[1]), (top[0] + 14, top[1] - 90 * a)], 4, "g")
+        cv.line([(top[0] + 14, top[1] - 90 * a), (top[0] + 64, top[1] - 74 * a), (top[0] + 14, top[1] - 56 * a)], 4, "g")
+    by2 = max(Jr["head"][1] - 150, 560)
+    bubble(cv, 820, by2, 330, 74, 1.0, "g")
+    cv.texts.append(("WHAT IF IT WORKS?", 820, by2 - 2, 24, GOLD, 1.0, 1))
+    return dict(lc=f"DEPTH  {int(dy / 10)} M", rc=f"HEIGHT  {int(hg / 3)} M")
+
+SCENES.update({("04A", 0): s04A_1, ("04A", 1): s04A_2, ("04A", 2): s04A_3})
+
+# ---- choose the look
+if args.style == "old":
+    draw_fig = draw_fig_old
+    compose = compose_old
+    BG = make_bg_old()
 
 # ------------------------------------------------------------------ render
 os.makedirs("out", exist_ok=True)
