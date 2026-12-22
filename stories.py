@@ -37,8 +37,8 @@ WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
 BACKC, DARKC = (150, 150, 152), (22, 22, 24)
 PROPC, REDC = (64, 64, 69), (214, 46, 52)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"04B": 1420, "04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
-PUNCH_Y = {"04B": 1650, "04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
+GYS = {"05A": 1420, "04B": 1420, "04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
+PUNCH_Y = {"05A": 1650, "04B": 1650, "04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -2199,6 +2199,221 @@ def s04Bn_3(cv, u):
     return dict(lc=f"LAPS  {laps}", rc=f"MILES  {int(12 * u / 10)}")
 
 SCENES.update({("04B", 0): s04Bn_1, ("04B", 1): s04Bn_2, ("04B", 2): s04Bn_3})
+
+
+# ------------------------------------------------------------------ the stories of 05A
+NOGROUND |= set()
+
+def hurdle(cv, x, layer="w", val=255, h=90):
+    cv.line([(x - 26, GY), (x - 26, GY - h)], 5, layer, val)
+    cv.line([(x + 26, GY), (x + 26, GY - h)], 5, layer, val)
+    cv.line([(x - 30, GY - h), (x + 30, GY - h)], 8, layer, val)
+
+def tally(cv, n, x0, y0, layer="g", gx=62, gy=62, per_row=5):
+    for g in range(min(10, (n + 4) // 5)):
+        cnt = min(5, n - g * 5)
+        gxp, gyp = x0 + (g % per_row) * gx, y0 + (g // per_row) * gy
+        for k in range(min(cnt, 4)):
+            cv.line([(gxp + k * 9, gyp), (gxp + k * 9, gyp + 38)], 3, layer, 240)
+        if cnt >= 5:
+            cv.line([(gxp - 5, gyp + 30), (gxp + 41, gyp + 6)], 3, layer, 240)
+
+def plaster(cv, p, layer="g"):
+    cv.line([(p[0] - 9, p[1] - 9), (p[0] + 9, p[1] + 9)], 4, layer)
+    cv.line([(p[0] - 9, p[1] + 9), (p[0] + 9, p[1] - 9)], 4, layer)
+
+def s05A_1(cv, u):
+    # both trip over the same low hurdle.  LEFT: stays down.  RIGHT: gets up every time, collects scars, finally clears it.
+    shy = GY - 108 * SC2 - 72 * SC2
+    hurdle(cv, 450)
+    hurdle(cv, 950, "g")
+    # left
+    if u < 1.7:
+        draw_fig(cv, walker(120 + 290 * smooth((u - 0.4) / 1.3), u, sc=SC2, f=2.5) if u > 0.4 else stand(120, u, sc=SC2))
+    else:
+        w = smooth((u - 1.7) / 0.35)
+        Jf = flat(470, u)
+        draw_fig(cv, blend(walker(410, u, sc=SC2, f=2.5), Jf, w), eyes="x" if u > 2.2 else "dot")
+        if u < 2.3:
+            burst(cv, (470, GY - 20), u - 1.8, "w", 8, 16, 70)
+    for k in range(14):
+        t0 = 2.6 + 0.4 * k
+        age = u - t0
+        if 0 < age < 2.0:
+            f = age / 2.0
+            page(cv, (560 - 560 * f, 700 + (k * 97) % 420 + 24 * math.sin(age * 5 + k)), age * 5 + k, 190 * (1 - f * .3))
+    tally(cv, 1, 150, 640, "d")
+    # right: failing cycles then success
+    S_ = [0.4, 2.4, 3.9, 5.1, 6.1]
+    D_ = [2.0, 1.5, 1.2, 1.0, 0.9]
+    done = 0
+    J = stand(800, u, sc=SC2)
+    for k in range(5):
+        c = (u - S_[k]) / D_[k]
+        if c >= 1.0:
+            done += 1
+        elif c >= 0.0:
+            if c < 0.45:
+                J = walker(800 + 90 * smooth(c / 0.45), u, sc=SC2, f=2.4)
+            elif c < 0.7:
+                w = smooth((c - 0.45) / 0.1)
+                J = blend(walker(890, u, sc=SC2, f=2.4), flat(910, u), w)
+                if c < 0.62:
+                    burst(cv, (910, GY - 20), (c - 0.5) * D_[k], "g", 8, 16, 60)
+            elif c < 0.82:
+                w = smooth((c - 0.7) / 0.12)
+                J = blend(flat(910, u), stand(900, u, sc=SC2), w)
+            else:
+                J = walker(900 - 100 * smooth((c - 0.82) / 0.18), u, sc=SC2, f=1.6)
+    t = u - 7.0
+    if t >= 0:
+        if t < 0.7:
+            J = walker(800 + 90 * smooth(t / 0.7), u, sc=SC2, f=2.6)
+        elif t < 1.5:
+            f = (t - 0.7) / 0.8
+            J = jump_pose(890 + 80 * f, GY - 190 * math.sin(math.pi * f), SC2)
+        else:
+            b = smooth((t - 1.5) / 0.5)
+            J = stand(970, u, sc=SC2, hands=[(970 - 50, shy + 100 - 190 * b), (970 + 50, shy + 100 - 190 * b)])
+        done = 5
+    draw_fig(cv, J)
+    for k, jn in enumerate(("kR", "eL", "sh", "kL", "hR")[:done]):
+        plaster(cv, J[jn])
+    nfall = int(kf([(0, 0), (0.4, 0), (7.0, 45), (8.4, 50), (10, 50)], u)) if "kf" in globals() else 0
+    tally(cv, nfall, 650, 600)
+    return dict(lc="FALLS  1", rc=f"FALLS  {nfall}")
+
+def s05A_2(cv, u):
+    # LEFT: kicks a wall that does not care.  RIGHT: studies the crack, which hides a door.
+    def wall(x0, layer="w", val=230):
+        cv.rect(x0, GY - 420, x0 + 120, GY, 4, layer, val)
+        for r in range(1, 11):
+            cv.line([(x0, GY - 42 * r), (x0 + 120, GY - 42 * r)], 2, "d", 130)
+        for r in range(10):
+            for c in (40, 80):
+                off = 0 if r % 2 else 20
+                cv.line([(x0 + c - off, GY - 42 * (r + 1)), (x0 + c - off, GY - 42 * r)], 2, "d", 110)
+    crack = lambda x0: [(x0 + 60, GY - 330), (x0 + 48, GY - 280), (x0 + 70, GY - 235), (x0 + 52, GY - 190), (x0 + 66, GY - 150), (x0 + 58, GY - 110)]
+    shy = GY - 108 * SC2 - 72 * SC2
+    wall(400)
+    cv.line(crack(400), 4, "w")
+    # left kicker
+    per = 1.4
+    cyc = ((u - 0.5) % per) / per if u > 0.5 else 0.0
+    kick = bump(cyc, 0.15, 0.3, 0.4, 0.6) if u > 0.5 else 0.0
+    kicks = int(max(0.0, u - 0.5) / per)
+    x = 215
+    hop = 14 * bump(cyc, 0.45, 0.55, 0.62, 0.85) if u > 0.5 else 0
+    hip = (x - 16 * kick, GY - 108 * SC2 - hop)
+    sh = (hip[0] - 14 * kick, hip[1] - 72 * SC2)
+    head = (sh[0] - 6 * kick, sh[1] - 34 * SC2)
+    feet = [(x - 24 - 10 * kick, GY - hop), (x + 10 + (384 - x - 10) * kick, GY - 20 - 90 * kick - hop)]
+    hands = [(sh[0] - 70, sh[1] - 40 + 20 * kick), (sh[0] + 54, sh[1] - 60)]
+    J = rig(hip, sh, head, feet, hands, kpref=((1, 0), (1, 0)), epref=((-1, .4), (-1, .4)), sc=SC2)
+    draw_fig(cv, J)
+    if kick > 0.9:
+        burst(cv, (404, GY - 110), 0.0 + (cyc - 0.28) * 2, "w", 8, 14, 60)
+    if cyc > 0.4 and cyc < 0.85 and u > 0.5:
+        cv.texts.append(("OUCH!", 250, GY - 460 - 20 * (cyc - 0.4), 28, DIM, 1 - (cyc - 0.4) / 0.45, 2))
+    # right: studies the crack
+    wall(900, "w", 230)
+    cr = crack(900)
+    glow = smooth((u - 3.6) / 1.2)
+    cv.line(cr, 4, "g" if glow > 0.5 else "w")
+    look = smooth((u - 0.6) / 0.8)
+    hand = (790 + 20 * look, shy + 60 - 40 * look)
+    fig = stand(735, u, sc=SC2, hands=[(735 - 20, shy + 100), hand], lean=14 * look)
+    if u > 6.2:
+        b = smooth((u - 6.2) / 0.5)
+        fig = stand(735 + 90 * smooth((u - 6.4) / 1.8), u, sc=SC2, hands=[(735 - 50, shy + 100 - 190 * b), (735 + 50, shy + 100 - 190 * b)])
+    draw_fig(cv, fig)
+    if u < 6.2:
+        lens = (hand[0] + 70, hand[1] - 40)
+        cv.line([hand, (lens[0] - 40, lens[1] + 28)], 4, "w")
+        cv.circle(lens, 44, 4, "w")
+        # big inset: the magnified crack
+        ic = (800, 760)
+        cv.circle(ic, 150, 4, "w", 200)
+        zoom = [(ic[0] + (px - 960) * 3.2, ic[1] + (py - (GY - 220)) * 1.1) for px, py in cr]
+        cv.line([(ic[0] - 110, ic[1] - 108), (ic[0] - 60, ic[1] - 54), (ic[0] - 90, ic[1]), (ic[0] - 40, ic[1] + 56), (ic[0] - 80, ic[1] + 112)], 6, "g" if glow > 0.3 else "w")
+        for k in range(3):
+            cv.line([(lens[0] + 20 + 60 * k, lens[1] - 28 - 20 * k), (ic[0] - 140 + 10 * k, ic[1] + 100 - 30 * k)], 2, "d", 120)
+        if glow > 0.2:
+            star(cv, (ic[0] + 20, ic[1] - 20), 26 * glow, u * 2)
+    else:
+        g = smooth((u - 6.0) / 0.6)
+        cv.rect(920, GY - 250 * g, 980, GY, 5, "g", 255)
+        for k in range(7):
+            ang = -0.7 + k * 0.23
+            cv.line([(950, GY - 120), (950 - 280 * math.cos(ang), GY - 120 - 280 * math.sin(ang) * 0.8)], 3, "g", 130 * g)
+    clues = min(5, int(max(0.0, u - 1.0) / 1.1))
+    return dict(lc=f"KICKS  {kicks}", rc=f"CLUES  {clues}")
+
+def s05A_3(cv, u):
+    # a hoop each.  LEFT: never plays (dust, cobweb).  RIGHT: misses seven times, then the big win.
+    def hoop(x, layer):
+        cv.line([(x + 30, GY), (x + 30, GY - 420)], 5, layer, 220)
+        cv.rect(x - 4, GY - 520, x + 30, GY - 400, 4, layer, 230)
+        ell(cv, (x - 38, GY - 400), 42, 10, 4, layer)
+        for k in range(5):
+            cv.line([(x - 78 + 20 * k, GY - 398), (x - 62 + 12 * k, GY - 340)], 2, layer, 150)
+    hoop(450, "w")
+    hoop(990, "g")
+    shy = GY - 108 * SC2 - 72 * SC2
+    # left: turns away, arms crossed, the ball gathers dust
+    draw_fig(cv, stand(180, u, sc=SC2, hands=[(180 + 40, shy + 52), (180 - 40, shy + 52)], lean=-12), face=-1)
+    cv.circle((300, GY - 24), 24, 4, "w", 220)
+    cv.line([(276, GY - 24), (324, GY - 24)], 2, "d", 150)
+    for i in range(10):
+        a = smooth((u - 1.0 - 0.6 * i) / 0.6)
+        cv.circle((270 + (i * 17) % 60, GY - 50 - (i * 11) % 24 - 6 * i), 3, 3, "d", 200 * a, fill=True)
+    web = smooth((u - 3.0) / 3.0)
+    for k in range(1, 5):
+        cv.line([(450 + 30, GY - 520), (450 + 30 - 22 * k, GY - 520 + 36 * k)], 2, "d", 170 * web)
+    cv.texts.append(("NOT TODAY", 180, 700 + 0, 24, DIM, smooth((u - 0.8) / 0.4) * 0.8, 3))
+    # right: shots
+    per = 0.95
+    k = int(max(0.0, u - 0.5) // per)
+    f = ((u - 0.5) % per) / per if u > 0.5 else 0.0
+    arm = bump(f, 0.0, 0.35, 0.5, 0.8)
+    xr = 700
+    Jr = stand(xr, u, sc=SC2, hands=[(xr + 50 + 20 * arm, shy - 20 - 70 * arm), (xr + 40 + 20 * arm, shy - 10 - 60 * arm)], lean=6)
+    draw_fig(cv, Jr)
+    losses = min(7, k + (1 if f > 0.6 else 0)) if u > 0.5 else 0
+    shots = min(k, 7) if u < 0.5 + 8 * per else 8
+    win_t = 0.5 + 7 * per
+    if u > 0.5:
+        sidx = min(k, 7)
+        if u < win_t + per:
+            start = (xr + 90, shy - 60)
+            made = sidx == 7
+            off = [(-150, 0), (110, -30), (-80, 60), (90, 70), (-120, -50), (60, 90), (-60, -70)][sidx % 7]
+            target = (952 + (0 if made else off[0] * 0.35), GY - 395 + (0 if made else off[1] * 0.2))
+            if f < 0.75:
+                a = f / 0.75
+                bx = start[0] + (target[0] - start[0]) * a
+                by = start[1] + (target[1] - start[1]) * a - 360 * math.sin(math.pi * a)
+                cv.circle((bx, by), 18, 4, "g", 255)
+            elif not made:
+                a = (f - 0.75) / 0.25
+                cv.circle((target[0] + 30 * a, min(target[1] + 700 * a * a, GY - 18)), 18, 4, "g", 255 * (1 - a))
+            else:
+                a = (f - 0.75) / 0.25
+                cv.circle((target[0], target[1] + 200 * a), 18, 4, "g", 255)
+    win = smooth((u - (win_t + 0.75 * per)) / 0.4)
+    if win > 0:
+        for i in range(24):                                       # confetti
+            ang = i * 0.55
+            d_ = 50 + 340 * win
+            cv.line([(952 + d_ * math.cos(ang), GY - 400 + d_ * math.sin(ang) * 0.8), (952 + (d_ + 18) * math.cos(ang), GY - 400 + (d_ + 18) * math.sin(ang) * 0.8)], 4, "g", 255 * (1 - win * 0.6))
+        tg = smooth((u - (win_t + per)) / 0.8)
+        cx, cy = 800, GY - 620 + 90 * (1 - tg)
+        cv.poly([(cx - 46, cy - 60), (cx + 46, cy - 60), (cx + 34, cy + 10), (cx - 34, cy + 10)], "g", 255 * tg)
+        cv.line([(cx, cy + 10), (cx, cy + 50)], 6, "g", 255 * tg)
+        cv.line([(cx - 40, cy + 54), (cx + 40, cy + 54)], 8, "g", 255 * tg)
+    return dict(lc="GAMES  0", rc=f"LOSSES  {losses}" if win < 0.5 else "BIG WIN  +100")
+
+SCENES.update({("05A", 0): s05A_1, ("05A", 1): s05A_2, ("05A", 2): s05A_3})
 
 # ---- choose the look
 if args.style == "old":

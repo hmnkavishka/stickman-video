@@ -10,7 +10,7 @@
 | 3 | 03B | Ten Goals vs One Goal - Cut the noise #shorts | Ten Goals vs One Goal / Multitask vs Single-Task / Noise vs Signal | CUT THE NOISE. | done |
 | 4 | 04A | Waits Until Ready vs Starts Scared - Fear is a door, not a wall #shorts | Waits Until Ready vs Starts Scared / Fear Won vs Fear Felt / What If It Fails vs What If It Works | FEAR IS A DOOR, NOT A WALL. | done |
 | 4 | 04B | Same Day 1 - Start small. Finish one. Face forward #shorts | Waiting vs Planting / Collecting vs Finishing / Rushing vs Walking | START SMALL. FINISH ONE. FACE FORWARD. | done |
-| 5 | 05A | Fell Once vs Fell Fifty - Failure is tuition #shorts | Fell Once vs Fell Fifty / Blames vs Learns / Avoids Losing vs Risks Losing | FAILURE IS TUITION. | todo |
+| 5 | 05A | Fell Once vs Fell Fifty - Failure is tuition #shorts | Fell Once vs Fell Fifty / Blames vs Learns / Avoids Losing vs Risks Losing | FAILURE IS TUITION. | done |
 | 5 | 05B | First Try vs Ten Thousandth - Every master was a beginner #shorts | First Try vs Ten Thousandth / Embarrassed vs Curious / Crash vs Rebuild | EVERY MASTER WAS A BEGINNER. | todo |
 | 6 | 06A | Couch vs Gym Floor - Growth lives outside comfort #shorts | Couch vs Gym Floor / Same Path vs New Path / Warm Bed vs Cold Morning | GROWTH LIVES OUTSIDE COMFORT. | todo |
 | 6 | 06B | Skips Hard Thing vs Does Hard Thing - Easy now. Hard later #shorts | Skips Hard Thing vs Does Hard Thing / Soft Hands vs Calloused Hands / Shortcut vs Long Way | EASY NOW. HARD LATER. | todo |
