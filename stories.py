@@ -1447,11 +1447,11 @@ def compose_old(cv, fade):
     gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(7 * S)), np.float32) / 255 * fade
     gl_g = np.asarray(cv.L["g"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.28
-    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.55
+    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.55 * GLOWK
     arr = arr * (1 - m["w"][..., None] * 0.9) + m["w"][..., None] * np.array(WHITE, np.float32)
     arr = arr * (1 - m["d"][..., None] * 0.9) + m["d"][..., None] * np.array(DIM, np.float32)
     arr = arr * (1 - m["g"][..., None] * 0.95) + m["g"][..., None] * np.array(GOLD, np.float32)
-    img = Image.fromarray(np.uint8(np.clip(arr, 0, 255)))
+    img = zoom_img(Image.fromarray(np.uint8(np.clip(arr, 0, 255))), ZOOM)
     d = ImageDraw.Draw(img)
     for txt, x, y, size, col, alpha, spacing in cv.texts:
         a = alpha * fade
@@ -1523,11 +1523,11 @@ def compose(cv, fade):
     gl_w = np.asarray(cv.L["w"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     gl_g = np.asarray(cv.L["g"].resize((W, H), Image.BOX).filter(ImageFilter.GaussianBlur(9 * S)), np.float32) / 255 * fade
     arr += gl_w[..., None] * np.array(WHITE, np.float32) * 0.10
-    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.45
+    arr += gl_g[..., None] * np.array(GOLD, np.float32) * 0.45 * GLOWK
     for k, col in (("p", PROPC), ("b", BACKC), ("w", WHITE), ("d", DIM), ("g", GOLD), ("r", REDC), ("k", DARKC)):
         a_ = m[k][..., None] * (0.95 if k != "k" else 1.0)
         arr = arr * (1 - a_) + a_ * np.array(col, np.float32)
-    img = Image.fromarray(np.uint8(np.clip(arr, 0, 255)))
+    img = zoom_img(Image.fromarray(np.uint8(np.clip(arr, 0, 255))), ZOOM)
     d = ImageDraw.Draw(img)
     for txt, x, y, size, col, alpha, spacing in cv.texts:
         a = alpha * fade
@@ -1543,6 +1543,36 @@ def compose(cv, fade):
 def brand(cv, alpha):
     pass   # no footer / brand text on any video
 
+# ---- retention helpers: slow push-in zoom, rising gold light, hook / round chips, wipe, pop-in text
+ZOOM, GLOWK = 1.0, 1.0
+
+def zoom_img(img, z):
+    if z <= 1.002:
+        return img
+    fx, fy = W / 2, H * 0.62
+    cw, ch = W / z, H / z
+    left, top = fx * (1 - 1 / z), fy * (1 - 1 / z)
+    return img.resize((W, H), Image.BICUBIC, box=(left, top, left + cw, top + ch))
+
+def pop(g):
+    """ease-out with a little overshoot, 0..1"""
+    g = min(max(g, 0.0), 1.0)
+    return 0.86 + 0.14 * smooth(g) + 0.07 * math.sin(math.pi * g)
+
+def wipe(cv, u):
+    """gold sweep that bridges one story into the next"""
+    a = (u - (STORY_T - 0.5)) / 0.5
+    if a <= 0 or a >= 1:
+        return
+    x = DW * (-0.05 + 1.1 * smooth(a))
+    cv.line([(x, 360), (x, 1700)], 8, "g", 255)
+    for k in range(1, 6):
+        cv.line([(x - 22 * k, 360 + 30 * k), (x - 22 * k, 1700 - 30 * k)], 4, "g", 255 - 48 * k)
+
+def progress_dots(cv, si):
+    for i in range(3):
+        cv.circle((540 + (i - 1) * 34, 78), 7, 3, "g" if i == si else "d", 255 if i == si else 160, fill=(i <= si))
+
 def story_frame(si, u):
     st = VID["stories"][si]
     cv = Cv()
@@ -1551,6 +1581,9 @@ def story_frame(si, u):
     if (VID["id"][:3], si) not in NOGROUND:
         ground(cv)
     info = SCENES[(VID["id"][:3], si)](cv, u)
+    global ZOOM, GLOWK
+    ZOOM = 1.0 + 0.06 * (u / STORY_T)               # slow push-in so no segment ever sits still
+    GLOWK = 1.0 + 0.9 * smooth(u / STORY_T)           # the winner's gold light keeps rising
     fade = smooth(u / 0.5) * smooth((STORY_T - u) / 0.4)
     gold = smooth((u - 7.9) / 0.5)          # punchline moment
     lab = lambda txt, x, g: cv.text(txt.upper(), x, 140, 40, tuple(int(a + (b - a) * g) for a, b in zip(WHITE, GOLD)), 1, 4)
@@ -1558,12 +1591,23 @@ def story_frame(si, u):
     lab(st["right"], RX, gold)
     cv.text(info["lc"], LX, 205, 30, DIM, 1, 3)
     cv.text(info["rc"], RX, 205, 30, tuple(int(a + (b - a) * gold) for a, b in zip(DIM, GOLD)), 1, 3)
-    cv.text(st["punchline"], 540, PUNCH_Y.get(VID["id"][:3], 1560), 58, GOLD, gold, 5)
+    cv.text(st["punchline"], 540, PUNCH_Y.get(VID["id"][:3], 1560), int(58 * pop((u - 7.9) / 0.6)), GOLD, gold, 5)
+    # hook (video start) / round chip (re-hook at the start of stories 2 and 3)
+    if si == 0 and u < 3.0:
+        hk = VID.get("hook", "WHO WINS?")
+        cv.text(hk, 540, 330, int(54 * pop(u / 0.6)), WHITE, smooth(u / 0.35) * (1 - smooth((u - 2.4) / 0.5)), 4)
+    elif si > 0 and u < 1.6:
+        chip = "ROUND 2" if si == 1 else "FINAL ROUND"
+        cv.text(chip, 540, 330, int(54 * pop(u / 0.5)), GOLD, smooth(u / 0.25) * (1 - smooth((u - 1.1) / 0.5)), 6)
+    progress_dots(cv, si)
+    wipe(cv, u) if si < 2 else None
     brand(cv, 1)
     return compose(cv, fade)
 
 def close_frame(u):
     cv = Cv()
+    global ZOOM, GLOWK
+    ZOOM, GLOWK = 1.0 + 0.04 * (u / CLOSE_T), 1.0
     fade = smooth(u / 0.8)
     lines = [s.strip() for s in VID["closing"].replace(". ", ".|").split("|")]
     y0 = 900 - 60 * (len(lines) - 1)

@@ -19,3 +19,5 @@ When the user says "make stories" (or "make 2 videos"): take the next two entrie
 Rule: never put a brand/footer text (e.g. "Daily Mindset") at the bottom of any video.
 
 Style: `python3 stories.py --id ID` now defaults to `--style old` (original thin navy line art, the look the user wants for new videos). `--style new` = dark store-style look used for the re-renders of 01A, 01B, 02A, 03A.
+
+Retention rules are built into `stories.py` and apply to every new stories video: hook question at 0:00 (plan field `hook`), gold wipe + ROUND 2 / FINAL ROUND chips + progress dots between stories, slow push-in zoom, rising gold light, pop-in punchline. Details in `content/stories_style.md`.

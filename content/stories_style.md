@@ -24,3 +24,9 @@ Reference: ~30 s vertical Short, 5 mini-stories + closing card, channel watermar
 - Originals only: do not reuse the reference's exact stories.
 
 **Creativity rule (added after feedback "too boring")**: each story must have a visual twist, not just two people standing still: speed lines + ghost trails, collapse with dust/sweat, scrolling milestone signs, sparks + snow + warmth rings, a falling/tumbling chain, a climb. Figures are drawn big (scale ~1.6), motion is dramatic, and something unexpected happens at the loser's moment.
+
+**Retention rules (from analysis feedback)**
+- Hook at 0:00-0:03: a big question line ("WHO WINS THE LONG RACE?") before/over the first action; field `hook` in the plan.
+- Re-hook between stories: gold sweep wipe at the end of a story, "ROUND 2" / "FINAL ROUND" chip at the start of the next, progress dots at the top.
+- Never let a scene sit still: slow push-in zoom (1.0 -> 1.06) in every story, the winner's gold light rising over time, punchline text pops in with a small overshoot.
+- Audio (when music/SFX is added later): whoosh on every wipe, a tick on each counter step, a soft hit on the punchline.
