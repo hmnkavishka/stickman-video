@@ -1,13 +1,13 @@
-# 04B upload pack
+# 04B upload pack ("SAME DAY 1")
 
-**Video:** out/stories-04B.mp4 (35 s, hook + 3 stories + closing card, original thin-line style)
+**Video:** out/stories-04B.mp4 (35 s, loops back to Day 1)
 
-**Title:** Overthinks vs Tries | Action kills anxiety #shorts
+**Title:** Same Day 1 | Start small. Finish one. Face forward #shorts
 
 **Description:**
-Three tiny stories, one lesson: action kills anxiety.
-Overthinks or Tries? Which one are you? Comment below 👇
+Same day 1. Three rounds. Waiting vs Planting, Collecting vs Finishing, Rushing vs Walking.
+Which side are you on? Comment below 👇
 
-**Hashtags:** #shorts #mindset #motivation #discipline #stickman #selfimprovement #anxiety #action
+**Hashtags:** #shorts #mindset #motivation #discipline #stickman #selfimprovement #consistency #day1
 
-**Pinned comment:** Overthinks or Tries? 👇
+**Pinned comment:** Waiting, Collecting or Rushing... which one is your trap? 👇

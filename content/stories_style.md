@@ -30,3 +30,5 @@ Reference: ~30 s vertical Short, 5 mini-stories + closing card, channel watermar
 - Re-hook between stories: gold sweep wipe at the end of a story, "ROUND 2" / "FINAL ROUND" chip at the start of the next, progress dots at the top.
 - Never let a scene sit still: slow push-in zoom (1.0 -> 1.06) in every story, the winner's gold light rising over time, punchline text pops in with a small overshoot.
 - Audio (when music/SFX is added later): whoosh on every wipe, a tick on each counter step, a soft hit on the punchline.
+
+**Format B: one long race ("SAME DAY 1")**: the 3 rounds are one continuous race instead of 3 unrelated stories. The loser's mistake grows every round (bench -> idea boxes -> running in a circle into a pit), the winner's habit compounds (seed -> bridge -> hill + sun). Closing card has a loop twist: the tiny loser in the pit catches a gold seed, the underline becomes the ground line and "DAY 1." restarts the video. Used by 04B.

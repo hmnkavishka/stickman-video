@@ -55,9 +55,20 @@ class Cv:
         s.L = {k: Image.new("L", (W * SS, H * SS), 0) for k in ("w", "d", "g", "b", "k", "p", "r")}
         s.D = {k: ImageDraw.Draw(v) for k, v in s.L.items()}
         s.texts = []
+        s.tf = None            # (scale, cx, cy): pulls the whole drawn scene back, text is not affected
+
+    def T(s, x, y):
+        if not s.tf:
+            return x, y
+        k, cx, cy = s.tf
+        return cx + (x - cx) * k, cy + (y - cy) * k
+
+    def ts(s):
+        return s.tf[0] if s.tf else 1.0
 
     def line(s, pts, w=5, layer="w", val=255):
-        P = [(x * K, y * K) for x, y in pts]
+        w = w * s.ts()
+        P = [(s.T(x, y)[0] * K, s.T(x, y)[1] * K) for x, y in pts]
         d = s.D[layer]
         d.line(P, fill=int(val), width=max(1, int(round(w * K))), joint="curve")
         r = w * K / 2
@@ -65,11 +76,13 @@ class Cv:
             d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=int(val))
 
     def poly(s, pts, layer="p", val=255):
-        s.D[layer].polygon([(x * K, y * K) for x, y in pts], fill=int(val))
+        s.D[layer].polygon([(s.T(x, y)[0] * K, s.T(x, y)[1] * K) for x, y in pts], fill=int(val))
 
     def circle(s, c, r, w=5, layer="w", val=255, fill=False):
-        x, y = c[0] * K, c[1] * K
-        rr = r * K
+        x, y = s.T(c[0], c[1])
+        x, y = x * K, y * K
+        rr = r * K * s.ts()
+        w = w * s.ts()
         d = s.D[layer]
         if fill:
             d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=int(val))
@@ -1611,9 +1624,30 @@ def close_frame(u):
     fade = smooth(u / 0.8)
     lines = [s.strip() for s in VID["closing"].replace(". ", ".|").split("|")]
     y0 = 900 - 60 * (len(lines) - 1)
+    la = (1 - smooth((u - 3.2) / 0.6)) if VID.get("loop") else 1.0
     for i, ln in enumerate(lines):
-        cv.text(ln.upper(), 540, y0 + i * 120, 64, GOLD, 1, 4)
-    cv.line([(480, y0 + len(lines) * 120 - 20), (600, y0 + len(lines) * 120 - 20)], 3, "g", 200)
+        cv.text(ln.upper(), 540, y0 + i * 120, 64, GOLD, la, 4)
+    uy = y0 + len(lines) * 120 - 20
+    if VID.get("loop"):
+        global GY
+        GY = GYS.get(VID["id"][:3], 1250)
+        m = smooth((u - 3.4) / 0.8)
+        yl = uy + (GY - uy) * m
+        cv.line([(480 + (40 - 480) * m, yl), (600 + (1040 - 600) * m, yl)], 3, "g", 200)
+        if u > 4.0:                                            # the pit from round 3 is where the loop starts again
+            a = smooth((u - 4.0) / 0.4)
+            cv.line([(170, GY), (176, GY + 300)], 3, "d", 170 * a)
+            cv.line([(370, GY), (364, GY + 300)], 3, "d", 170 * a)
+            draw_fig(cv, sit(270, GY + 300, u, sc=0.8, slump=0.9), val=255 * a)
+        if u > 4.3:
+            f = smooth((u - 4.3) / 0.6)
+            sy = 320 + (GY + 236 - 320) * f
+            cv.circle((270, sy), 10, 4, "g", 255, fill=True)
+            for k in range(3):
+                cv.line([(270, sy - 26 - 18 * k), (270, sy - 40 - 18 * k)], 3, "g", 160 * (1 - f))
+        cv.text("DAY 1.", 540, 900, 84, GOLD, smooth((u - 4.6) / 0.3), 6)
+    else:
+        cv.line([(480, uy), (600, uy)], 3, "g", 200)
     brand(cv, 1)
     return compose(cv, fade)
 
@@ -1784,7 +1818,7 @@ SCENES.update({("04A", 0): s04A_1, ("04A", 1): s04A_2, ("04A", 2): s04A_3})
 
 
 # ------------------------------------------------------------------ the stories of 04B
-NOGROUND |= {("04B", 0), ("04B", 2)}
+NOGROUND |= {("04B", 1), ("04B", 2)}
 
 def arms_out(J, tx, ty, sc=SC2):
     """arms spread wide for balance"""
@@ -1953,6 +1987,218 @@ def s04B_3(cv, u):
     return dict(lc=f"DAYS IN PORT  {day}", rc=f"MILES  {miles}")
 
 SCENES.update({("04B", 0): s04B_1, ("04B", 1): s04B_2, ("04B", 2): s04B_3})
+
+
+# ------------------------------------------------------------------ 04B: "SAME DAY 1" (one long race, three rounds, loops)
+def kf(keys, u):
+    for (t0, v0), (t1, v1) in zip(keys[:-1], keys[1:]):
+        if u <= t1:
+            return v0 + (v1 - v0) * (smooth((u - t0) / (t1 - t0)) if t1 > t0 else 1.0)
+    return keys[-1][1]
+
+def dust(cv, c, age):
+    puff(cv, c, age)
+    puff(cv, (c[0] + 60, c[1]), age - 0.12)
+
+def s04Bn_1(cv, u):
+    # WAITING (bench, "perfect day", cobwebs, bench breaks) vs PLANTING (seed -> tree -> a branch lifts him to the sky)
+    day = int(kf([(0, 1), (3.0, 1), (3.5, 30), (4.8, 90), (6.4, 365), (10, 365)], u))
+    tb = u - 8.2
+    brk = smooth(tb / 0.25) if tb > 0 else 0.0
+    if tb <= 0:
+        cv.line([(150, GY - 80), (380, GY - 80)], 6)
+        cv.line([(170, GY - 80), (170, GY)], 5)
+        cv.line([(360, GY - 80), (360, GY)], 5)
+        cv.line([(150, GY - 80), (150, GY - 200)], 5)
+    else:
+        cv.line([(150, GY - 24), (265, GY - 62), (380, GY - 22)], 6)
+        cv.line([(170, GY - 8), (214, GY - 18)], 5)
+        cv.line([(330, GY - 6), (372, GY - 16)], 5)
+        cv.line([(150, GY - 8), (86, GY - 34)], 5)
+    gy_seat = GY - 80 + 80 * brk
+    Jl = sit(265, gy_seat, u, sc=SC2, slump=0.2 + 0.7 * smooth((u - 3.0) / 4.0), foot_tap=-4 * max(0, math.sin(u * 2.2)) * (1 - brk))
+    draw_fig(cv, Jl, eyes="x" if tb > 0.4 else "dot")
+    if u < 3.2:
+        a = smooth(u / 0.4) * (1 - smooth((u - 2.8) / 0.4))
+        bubble(cv, 270, 740, 330, 86, a, "w")
+        cv.texts.append(("PERFECT DAY", 270, 738, 26, WHITE, a, 3))
+    web = smooth((u - 3.4) / 2.5)
+    for k in range(1, 5):
+        cv.line([(150, GY - 200), (150 + 34 * k, GY - 200 + 30 * k)], 2, "d", 200 * web * (1 - brk))
+        cv.line([(150 + 34 * k, GY - 200 + 30 * k), (150 + 34 * (k + 1), GY - 200 + 30 * (k + 1) - 20)], 2, "d", 160 * web * (1 - brk))
+    if tb > 0:
+        dust(cv, (265, GY), tb)
+    for k in range(16):                                        # calendar pages flutter past
+        t0 = 3.1 + 0.26 * k
+        age = u - t0
+        if 0 < age < 2.0:
+            f = age / 2.0
+            page(cv, (1060 - 1100 * f, 700 + (k * 97) % 440 + 26 * math.sin(age * 5 + k)), age * 5 + k, 210)
+    # right: plant
+    x = 830
+    if u < 1.0:
+        sx, sy = 826, GY - 150 + (GY - 14 - (GY - 150)) * smooth(u / 0.9)
+        cv.circle((sx, sy), 7, 4, "g", 255, fill=True)
+    if u > 0.9:
+        cv.line([(x - 30 + 60 * i / 12, GY - 14 * math.sin(math.pi * i / 12) * smooth((u - 0.9) / 0.5)) for i in range(13)], 4, "g", 200)
+    h = kf([(1.6, 0), (2.4, 10), (3.0, 30), (3.5, 60), (4.8, 200), (6.4, 420), (10, 420)], u)
+    tree(cv, x, h)
+    bp = smooth((u - 6.8) / 2.4)
+    shy = GY - 108 * SC2 - 72 * SC2
+    if u < 1.7:
+        k = smooth(u / 0.5)
+        Jr = stand(690, u, sc=SC2, hands=[(760, GY - 30), (780, GY - 14)], lean=40 * k, sag=26 * k)
+    else:
+        up = smooth((u - 7.8) / 0.8)
+        Jr = shifted(stand(715, u, sc=SC2, hands=[(715 - 50, shy + 100 - 190 * up), (715 + 50, shy + 100 - 190 * up)]), 0, -330 * bp)
+    draw_fig(cv, Jr)
+    if bp > 0:
+        tip = (720, GY - 330 * bp)
+        cv.line([(x, GY - 250), (780, GY - 250 - 40 * bp), tip], 9, "g")
+    return dict(lc=f"DAY  {day}", rc=f"DAY  {day}")
+
+def s04Bn_2(cv, u):
+    # COLLECTING (idea boxes pile into a storm, then rain down) vs FINISHING (one plank at a time, then he crosses)
+    n = int(kf([(0, 3), (3.0, 3), (7.0, 12), (10, 12)], u))
+    cv.line([(40, GY), (520, GY)], 3, "d", 150)
+    for x0, x1 in ((580, 700), (900, 1040)):
+        cv.line([(x0, GY), (x1, GY)], 3, "d", 150)
+    for x in (700, 900):
+        cv.line([(x, GY), (x, GY + 230)], 3, "d", 110)
+    shy = GY - 108 * SC2 - 72 * SC2
+    tc = 7.4
+    hy = GY - 360
+    boxes_pos = []
+    for i in range(12):
+        if i >= n and u < tc:
+            continue
+        a = u * (1.4 + 0.08 * i) + i * 2.4
+        bx = 270 + (80 + 22 * (i % 5)) * math.cos(a)
+        by = hy - 70 - 26 * (i % 4) + 40 * math.sin(a)
+        if u >= tc and i > 0:
+            a0 = tc * (1.4 + 0.08 * i) + i * 2.4
+            x0 = 270 + (80 + 22 * (i % 5)) * math.cos(a0)
+            y0 = hy - 70 - 26 * (i % 4) + 40 * math.sin(a0)
+            tau = u - tc - 0.04 * i
+            if tau < 0:
+                bx, by = x0, y0
+            else:
+                rest = GY - 22 - (i % 3) * 38
+                by = min(y0 + 1900 * tau * tau * 0.5, rest)
+                bx = x0 + (i - 5.5) * 7 * smooth(tau / 0.5)
+        elif u >= tc:
+            bx, by = 270 + 40, hy + 330
+        ang = a * 0.4 if u < tc else 0.15 * i
+        pts = [(bx + dx * math.cos(ang) - dy * math.sin(ang), by + dx * math.sin(ang) + dy * math.cos(ang)) for dx, dy in ((-20, -20), (20, -20), (20, 20), (-20, 20), (-20, -20))]
+        cv.line(pts, 4, "w", 235)
+        cv.line([pts[0], pts[2]], 2, "d", 160)
+    arm = 30 * math.sin(u * 5) if u < tc else 0
+    Jl = stand(270, u, sc=SC2, hands=[(270 - 62, shy - 30 + arm), (270 + 66, shy - 30 - arm)] if u < tc else [(270 - 20, shy + 100), (270 + 38, shy + 60)], lean=-4, sag=0)
+    draw_fig(cv, Jl)
+    if u >= tc:
+        cv.rect(Jl["hR"][0] - 4, Jl["hR"][1] - 36, Jl["hR"][0] + 36, Jl["hR"][1] + 4, 4, "w", 235)
+        if u - tc < 0.8:
+            burst(cv, (270, hy), u - tc, "w", 10, 30, 120)
+    # right: planks
+    planks = 6
+    t_pl = [0.9 + 0.95 * i for i in range(planks)]
+    for i, t0 in enumerate(t_pl):
+        px = 700 + 33 * i + 17
+        if u > t0 + 0.4:
+            cv.rect(px - 16, GY - 12, px + 16, GY + 4, 3, "g")
+        elif u > t0:
+            f = (u - t0) / 0.4
+            cv.rect(px - 16, GY - 12 - 80 * (1 - f), px + 16, GY + 4 - 80 * (1 - f), 3, "g")
+    done = sum(1 for t0 in t_pl if u > t0 + 0.4)
+    if u < 7.0:
+        xf = min(690 + 33 * max(0.0, (u - 0.9) / 0.95), 880)
+        reach = 0.5 - 0.5 * math.cos(2 * math.pi * ((u - 0.9) / 0.95)) if u > 0.9 else 0
+        Jr = stand(xf, u, sc=SC2, hands=[(xf - 10, shy + 90), (xf + 60, shy + 40 + 36 * reach)], lean=8)
+    else:
+        xx = 880 + 90 * smooth((u - 7.0) / 2.0)
+        if u < 9.2:
+            Jr = walker(xx, u, sc=SC2, f=1.4)
+        else:
+            b = smooth((u - 9.2) / 0.5)
+            Jr = stand(xx, u, sc=SC2, hands=[(xx - 50, shy + 100 - 190 * b), (xx + 50, shy + 100 - 190 * b)])
+    draw_fig(cv, Jr)
+    return dict(lc=f"OPTIONS  {n}", rc=f"PLANKS  {done}")
+
+def s04Bn_3(cv, u):
+    # RUSHING (sprints... in a circle, ends in a pit) vs WALKING (steady, up the hill, sun rises)
+    laps = int(kf([(0, 5), (3.0, 5), (7.0, 40), (10, 40)], u))
+    s_ = 1.0 - 0.36 * smooth((u - 3.0) / 1.4)
+    cv.tf = (s_, 540, GY) if u > 3.0 else None
+    hw = 100 * smooth((u - 7.2) / 0.4)
+    cv.line([(-600, GY), (270 - hw, GY)], 3, "d", 150)
+    cv.line([(270 + hw, GY), (1700, GY)], 3, "d", 150)
+    if hw > 1:
+        cv.line([(270 - hw, GY), (270 - hw + 6, GY + 300)], 3, "d", 170)
+        cv.line([(270 + hw, GY), (270 + hw - 6, GY + 300)], 3, "d", 170)
+        cv.line([(270 - hw + 6, GY + 300), (270 + hw - 6, GY + 300)], 3, "d", 120)
+    # left runner
+    f_run = 3.3
+    ex = smooth((u - 3.0) / 1.0)
+    if u < 3.0:
+        sc_l = 900 * u
+        tick_ground(cv, 40, 520, sc_l)
+        for i in range(8):
+            y = GY - 60 - (i * 37) % 300
+            x = 520 - ((u * 900 + i * 97) % 480)
+            cv.line([(max(30, x), y), (max(30, x) + 90, y)], 3, "d", 150)
+        for i in (3, 2, 1):
+            draw_fig(cv, walker(270 - 38 * i, u - 0.04 * i, sc=SC2, f=f_run), val=60 + (3 - i) * 20)
+        draw_fig(cv, walker(270, u, sc=SC2, f=f_run))
+    elif u < 7.4:
+        th = 0.6 + 3.0 * (u - 3.0)
+        # track + footprints appear as the camera pulls back
+        ell(cv, (270, GY + 8), 200, 36, 3, "d", 200 * ex)
+        for k in range(1, 16):
+            a = th - 0.22 * k
+            cv.circle((270 + 200 * math.cos(a), GY + 8 + 36 * math.sin(a)), 4, 3, "d", 230 * ex * (1 - k / 17), fill=True)
+        x = 270 + 200 * math.cos(th)
+        yy = GY + 8 + 36 * math.sin(th)
+        direction = -1 if -math.sin(th) < 0 else 1
+        draw_fig(cv, walker(x, u, sc=SC2, f=f_run, y=yy), face=direction)
+    else:
+        tau = u - 7.4
+        Jf = tumble(jump_pose(270, GY - 6 + 300 * smooth(tau / 0.6), SC2), 2.2 * smooth(tau / 0.6), 0) if tau < 0.7 else None
+        if Jf is not None:
+            draw_fig(cv, Jf)
+        else:
+            draw_fig(cv, sit(270, GY + 300, u, sc=1.0, slump=1.0), eyes="x")
+            for k in range(2):
+                cv.line([(270 + 6 * k, GY + 250), (270 + 6 * k - 8, GY + 190 - 14 * math.sin(u * 4 + k))], 3, "w", 200)
+    # right: steady walk, milestones, hill, sun
+    shy = GY - 108 * SC2 - 72 * SC2
+    sc_r = 140 * min(u, 6.2)
+    if u < 6.4:
+        tick_ground(cv, 580, 1040, sc_r)
+        for k in range(1, 4):
+            xs = 810 + 320 * k - sc_r
+            if 590 < xs < 1030:
+                sign(cv, xs, f"{k * 3} KM", "g" if xs < 840 else "w", 255)
+    xr = 810 + 190 * smooth((u - 6.2) / 2.6)
+    yr = GY - max(0.0, (xr - 880)) * 1.6
+    if u > 5.0:
+        a = smooth((u - 5.0) / 0.8)
+        cv.line([(880, GY), (1030, GY - 240), (1060, GY - 240)], 4, "d", 230 * a)
+    if u < 9.0:
+        Jr = walker(xr, u, sc=SC2, f=1.25, y=yr)
+    else:
+        b = smooth((u - 9.0) / 0.5)
+        Jr = shifted(stand(xr, u, sc=SC2, hands=[(xr - 50, shy + 100 - 190 * b), (xr + 50, shy + 100 - 190 * b)]), 0, yr - GY)
+    draw_fig(cv, Jr)
+    if u > 8.6:
+        g = smooth((u - 8.6) / 1.2)
+        c = (940, GY - 330 - 20 * g)
+        cv.circle(c, 74 * g, 5, "g", 255, fill=False)
+        for i in range(12):
+            ang = i * math.pi / 6 + u * 0.5
+            cv.line([(c[0] + 90 * g * math.cos(ang), c[1] + 90 * g * math.sin(ang)), (c[0] + 130 * g * math.cos(ang), c[1] + 130 * g * math.sin(ang))], 4, "g", 230 * g)
+    return dict(lc=f"LAPS  {laps}", rc=f"MILES  {int(12 * u / 10)}")
+
+SCENES.update({("04B", 0): s04Bn_1, ("04B", 1): s04Bn_2, ("04B", 2): s04Bn_3})
 
 # ---- choose the look
 if args.style == "old":

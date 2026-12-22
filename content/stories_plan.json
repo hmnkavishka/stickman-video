@@ -228,32 +228,33 @@
   "slot": "B",
   "id": "04B",
   "status": "done",
-  "theme": "fear",
-  "closing": "ACTION KILLS ANXIETY.",
+  "theme": "same-day-1",
+  "closing": "START SMALL. FINISH ONE. FACE FORWARD.",
   "stories": [
    {
-    "left": "Overthinks",
-    "right": "Tries",
-    "scene": "one builds a bridge in his head, the other crosses a plank",
-    "punchline": "THINKING IS NOT CROSSING."
+    "left": "Waiting",
+    "right": "Planting",
+    "scene": "bench vs seed that becomes a tree",
+    "punchline": "PERFECT NEVER SHOWS UP."
    },
    {
-    "left": "Hides",
-    "right": "Shows Up",
-    "scene": "one in a box, the other on a stage with shaking knees",
-    "punchline": "SHAKING STILL COUNTS."
+    "left": "Collecting",
+    "right": "Finishing",
+    "scene": "twelve idea boxes vs one plank at a time",
+    "punchline": "ONE FINISHED BEATS TWELVE."
    },
    {
-    "left": "Safe",
-    "right": "Brave",
-    "scene": "a harbor ship vs a ship at sea",
-    "punchline": "SHIPS ARE BUILT FOR SEAS."
+    "left": "Rushing",
+    "right": "Walking",
+    "scene": "sprint in a circle into a pit vs a steady walk up the hill",
+    "punchline": "DIRECTION BEATS SPEED."
    }
   ],
-  "title": "Overthinks vs Tries | Action kills anxiety #shorts",
+  "title": "Same Day 1 | Start small. Finish one. Face forward #shorts",
   "hashtags": "#shorts #mindset #motivation #discipline #stickman #selfimprovement",
   "timing": "story1 0-10s, story2 10-20s, story3 20-30s, closing card 30-35s",
-  "hook": "WHO FACES THE FEAR?"
+  "hook": "SAME DAY 1. WHO WINS?",
+  "loop": true
  },
  {
   "day": 5,
