@@ -37,8 +37,8 @@ WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
 BACKC, DARKC = (150, 150, 152), (22, 22, 24)
 PROPC, REDC = (64, 64, 69), (214, 46, 52)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"05A": 1420, "04B": 1420, "04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
-PUNCH_Y = {"05A": 1650, "04B": 1650, "04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
+GYS = {"05B": 1420, "05A": 1420, "04B": 1420, "04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
+PUNCH_Y = {"05B": 1650, "05A": 1650, "04B": 1650, "04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -2414,6 +2414,204 @@ def s05A_3(cv, u):
     return dict(lc="GAMES  0", rc=f"LOSSES  {losses}" if win < 0.5 else "BIG WIN  +100")
 
 SCENES.update({("05A", 0): s05A_1, ("05A", 1): s05A_2, ("05A", 2): s05A_3})
+
+
+# ------------------------------------------------------------------ the stories of 05B
+def wob(x, amp, ph=0.0):
+    return amp * math.sin(x * 0.09 + ph) + amp * 0.4 * math.sin(x * 0.23 + ph * 1.7)
+
+def board(cv, x0, layer="w"):
+    cv.rect(x0, GY - 540, x0 + 140, GY - 240, 4, layer, 230)
+    cv.line([(x0 + 30, GY - 240), (x0 + 12, GY)], 4, layer, 200)
+    cv.line([(x0 + 110, GY - 240), (x0 + 128, GY)], 4, layer, 200)
+
+def s05B_1(cv, u):
+    # draws one line.  LEFT: one wobbly try, stops.  RIGHT: ten thousand tries, the line gets perfect.
+    shy = GY - 108 * SC2 - 72 * SC2
+    board(cv, 300)
+    board(cv, 840, "g")
+    # left
+    y0 = GY - 390
+    p = smooth((u - 0.8) / 1.5)
+    xs = [312 + 116 * i / 24 for i in range(25)]
+    n = int(24 * p)
+    if n > 0:
+        cv.line([(x, y0 + wob(x, 13, 0.7)) for x in xs[:n + 1]], 4, "w" if u < 2.4 else "d", 255 if u < 2.4 else 200)
+    tip = (xs[n], y0 + wob(xs[n], 13, 0.7))
+    if u < 2.4:
+        draw_fig(cv, stand(225, u, sc=SC2, hands=[(225 - 20, shy + 90), tip], lean=16, asc=2.0))
+    else:
+        sh_ = 10 * math.sin(u * 2)
+        draw_fig(cv, stand(225, u, sc=SC2, hands=[(225 - 20, shy + 100), (225 + 40, shy + 70 - max(0, sh_))], lean=-6))
+        cv.texts.append(("MEH.", 190, GY - 600, 28, DIM, smooth((u - 2.6) / 0.4), 3))
+    # right
+    rows = 10
+    tipr = (872, GY - 390)
+    for i in range(rows):
+        t0 = 0.8 + 0.55 * i
+        pr = smooth((u - t0) / 0.5)
+        if pr <= 0:
+            continue
+        yy = GY - 515 + 26 * i
+        amp = 13 * math.exp(-i / 2.6) + 0.5
+        xs2 = [852 + 100 * k / 20 for k in range(21)]
+        m = int(20 * pr)
+        old = u > t0 + 0.55
+        cv.line([(x, yy + wob(x, amp, i * 1.3)) for x in xs2[:m + 1]], 3, "d" if old else "w", 150 if old else 255)
+        if pr < 1.0 and u < 6.4:
+            tipr = (xs2[m], yy + wob(xs2[m], amp, i * 1.3))
+    tries = int(kf([(0, 1), (0.8, 1), (6.4, 10000), (10, 10000)], u))
+    f2 = smooth((u - 6.6) / 0.9)
+    if u > 6.4:
+        tipr = (852 + 100 * f2, GY - 390)
+        cv.line([(852, GY - 390), (852 + 100 * f2, GY - 390)], 6, "g")
+        if f2 > 0.99:
+            star(cv, (982, GY - 390), 18, u * 3)
+    if u < 8.0:
+        draw_fig(cv, stand(765, u, sc=SC2, hands=[(765 - 20, shy + 90), tipr], lean=16, asc=2.0))
+    else:
+        b = smooth((u - 8.0) / 0.5)
+        draw_fig(cv, stand(765, u, sc=SC2, hands=[(765 - 50, shy + 100 - 190 * b), (765 + 50, shy + 100 - 190 * b)]))
+    return dict(lc="TRIES  1", rc=f"TRIES  {tries}")
+
+def paper(cv, c, amp, layer="w", val=255, w=76, h=100):
+    cv.rect(c[0] - w / 2, c[1] - h / 2, c[0] + w / 2, c[1] + h / 2, 3, layer, val)
+    pts = []
+    for i in range(25):
+        a = 2 * math.pi * i / 24
+        r = 26 + amp * math.sin(a * 3 + 1.2)
+        pts.append((c[0] + r * math.cos(a), c[1] + r * math.sin(a)))
+    cv.line(pts, 3, layer, val)
+
+def s05B_2(cv, u):
+    # LEFT: hides the mistake.  RIGHT: shows it, feedback arrives, the drawing gets better.
+    shy = GY - 108 * SC2 - 72 * SC2
+    for col, x0 in ((0, 60), (1, 600)):
+        for i in range(8):
+            x = x0 + 60 * i
+            cv.circle((x, GY + 60 + 6 * (i % 2)), 19, 3, "d", 170)
+            cv.line([(x - 26, GY + 128), (x - 22, GY + 92), (x + 22, GY + 92), (x + 26, GY + 128)], 3, "d", 120)
+    # left
+    hide = smooth((u - 1.6) / 0.8)
+    if u < 1.6:
+        draw_fig(cv, stand(270, u, sc=SC2, hands=[(270 - 10, shy + 100), (270 + 60, shy + 50)], lean=6))
+        paper(cv, (270 + 82, shy + 48), 12)
+        cv.texts.append(("OOPS.", 270, GY - 520, 28, DIM, smooth(u / 0.4), 3))
+    else:
+        sh = 3 * math.sin(u * 32) * hide
+        J = stand(270 + sh, u, sc=SC2, hands=[(270 + sh - 40, shy + 70), (270 + sh - 22, shy + 90)], lean=-10 * hide)
+        draw_fig(cv, J)
+        cv.rect(270 + sh - 70, shy + 70, 270 + sh - 20, shy + 140, 3, "d", 120)          # the paper, behind his back
+        for i in range(3):
+            a = (u * 1.2 + i / 3) % 1
+            cv.circle((J["head"][0] + 30 + 16 * i, J["head"][1] - 10 + 90 * a), 5, 3, "d", 220 * (1 - a), fill=True)
+    # right
+    arms = smooth((u - 0.8) / 0.6)
+    fb = int(max(0.0, u - 1.4) / 0.7)
+    fb = min(fb, 10)
+    J = stand(810, u, sc=SC2, hands=[(810 - 36, shy + 100 - 230 * arms), (810 + 36, shy + 100 - 230 * arms)])
+    draw_fig(cv, J)
+    amp = 12 * math.exp(-fb / 2.2) + (0.3 if fb >= 10 else 0)
+    pc = (810, shy - 190 + (1 - arms) * 200)
+    paper(cv, pc, amp, "g" if fb >= 3 else "w")
+    words = ["TRY THIS", "NICE!", "SMOOTHER", "KEEP GOING", "BETTER!", "LOVE IT", "ROUNDER", "ALMOST", "YES!", "PERFECT"]
+    for k in range(10):
+        t0 = 1.4 + 0.7 * k
+        age = u - t0
+        if 0 < age < 0.9:
+            f = age / 0.9
+            sx, sy = 640 + 60 * (k % 8), GY + 40
+            x = sx + (810 - sx) * f
+            y = sy + (pc[1] - sy) * f - 120 * math.sin(math.pi * f)
+            bubble(cv, x, y, 150, 44, 1 - f * 0.3, "g" if k % 2 else "w")
+            cv.texts.append((words[k], x, y - 2, 18, GOLD if k % 2 else WHITE, 1 - f * 0.3, 1))
+    if u > 8.2:
+        star(cv, (pc[0] + 60, pc[1] - 50), 20, u * 3)
+    return dict(lc="SHARED  0", rc=f"FEEDBACK  {fb}")
+
+def castle(cv, x, levels, layer="w", val=255, crumble=0.0, flag=0.0):
+    full = int(levels)
+    for j in range(full + (1 if levels - full > 0.01 else 0)):
+        frac = 1.0 if j < full else levels - full
+        w = max(60, 150 - 11 * j)
+        y1, y2 = GY - 34 * j, GY - 34 * j - 34 * frac
+        if crumble > 0:
+            dx = (j - 3) * 18 * crumble
+            fall = min(GY - y1, 40 * crumble * crumble * 10)
+            ang = 0.3 * crumble * (1 if j % 2 else -1)
+            pts = [(x + dx - w / 2, y2 + fall * 0.6), (x + dx + w / 2, y2 + fall * 0.6), (x + dx + w / 2, y1 + fall * 0.6), (x + dx - w / 2, y1 + fall * 0.6), (x + dx - w / 2, y2 + fall * 0.6)]
+            cv.line(rot_pts(pts, (x + dx, y1), ang) if "rot_pts" in globals() else pts, 3, layer, val * (1 - 0.3 * crumble))
+        else:
+            cv.rect(x - w / 2, y2, x + w / 2, y1, 3, layer, val)
+            if frac > 0.9:
+                for c in (-1, 0, 1):
+                    cv.rect(x + c * (w / 2 - 8) - 6, y2 - 10, x + c * (w / 2 - 8) + 6, y2, 3, layer, val)
+    if flag > 0 and not crumble:
+        top = GY - 34 * levels - 10
+        cv.line([(x, top), (x, top - 70 * flag)], 4, layer, val)
+        cv.line([(x, top - 70 * flag), (x + 40, top - 56 * flag), (x, top - 42 * flag)], 4, layer, val)
+
+def wave(cv, x_from, x_to, age, layer="w"):
+    if age < 0 or age > 1.3:
+        return
+    f = min(1.0, age / 0.9)
+    xf = x_from + (x_to - x_from) * f
+    a = 255 * (1 - smooth((age - 0.9) / 0.4))
+    pts = [(xf + 60 * math.sin(math.pi * i / 14) * 0.2, GY - 150 * math.sin(math.pi * i / 14) ** 0.8) for i in range(15)]
+    pts += [(xf - 30 - 60 * (1 - i / 8), GY - 150 - 20 * (i / 8)) for i in range(9)]
+    cv.line(pts, 5, layer, a)
+    cv.line([(xf + 80, GY - 4), (xf - 20, GY - 4)], 5, layer, a)
+
+def s05B_3(cv, u):
+    # sandcastles and waves.  LEFT: crashed once, walks away.  RIGHT: rebuilds every time, higher and higher.
+    shy = GY - 108 * SC2 - 72 * SC2
+    # left
+    lv = kf([(0.3, 0), (1.6, 3), (10, 3)], u) if u < 2.0 else 3
+    crumble = smooth((u - 2.25) / 0.7)
+    castle(cv, 380, lv, "w", 255, crumble if u > 2.1 else 0.0)
+    wave(cv, 560, 380, u - 1.5, "w")
+    if u > 2.1:
+        burst(cv, (400, GY - 60), u - 2.1, "w", 9, 30, 120)
+    if u < 2.6:
+        shl = 14 * math.sin(u * 4)
+        draw_fig(cv, stand(200, u, sc=SC2, hands=[(200 + 60, shy + 80 + shl), (200 + 40, shy + 70 - shl)], lean=8))
+    else:
+        x = 200 - 300 * smooth((u - 2.6) / 2.4)
+        draw_fig(cv, walker(x, u, sc=SC2, f=1.0), face=-1)
+    # right
+    builds = [(0.3, 1.6, 3), (2.6, 4.0, 5), (4.9, 7.2, 8)]
+    wave_t = [1.5, 3.9, 7.1]
+    xr = 905
+    lvl, crumb, kind = 0.0, 0.0, "w"
+    built = 0
+    for k, (a, b, n_) in enumerate(builds):
+        if u >= a:
+            lvl = n_ * smooth((u - a) / (b - a))
+            built = k + 1 if u >= b else k
+            kind = "g" if k == 2 else "w"
+            if k < 2 and u > wave_t[k] + 0.6:
+                crumb = smooth((u - wave_t[k] - 0.6) / 0.7)
+                if crumb >= 1.0 and u < builds[k + 1][0]:
+                    lvl = 0.0
+                elif u >= builds[k + 1][0]:
+                    crumb = 0.0
+            if k < 2 and u > wave_t[k] + 1.3 and u < builds[k + 1][0]:
+                lvl = 0.0
+    castle(cv, xr, lvl, kind, 255, crumb if lvl > 0 else 0.0, flag=smooth((u - 7.2) / 0.5) if u > 7.2 else 0.0)
+    for wt in wave_t:
+        wave(cv, 1080, xr + 10, u - (wt - 0.5), "g" if wt > 7 else "w")
+        if wt - 0.5 + 0.9 < u < wt + 0.9:
+            burst(cv, (xr + 20, GY - 70), u - (wt + 0.4 - 0.5), "g" if wt > 7 else "w", 9, 30, 120 if wt > 7 else 100)
+    busy = 0.0
+    for a, b, _n in builds:
+        busy = max(busy, bump(u, a - 0.1, a + 0.1, b, b + 0.1))
+    hv = 40 * math.sin(u * 9) * busy
+    draw_fig(cv, stand(745, u, sc=SC2, hands=[(745 + 90, shy + 90 + hv), (745 + 84, shy + 70 - hv)], lean=14 * busy))
+    if u > 8.4:
+        pass
+    return dict(lc="CASTLES  1", rc=f"CASTLES  {max(1, min(3, built))}")
+
+SCENES.update({("05B", 0): s05B_1, ("05B", 1): s05B_2, ("05B", 2): s05B_3})
 
 # ---- choose the look
 if args.style == "old":
