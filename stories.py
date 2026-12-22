@@ -37,8 +37,8 @@ WHITE, GOLD, DIM = (240, 240, 238), (232, 184, 74), (118, 118, 122)
 BACKC, DARKC = (150, 150, 152), (22, 22, 24)
 PROPC, REDC = (64, 64, 69), (214, 46, 52)
 GY = 1250            # ground line (a scene set can change it via GYS)
-GYS = {"04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
-PUNCH_Y = {"04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
+GYS = {"04B": 1420, "04A": 1420, "02A": 1420, "02B": 1420, "03A": 1420, "03B": 1420}
+PUNCH_Y = {"04B": 1650, "04A": 1650, "02A": 1650, "02B": 1650, "03A": 1650, "03B": 1650}
 LX, RX = 270, 810    # column centres
 
 def smooth(x):
@@ -1781,6 +1781,178 @@ def s04A_3(cv, u):
     return dict(lc=f"DEPTH  {int(dy / 10)} M", rc=f"HEIGHT  {int(hg / 3)} M")
 
 SCENES.update({("04A", 0): s04A_1, ("04A", 1): s04A_2, ("04A", 2): s04A_3})
+
+
+# ------------------------------------------------------------------ the stories of 04B
+NOGROUND |= {("04B", 0), ("04B", 2)}
+
+def arms_out(J, tx, ty, sc=SC2):
+    """arms spread wide for balance"""
+    for side, sgn in (("L", -1), ("R", 1)):
+        e, h = ik(J["sh"], (J["sh"][0] + sgn * tx, J["sh"][1] + ty * sgn), ARM * sc, ARM * sc, (0, 1))
+        J["e" + side], J["h" + side] = e, h
+    return J
+
+def s04B_1(cv, u):
+    # a gap. LEFT: designs a perfect bridge in his head, forever.  RIGHT: lays one plank and crosses, wobbling.
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    for x0, x1 in ((40, 250), (440, 520), (580, 780), (950, 1040)):
+        cv.line([(x0, GY), (x1, GY)], 3, "d", 150)
+    for x in (250, 440, 780, 950):
+        cv.line([(x, GY), (x, GY + 230)], 3, "d", 110)
+    shy = GY - 108 * SC2 - 72 * SC2
+    # left thinker
+    Jl = stand(190, u, sc=SC2, hands=[(190 - 20, shy + 40), (190 + 24, shy - 30)], lean=6)
+    draw_fig(cv, Jl)
+    bx, by = 290, 760
+    bubble(cv, bx, by, 430, 230, 1.0, "w")
+    cyc = (u * 0.33) % 1
+    pen = smooth(cyc / 0.8)
+    erase = 1 - smooth((cyc - 0.88) / 0.1)
+    cab = lambda x: by - 40 + ((x - 290) / 170) ** 2 * 110
+    allsegs = [((120, by + 70), (460, by + 70))]
+    xs = [120 + 340 * i / 14 for i in range(15)]
+    allsegs += [((x0, cab(x0)), (x1, cab(x1))) for x0, x1 in zip(xs[:-1], xs[1:])]
+    allsegs += [((x, by + 70), (x, cab(x))) for x in (168, 216, 264, 312, 360, 408)]
+    total = len(allsegs)
+    for i, (a, b) in enumerate(allsegs):
+        f = min(1.0, max(0.0, pen * total - i))
+        if f > 0:
+            cv.line([a, (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)], 3, "d", 230 * erase)
+    plans = int(u / 3.0) + 1
+    cv.texts.append(("PLAN " + str(plans), bx, by - 92, 22, DIM, 1.0, 3))
+    # right: plank + crossing
+    ext = smooth((u - 0.8) / 1.0)
+    cv.line([(770, GY - 6), (770 + 190 * ext, GY - 6)], 9, "g")
+    t = u - 2.2
+    if t < 0:
+        J = stand(700, u, sc=SC2, hands=[(700 + 60, shy + 40 + 20 * math.sin(u * 3)), (700 - 20, shy + 90)], lean=8)
+        draw_fig(cv, J)
+    elif t < 4.6:
+        x = 700 + 240 * smooth(t / 4.6)
+        J = walker(x, u, sc=SC2, f=1.2)
+        wob = 0.07 * math.sin(u * 4.5)
+        J = arms_out(J, 118, 24 * math.sin(u * 4.5))
+        J = tumble(J, wob, 0)
+        draw_fig(cv, J)
+    else:
+        b = smooth((t - 4.6) / 0.5)
+        J = stand(940, u, sc=SC2, hands=[(940 - 50, shy + 100 - 190 * b), (940 + 50, shy + 100 - 190 * b)])
+        draw_fig(cv, J)
+    steps = int(max(0.0, min(t, 4.6)) * 2.4)
+    return dict(lc=f"PLANS  {plans}", rc=f"STEPS  {steps}")
+
+def s04B_2(cv, u):
+    # LEFT: hides in a box, nobody sees him.  RIGHT: on stage with shaking knees, the crowd claps.
+    pls = 0
+    # audience silhouettes (below the ground line), both columns
+    for col, x0 in ((0, 60), (1, 600)):
+        for i in range(8):
+            x = x0 + 60 * i
+            cv.circle((x, GY + 60 + 6 * (i % 2)), 19, 3, "d", 170)
+            cv.line([(x - 26, GY + 128), (x - 22, GY + 92), (x + 22, GY + 92), (x + 26, GY + 128)], 3, "d", 120)
+            if col == 1:
+                a = smooth((u - 2.0 - 0.18 * i) / 0.4)
+                osc = 8 * math.sin(u * 9 + i)
+                cv.line([(x - 22, GY + 94), (x - 34, GY + 40 + osc)], 3, "w", 230 * a)
+                cv.line([(x + 22, GY + 94), (x + 34, GY + 40 - osc)], 3, "w", 230 * a)
+    # left: cardboard box
+    bw, bh = 230, 200
+    shake = 3 * math.sin(u * 17)
+    cv.rect(150 + shake, GY - bh, 150 + bw + shake, GY, 4)
+    cv.line([(150 + shake, GY - bh), (120 + shake, GY - bh - 44)], 4, "w", 200)
+    cv.line([(150 + bw + shake, GY - bh), (180 + bw + shake, GY - bh - 44 + 14 * math.sin(u * 3))], 4, "w", 200)
+    peek = smooth(1 - abs(math.sin(u * 0.9)))
+    hx, hy = 265 + shake, GY - bh - 18 + 26 * (1 - peek)
+    cv.circle((hx, hy), 25, 5)
+    cv.circle((hx + 9, hy - 3), 2.8, 3, "w", 255, fill=True)
+    cv.texts.append(("...", 265, GY - 100, 36, DIM, 0.7, 6))
+    # right: stage, spotlight, speaker
+    cv.rect(600, GY - 56, 1040, GY, 4, "g", 220)
+    cv.line([(820, 600), (690, GY - 56)], 3, "g", 90)
+    cv.line([(820, 600), (950, GY - 56)], 3, "g", 90)
+    circ = smooth((u - 0.5) / 7.0)
+    trem = 9 * (1 - circ) * math.sin(u * 38)
+    shy = GY - 56 - 108 * SC2 - 72 * SC2
+    sag = 10 * (1 - circ) * abs(math.sin(u * 19))
+    J = stand(820, u, sc=SC2, hands=[(820 - 60, shy + 80), (820 + 80, shy + 40 + 20 * math.sin(u * 5))], sag=sag)
+    J = shifted(J, 0, -56)
+    for k in ("kL", "kR"):
+        J[k] = (J[k][0] + trem * 0.5, J[k][1])
+    draw_fig(cv, J)
+    cv.line([(900, GY - 56), (900, GY - 56 - 220)], 4, "g")
+    cv.circle((900, GY - 56 - 232), 12, 4, "g")
+    for k in range(3):                                         # voice waves
+        a = (u * 1.3 + k / 3) % 1
+        ell(cv, (J["head"][0] + 30, J["head"][1] + 8), 20 + 70 * a, 14 + 50 * a, 3, "g", 200 * (1 - a) * smooth((u - 0.8) / 0.4), rot=0)
+    claps = int(max(0.0, u - 2.0) * 9) if u > 2.0 else 0
+    return dict(lc="SEEN  0", rc=f"CLAPS  {claps}")
+
+def rot_pts(pts, c, ang):
+    ca, sa = math.cos(ang), math.sin(ang)
+    return [(c[0] + (x - c[0]) * ca - (y - c[1]) * sa, c[1] + (x - c[0]) * sa + (y - c[1]) * ca) for x, y in pts]
+
+def ship(cv, x, wy, ang, layer, sail=1.0, u=0.0, figure=True):
+    c = (x, wy)
+    hull = [(x - 115, wy - 78), (x + 115, wy - 78), (x + 82, wy), (x - 82, wy), (x - 115, wy - 78)]
+    cv.line(rot_pts(hull, c, ang), 5, layer)
+    cv.line(rot_pts([(x + 6, wy - 78), (x + 6, wy - 340)], c, ang), 5, layer)
+    bulge = 28 * sail
+    sailp = [(x + 14, wy - 330), (x + 14 + bulge * 2, wy - 220), (x + 14 + bulge, wy - 130), (x + 14, wy - 112)]
+    cv.line(rot_pts(sailp + [sailp[0]], c, ang), 4, layer, 230 if sail > 0.2 else 140)
+    cv.line(rot_pts([(x - 10, wy - 112), (x + 120, wy - 112)], c, ang), 3, layer, 200)
+    if figure:
+        J = stand(x - 55, u, sc=0.9, hands=[(x - 28, wy - 78 - 120), (x - 28, wy - 78 - 118)], lean=4)
+        J = shifted(J, 0, wy - 78 - GY)
+        J = {k: rot_pts([p], c, ang)[0] for k, p in J.items()}
+        return J
+    return None
+
+def waves(cv, x0, x1, wy, amp, t, speed, layer="w", val=200):
+    pts = [(x, wy + amp * math.sin((x - speed * t) * 0.03) + amp * 0.4 * math.sin((x - speed * 1.6 * t) * 0.07 + 1)) for x in range(x0, x1 + 1, 10)]
+    cv.line(pts, 4, layer, val)
+
+def s04B_3(cv, u):
+    # LEFT: ship tied up in the harbour for years.  RIGHT: ship out at sea in the swell, reaches the light.
+    wy = GY - 6
+    day = min(28, 1 + int(max(0, u - 0.4) / 0.26))
+    waves(cv, 40, 520, wy, 3, u, 30, "d", 200)
+    # pier + rope
+    cv.line([(60, wy), (60, wy - 120)], 6)
+    cv.line([(40, wy - 120), (90, wy - 120)], 5)
+    cv.line([(60, wy - 108), (190, wy - 70)], 3, "w", 200)
+    Jl = ship(cv, 330, wy, 0.012 * math.sin(u * 1.2), "w", sail=0.0 if u > 0.5 else 0.5, u=u)
+    if Jl:
+        draw_fig(cv, sit(300, wy - 78, u, sc=0.9, slump=0.8))
+    for i in range(10):                                        # rust and cobweb creep in
+        a = smooth((u - 1.5 - 0.5 * i) / 0.6)
+        cv.circle((250 + (i * 37) % 160, wy - 30 - (i * 13) % 40), 4, 3, "d", 230 * a, fill=True)
+    web = smooth((u - 3.0) / 3.0)
+    for k in range(4):
+        cv.line([(336, wy - 340), (336 - 20 * (k + 1), wy - 340 + 40 * (k + 1) * 0.5)], 2, "d", 160 * web)
+    # right: open sea
+    swell = 16
+    for k, (am, sp, v) in enumerate(((swell, 90, 230), (10, 60, 140))):
+        waves(cv, 570, 1040, wy + 8 * k, am, u, sp, "g" if k == 0 else "d", v)
+    pitch = 0.09 * math.sin(u * 1.7)
+    wyr = wy + swell * 0.6 * math.sin(u * 1.7 + 0.5)
+    Jr = ship(cv, 790 + 3 * math.sin(u), wyr, pitch, "g", sail=1.0 + 0.2 * math.sin(u * 2), u=u)
+    if Jr:
+        draw_fig(cv, Jr)
+    for i in range(5):                                         # spray
+        a = (u * 1.1 + i * .21) % 1
+        cv.circle((880 + 20 * i - 80 * a, wyr - 10 - 70 * a), 4, 3, "g", 220 * (1 - a), fill=True)
+    if u > 5.0:                                                # lighthouse + beam
+        g = smooth((u - 5.0) / 1.0)
+        lx = 1012
+        cv.line([(lx - 18, wy), (lx - 10, wy - 190), (lx + 10, wy - 190), (lx + 18, wy)], 4, "g", 255 * g)
+        cv.rect(lx - 14, wy - 226, lx + 14, wy - 190, 4, "g", 255 * g)
+        for k in range(3):
+            cv.line([(lx - 14, wy - 208), (lx - 220 - 30 * k, wy - 208 + (k - 1) * 70)], 3, "g", 110 * g * (1 - k * .2))
+    miles = int(1000 * smooth(u / 8.0))
+    return dict(lc=f"DAYS IN PORT  {day}", rc=f"MILES  {miles}")
+
+SCENES.update({("04B", 0): s04B_1, ("04B", 1): s04B_2, ("04B", 2): s04B_3})
 
 # ---- choose the look
 if args.style == "old":

@@ -9,7 +9,7 @@
 | 3 | 03A | Scattered vs Focused - Where attention goes, life goes #shorts | Scattered vs Focused / Phone vs Book / Busy vs Productive | WHERE ATTENTION GOES, LIFE GOES. | done |
 | 3 | 03B | Ten Goals vs One Goal - Cut the noise #shorts | Ten Goals vs One Goal / Multitask vs Single-Task / Noise vs Signal | CUT THE NOISE. | done |
 | 4 | 04A | Waits Until Ready vs Starts Scared - Fear is a door, not a wall #shorts | Waits Until Ready vs Starts Scared / Fear Won vs Fear Felt / What If It Fails vs What If It Works | FEAR IS A DOOR, NOT A WALL. | done |
-| 4 | 04B | Overthinks vs Tries - Action kills anxiety #shorts | Overthinks vs Tries / Hides vs Shows Up / Safe vs Brave | ACTION KILLS ANXIETY. | todo |
+| 4 | 04B | Overthinks vs Tries - Action kills anxiety #shorts | Overthinks vs Tries / Hides vs Shows Up / Safe vs Brave | ACTION KILLS ANXIETY. | done |
 | 5 | 05A | Fell Once vs Fell Fifty - Failure is tuition #shorts | Fell Once vs Fell Fifty / Blames vs Learns / Avoids Losing vs Risks Losing | FAILURE IS TUITION. | todo |
 | 5 | 05B | First Try vs Ten Thousandth - Every master was a beginner #shorts | First Try vs Ten Thousandth / Embarrassed vs Curious / Crash vs Rebuild | EVERY MASTER WAS A BEGINNER. | todo |
 | 6 | 06A | Couch vs Gym Floor - Growth lives outside comfort #shorts | Couch vs Gym Floor / Same Path vs New Path / Warm Bed vs Cold Morning | GROWTH LIVES OUTSIDE COMFORT. | todo |
